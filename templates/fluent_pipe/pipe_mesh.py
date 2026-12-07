@@ -6,13 +6,13 @@ Usage: python pipe_mesh.py <out.msh> --R 1.0 --L 60 --nx 120 --ny 20 [--planes 1
   plane_1, plane_2 ... (interior lines x = planes[k], for section reports), interior.
   Prints a JSON line: cells, nodes, faces per zone.
 
-Face orientation (Fluent 2D): c0 is the cell on the right of the walk n0 -> n1 (normal = (n1 - n0) x z).
+Face orientation (Fluent 2D): c0 is the cell on the LEFT of the walk n0 -> n1.
 If Fluent ever reports left-handed faces, flip RIGHT_HANDED below and run again.
 """
 import json
 import sys
 
-RIGHT_HANDED = True
+RIGHT_HANDED = False   # Fluent: c0 is on the LEFT of n0 -> n1 (2026-12-07: True gave 2400 left-handed cells)
 
 
 def build(R, L, nx, ny, planes):
