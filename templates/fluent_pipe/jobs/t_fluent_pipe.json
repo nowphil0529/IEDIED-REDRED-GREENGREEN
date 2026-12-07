@@ -1,0 +1,28 @@
+{
+    "id": "t_fluent_pipe_01",
+    "group": "t_fluent",
+    "priority": 1,
+    "script": "templates/fluent_pipe/run_pipe_job.ps1",
+    "params": {
+        "R_mm": 1.0,
+        "L_mm": 60.0,
+        "nx": 120,
+        "ny": 20,
+        "planes_mm": [18.0, 54.0],
+        "rho": 860.0,
+        "mu": 0.03,
+        "U": 1.0,
+        "processors": 2,
+        "note": "Fluent 작업자 점검: 원관 층류(Re 57, 포크 오일 수준 점도) 압력 강하·중심 속도를 Hagen-Poiseuille와 비교"
+    },
+    "needs": { "ansys": true, "ram_gb": 4, "est_minutes": 5, "timeout_minutes": 30 },
+    "outputs": ["result.json", "summary.csv", "notes.md"],
+    "checks": [
+        { "key": "status", "equals": "Done" },
+        { "key": "dp_ratio", "target": 1.0, "rel_tol": 0.02 },
+        { "key": "u_max_ratio", "target": 1.0, "rel_tol": 0.02 },
+        { "key": "mass_imbalance_pct", "min": -0.1, "max": 0.1 }
+    ],
+    "summary_keys": ["dp_ratio", "u_max_ratio", "Re", "minutes"],
+    "max_retries": 1
+}
