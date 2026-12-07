@@ -1,0 +1,8 @@
+2026-12-07 21:32:07  pipe check start: C:\cfdwork\ied-worker\work\t_fluent_pipe_01\case, 2 processes, Fluent 26.1.0
+2026-12-07 21:33:12  set: axisymmetric laminar, rho 860, mu 0.03, U 1 m/s, R 1 mm, Re 57.3
+2026-12-07 21:33:32  it 50: dp 8604.3589 Pa, u_max 1.99175 m/s, mass imbalance -0.00000 %
+2026-12-07 21:33:41  it 100: dp 8604.3588 Pa, u_max 1.99175 m/s, mass imbalance 0.00000 %
+2026-12-07 21:33:49  it 150: dp 8604.3588 Pa, u_max 1.99175 m/s, mass imbalance 0.00000 %
+2026-12-07 21:33:57  it 200: dp 8604.3588 Pa, u_max 1.99175 m/s, mass imbalance -0.00000 %
+2026-12-07 21:33:57  result: {"ok": true, "converged": true, "iterations": 200, "processors": 2, "ansys_code": "261", "pyfluent": "0.43.0", "Re": 57.333333333333336, "dp_Pa": 8604.358841819998, "dp_theory_Pa": 8640.0, "dp_ratio": 0.9958748659513886, "u_max": 1.991748452186584, "u_max_ratio": 0.995874226093292, "mass_imbalance_pct": -4.8155200482429704e-14, "minutes": 1.8363623897234598}
+2026-12-07 21:34:00  pipe check end, 1.9 min

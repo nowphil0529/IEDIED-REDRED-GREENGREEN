@@ -1,8 +1,0 @@
-{
-    "status":  "Failed",
-    "cells":  2400,
-    "ansys":  "2026 R1",
-    "notes":  [
-                  "실패: Fluent run failed: RuntimeError(\u0027values did not change between chunks: iterate probably failed silently\u0027)"
-              ]
-}

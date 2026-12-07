@@ -2,4 +2,4 @@
 
 - 원관 반지름 1.0 mm, 길이 60.0 mm, 격자 120 x 20, 밀도 860.0 kg/m³, 점도 0.03 Pa·s, 평균 속도 1.0 m/s
 - 압력 강하는 x = 18.0 mm, 54.0 mm 단면 평균 압력 차. 이론 dp = 8 μ U Δx / R², 중심 속도 2U
-- 실패: Fluent run failed: RuntimeError('values did not change between chunks: iterate probably failed silently')
+- 결과: dp 8604.36 Pa (이론 8640.00, 비 0.9959), u_max/2U 0.9959, Re 57.3, 반복 200
