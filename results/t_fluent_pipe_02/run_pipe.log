@@ -1,0 +1,6 @@
+﻿2026-12-07 21:54:37  python: C:\Users\이재필\ansys-work\.venv\Scripts\python.exe
+2026-12-07 21:54:37  mesh: {"cells": 2400, "nodes": 2541, "faces": {"inlet": 20, "interior": 4620, "plane_1": 20, "plane_2": 20, "outlet": 20, "axis": 120, "wall": 120}, "R_mm": 1.0, "L_mm": 60.0, "nx": 120, "ny": 20, "planes_mm": [18.0, 54.0], "dy_wall_mm": 0.07188601013545382}
+2026-12-07 21:56:31    stopping leftover cx2610 (2668)
+2026-12-07 21:56:31    stopping leftover fl2610 (9820)
+2026-12-07 21:56:32    stopping leftover fluent (18244)
+2026-12-07 21:56:32    stopping leftover fluent (23452)
