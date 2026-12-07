@@ -1,62 +1,75 @@
-﻿# WP1 job for the worker: chamber - bore - orifice - chamber, one edge shape at one oil temperature (fixed Q).
-# mesh (pure Python, wp1_mesh.py) -> PyFluent batch (wp1_fluent.py) -> result.json / summary.csv / notes.md
-# Job params: edge (sharp|chamfer|round), T_C, rho, mu, Q, level (mesh, default 1.0), processors, max_iterations
+﻿# WP1 job for the worker, Workbench route: one edge shape at one oil temperature (fixed Q).
+# RunWB2 -B -R wp1_wb.wbjn : SpaceClaim geometry -> Meshing -> Fluent Setup -> Fluent Solution (one .wbpj per job)
+# Job params: edge (sharp|chamfer|round), T_C, rho, mu, Q, level (mesh, default 1.0), processors, max_iterations,
+#             keep_images (mesh pictures into the results)
+# The Workbench project stays on the worker: <work>\case\wb\wp1.wbpj (open it in Workbench for pictures / Case & Data).
 param([Parameter(Mandatory = $true)][string]$JobFile, [Parameter(Mandatory = $true)][string]$OutDir,
       [Parameter(Mandatory = $true)][string]$WorkDir)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\..\..\system\common.ps1"
-$ErrorActionPreference = 'Continue'   # python writes to stderr; PS 5.1 would stop on it. Failures are checked by exit code.
+$ErrorActionPreference = 'Continue'
 $job = Read-JsonFile $JobFile
 $pr = $job.params
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $script:LogFile = Join-Path $OutDir 'run_wp1.log'
-if (Test-NonAsciiPath $env:TEMP) { New-Item -ItemType Directory -Force C:\cfdwork\tmp | Out-Null; $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp' }
+New-Item -ItemType Directory -Force C:\cfdwork\tmp, C:\cfdwork\home | Out-Null
+if (Test-NonAsciiPath $env:TEMP) { $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp' }
+if (Test-NonAsciiPath $env:USERPROFILE) { $env:USERPROFILE = 'C:\cfdwork\home' }     # Fluent with a Korean user name
 $status = 'Failed'; $notes = @(); $r = $null; $mi = $null
 $level = if ($pr.level) { $pr.level } else { 1.0 }
+$case = Join-Path $WorkDir 'case'
 
 try {
-    $py = Get-PyFluentPython -Install -LogTo (Join-Path $OutDir 'pip_install.txt')
-    Write-Log "python: $py"
-    $case = Join-Path $WorkDir 'case'
+    $wb = Join-Path $env:CAE_ANSYS_ROOT 'Framework\bin\Win64\RunWB2.exe'
+    if (-not (Test-Path $wb)) { throw "RunWB2.exe not found: $wb" }
     if (Test-Path $case) { Remove-Item -Recurse -Force $case }
     New-Item -ItemType Directory -Force $case | Out-Null
-
-    $minfo = & $py "$PSScriptRoot\wp1_mesh.py" "$case\mesh.msh" --edge $pr.edge --level $level
-    if ($LASTEXITCODE -ne 0) { throw 'wp1_mesh.py failed' }
-    $minfo = @($minfo)[-1]
-    Write-Utf8File (Join-Path $OutDir 'mesh_info.json') ($minfo + "`r`n")
-    $mi = $minfo | ConvertFrom-Json
-    Write-Log "mesh: $minfo"
-
     Write-JsonFile "$case\params.json" $pr
+    Set-Content -Path "$case\scripts.txt" -Value $PSScriptRoot -Encoding ascii
+    Set-Content -Path 'C:\cfdwork\tmp\wp1_case.txt' -Value $case -Encoding ascii   # read by the journals and scripts
+    $limit = [int]$job.needs.timeout_minutes - 10
+    if ($limit -lt 20) { $limit = 20 }
+    Write-Log "RunWB2 ($env:CAE_ANSYS_NAME): edge $($pr.edge), T $($pr.T_C) C, limit $limit min"
     $t0 = Get-Date
-    & $py "$PSScriptRoot\wp1_fluent.py" $case "$case\params.json" *> (Join-Path $OutDir 'fluent_stdout.txt')
-    $code = $LASTEXITCODE
+    $p = Start-Process -FilePath $wb -ArgumentList '-B', '-R', "`"$PSScriptRoot\wp1_wb.wbjn`"" -WorkingDirectory $case -PassThru
+    if (-not $p.WaitForExit($limit * 60 * 1000)) { $notes += "시간 초과 ($limit 분): Workbench 강제 종료"; Write-Log 'timeout' }
     Stop-AnsysProcesses -Since $t0 | Out-Null
-    foreach ($f in 'iterations.csv', 'residuals.csv', 'axis.csv', 'walls.csv', 'fluent_log.txt') { if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force } }
-    $r = Read-JsonFile "$case\result.json"
-    if (-not $r) { throw "no result.json (python exit $code)" }
+    Write-Log ("Workbench finished in {0:N1} min" -f ((Get-Date) - $t0).TotalMinutes)
+
+    foreach ($f in 'wb.log', 'sc_geometry.log', 'wb_mesh.log', 'mesh_info.json', 'fl_setup.log', 'fl_solve.log', 'iterations.csv',
+                   'residuals.csv', 'axis.csv', 'walls.csv', 'outlet.csv', 'dp_history.out', 'result_fluent.json') {
+        if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force }
+    }
+    if ($pr.keep_images -and (Test-Path "$case\img")) { Copy-Item "$case\img" (Join-Path $OutDir 'img') -Recurse -Force }
+    $mi = Read-JsonFile "$case\mesh_info.json"
+    $r = Read-JsonFile "$case\result_fluent.json"
+    if (-not $mi) { throw 'no mesh (see wb.log, sc_geometry.log, wb_mesh.log)' }
+    if (-not $r) { throw 'no Fluent result (see wb.log, fl_setup.log, fl_solve.log)' }
     if (-not $r.ok) { throw "Fluent run failed: $($r.error)" }
+    $r | Add-Member -NotePropertyName minutes -NotePropertyValue ((Get-Date) - $t0).TotalMinutes -Force
     if ($r.converged) { $status = 'Done' }
     elseif ($r.dp_spread_last500_pct -lt 0.5) { $status = 'Done'; $notes += ('수렴 기준 미달({0}), 마지막 500회 dp 변동 {1:F3} % → 평균값 사용' -f $r.state, [double]$r.dp_spread_last500_pct) }
     else { $status = 'Unconverged'; $notes += ('수렴하지 않음({0}), 마지막 500회 dp 변동 {1:F2} %. 비정상 계산 필요' -f $r.state, [double]$r.dp_spread_last500_pct) }
     if ($r.outlet_reverse_flow) { $notes += '출구에 역류 있음 (u_out_min < 0)' }
 } catch { $notes += "실패: $($_.Exception.Message)"; Write-Log "FAILED: $($_.Exception.Message)" }
 
-$res = [ordered]@{ status = $status; edge = $pr.edge; T_C = $pr.T_C; cells = $(if ($mi) { $mi.cells }); ansys = $env:CAE_ANSYS_NAME; notes = $notes }
+$res = [ordered]@{ status = $status; route = 'workbench'; edge = $pr.edge; T_C = $pr.T_C; cells = $(if ($mi) { $mi.cells }); ansys = $env:CAE_ANSYS_NAME
+                   wbpj = "$case\wb\wp1.wbpj"; notes = $notes }
 if ($r -and $r.ok) {
-    foreach ($k in 'Re_D', 'dp_tap_Pa', 'Cd', 'C', 'F_N', 'p_back_Pa', 'dp_back_Pa', 'dp_ch_Pa', 'F_ch_N', 'u_out_min', 'mass_imbalance_pct',
-                   'state', 'dp_spread_last500_pct', 'iterations', 'minutes') { $res[$k] = $r.$k }
+    foreach ($k in 'Re_D', 'dp_tap_Pa', 'Cd', 'C', 'F_N', 'fluent_Cd', 'fluent_F_N', 'p_back_Pa', 'dp_back_Pa', 'dp_ch_Pa', 'F_ch_N', 'u_out_min',
+                   'mass_imbalance_pct', 'state', 'dp_spread_last500_pct', 'iterations', 'minutes', 'minutes_fluent', 'exports') { $res[$k] = $r.$k }
     Write-Utf8File (Join-Path $OutDir 'summary.csv') ("edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes`r`n" +
         ('{0},{1},{2},{3:F2},{4:F2},{5:F5},{6:F5},{7:F3},{8:F2},{9:F2},{10},{11},{12:F2}' -f $pr.edge, $pr.T_C, $mi.cells, [double]$r.Re_D,
          [double]$r.dp_tap_Pa, [double]$r.Cd, [double]$r.C, [double]$r.F_N, [double]$r.dp_back_Pa, [double]$r.dp_ch_Pa, $r.state, $r.iterations,
          [double]$r.minutes) + "`r`n")
 }
 Write-JsonFile (Join-Path $OutDir 'result.json') ([pscustomobject]$res)
-$md = @("# WP1: $($pr.edge) 입구, $($pr.T_C) °C", '',
+$md = @("# WP1: $($pr.edge) 입구, $($pr.T_C) °C (Workbench)", '',
         "- 형상: 챔버 Ø40 - 통로 Ø4 - 오리피스 Ø2 × 2 - 챔버 Ø40 (docs/WP1_형상/README.md), 격자 수준 $level, 셀 $(if ($mi) { $mi.cells })",
+        "- 경로: SpaceClaim → Meshing(매핑 사각형) → Fluent Setup → Solution, $($env:CAE_ANSYS_NAME)",
         "- 오일: 밀도 $($pr.rho) kg/m³, 점도 $($pr.mu) Pa·s. 유량 $($pr.Q) m³/s 고정",
-        '- Cd = Q / (A_o √(2 Δp_tap / ρ)), F = Δp_tap × A_ann (A_ann = 1,135.9 mm²)')
+        '- Cd = Q / (A_o √(2 Δp_tap / ρ)), F = Δp_tap × A_ann (A_ann = 1,135.9 mm²)',
+        "- Workbench 프로젝트(작업자 노트북): $case\wb\wp1.wbpj")
 if ($r -and $r.ok) { $md += ('- 결과: Δp_tap {0:F0} Pa, Cd {1:F4}, F {2:F2} N, Re_D {3:F0}, 반복 {4} ({5})' -f
                             [double]$r.dp_tap_Pa, [double]$r.Cd, [double]$r.F_N, [double]$r.Re_D, $r.iterations, $r.state)
                      $md += ('- 확인: 뒷면 평균 기준 Δp {0:F0} Pa (탭 대비 {1:F2} %), 챔버 사이 Δp {2:F0} Pa (참고), 질량 불균형 {3:F4} %' -f

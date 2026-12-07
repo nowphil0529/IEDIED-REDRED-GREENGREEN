@@ -1,0 +1,130 @@
+# encoding: utf-8
+# Workbench journal (IronPython) for one WP1 job, run by run_wp1_job.ps1:  RunWB2.exe -B -R wp1_wb.wbjn
+# Same route as V0 (results/V0_golijanek_v2/scripts/wb_build.wbjn, wb_setup.wbjn), one Fluid Flow (Fluent) system:
+#   Geometry  : SpaceClaim script sc_wp1_geometry.py in a helper Geometry system -> <case>\wp1_geom.scdocx -> 2D import
+#   Mesh      : wb_wp1_mesh.py (mapped quads, edge sizings), mesh pictures
+#   Setup     : Fluent journal fl_wp1_setup.py
+#   Solution  : Fluent journal fl_wp1_solve.py (iterate to dp_tap convergence, results, exports, case/data)
+# Case folder: C:\cfdwork\tmp\wp1_case.txt ; parameters: <case>\params.json ; scripts folder: <case>\scripts.txt
+# Project: <case>\wb\wp1.wbpj (open it later in Workbench for pictures). Log: <case>\wb.log
+import json
+import os
+import time
+import traceback
+import System
+
+CASE = open(r"C:\cfdwork\tmp\wp1_case.txt").read().strip()
+SCR = open(os.path.join(CASE, "scripts.txt")).read().strip()
+P = json.load(open(os.path.join(CASE, "params.json")))
+EDGE = str(P["edge"])
+LEVEL = float(P.get("level", 1.0))
+NPROC = int(P.get("processors", 2))
+CODE = System.Environment.GetEnvironmentVariable("CAE_ANSYS_CODE") or "261"
+PROJ = os.path.join(CASE, "wb", "wp1.wbpj").replace("\\", "/")
+f = open(os.path.join(CASE, "wb.log"), "a")
+
+
+def w(m):
+    f.write(time.strftime("%Y-%m-%d %H:%M:%S  ") + str(m) + "\n")
+    f.flush()
+
+
+def wait_fluent(cell, label):
+    for attempt in range(40):
+        try:
+            cell.SendCommand(Command="/report/system/proc-stats")
+            return
+        except Exception as ex:
+            w("%s: fluent not ready %d: %s" % (label, attempt, ex))
+            time.sleep(15)
+    raise Exception("%s: Fluent did not answer" % label)
+
+
+def journal(cell, name):
+    path = os.path.join(SCR, name).replace("\\", "/")
+    cell.SendCommand(Command='/file/read-journal "%s"\n' % path)
+
+
+try:
+    w("start: case %s, edge %s, level %s, %d processes, ANSYS code %s" % (CASE, EDGE, LEVEL, NPROC, CODE))
+    if not os.path.exists(os.path.join(CASE, "wb")):
+        os.makedirs(os.path.join(CASE, "wb"))
+
+    # ---- geometry: SpaceClaim script in a helper Geometry system (licence is found when SpaceClaim is opened from
+    #      Workbench, see docs/LESSONS.md), saved as .scdocx and imported into the Fluid Flow system as 2D
+    sc = open(os.path.join(SCR, "sc_wp1_geometry.py")).read().replace("API Version = V261", "API Version = V" + CODE)
+    sc_path = os.path.join(CASE, "sc_wp1_geometry.py")
+    open(sc_path, "w").write(sc)
+    open(os.path.join(CASE, "sc_params.txt"), "w").write(EDGE)
+    geo_sys = GetTemplate(TemplateName="Geometry").CreateSystem()
+    Save(FilePath=PROJ, Overwrite=True)
+    g0 = geo_sys.GetContainer(ComponentName="Geometry")
+    g0.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    g0.RunScript(ScriptFile=sc_path, GeometryContainer="Geometry", useAsMacro="true")
+    g0.Exit()
+    scdoc = os.path.join(CASE, "wp1_geom.scdocx")
+    w("spaceclaim script done, scdocx exists: %s" % os.path.exists(scdoc))
+    if not os.path.exists(scdoc):
+        raise Exception("geometry not written (see sc_geometry.log)")
+    geo_sys.Delete()
+
+    sys1 = GetTemplate(TemplateName="Fluid Flow").CreateSystem()
+    sys1.DisplayText = "WP1 %s, %s C" % (EDGE, P.get("T_C"))
+    geo = sys1.GetContainer(ComponentName="Geometry")
+    geo.GetGeometryProperties().GeometryImportAnalysisType = "AnalysisType_2D"
+    geo.SetFile(FilePath=scdoc.replace("\\", "/"))
+    sys1.GetComponent(Name="Geometry").Update(AllDependencies=True)
+    Save(Overwrite=True)
+    w("geometry ok")
+
+    # ---- mesh
+    meshpy = open(os.path.join(SCR, "wb_wp1_mesh.py")).read()
+    head = 'CASE = r"%s"\nEDGE = "%s"\nLEVEL = %r\nSHOTS = %s\n' % (CASE, EDGE, LEVEL, bool(P.get("keep_images", False)))
+    m = sys1.GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=False)
+    m.SendCommand(Language="Python", Command=head + meshpy)
+    m.Exit()
+    sys1.GetComponent(Name="Mesh").Update(AllDependencies=True)
+    Save(Overwrite=True)
+    w("mesh ok, mesh_info.json exists: %s" % os.path.exists(os.path.join(CASE, "mesh_info.json")))
+    if not os.path.exists(os.path.join(CASE, "mesh_info.json")):
+        raise Exception("mesh not generated (see wb_mesh.log)")
+
+    # ---- Fluent setup
+    setup1 = sys1.GetContainer(ComponentName="Setup")
+    fls = setup1.GetFluentLauncherSettings()
+    for k, v in (("Precision", "Double"), ("RunParallel", NPROC > 1), ("NumberOfProcessors", NPROC), ("DisplayMesh", False),
+                 ("EnvPath", {"TEMP": "C:\\cfdwork\\tmp", "TMP": "C:\\cfdwork\\tmp", "HOME": "C:\\cfdwork\\home"})):
+        try:
+            fls.SetEntityProperties(Properties=Set(**{k: v}))
+        except Exception as ex:
+            w("launcher %s failed: %s" % (k, ex))
+    setup1.Edit()
+    wait_fluent(setup1, "setup")
+    journal(setup1, "fl_wp1_setup.py")
+    setup1.Exit()
+    Save(Overwrite=True)
+    ok = os.path.exists(os.path.join(CASE, "setup_ok.txt"))
+    w("setup journal done, setup_ok: %s" % ok)
+    if not ok:
+        raise Exception("Fluent setup failed (see fl_setup.log)")
+
+    # ---- Fluent solution
+    sol = sys1.GetContainer(ComponentName="Solution")
+    sol.Edit()
+    wait_fluent(sol, "solution")
+    journal(sol, "fl_wp1_solve.py")
+    w("solve journal done, solve_done: %s" % os.path.exists(os.path.join(CASE, "solve_done.txt")))
+    sol.Exit()
+    Save(Overwrite=True)
+    for p in Parameters.GetAllParameters():
+        w("parameter %s %s = %s" % (p.Name, p.DisplayText, p.Value))
+    w("saved project %s" % PROJ)
+except Exception as ex:
+    w("ERROR %s\n%s" % (ex, traceback.format_exc()))
+    try:
+        Save(Overwrite=True)
+    except Exception:
+        pass
+open(os.path.join(CASE, "wb_done.txt"), "w").write("done\n")
+f.close()

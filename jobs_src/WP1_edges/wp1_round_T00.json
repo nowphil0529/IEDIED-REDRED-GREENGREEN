@@ -12,18 +12,23 @@
         "level": 1.0,
         "processors": 2,
         "max_iterations": 5000,
+        "keep_images": false,
         "note": "WP1 round 입구, 0 °C (ν 81.73 mm²/s, Re_D 152), 유량 39.1 mL/s 고정"
     },
     "needs": {
         "ansys": true,
-        "ram_gb": 4,
-        "est_minutes": 20,
-        "timeout_minutes": 120
+        "ram_gb": 6,
+        "est_minutes": 30,
+        "timeout_minutes": 150
     },
     "outputs": [
         "result.json",
         "summary.csv",
-        "notes.md"
+        "notes.md",
+        "iterations.csv",
+        "residuals.csv",
+        "axis.csv",
+        "walls.csv"
     ],
     "checks": [
         {

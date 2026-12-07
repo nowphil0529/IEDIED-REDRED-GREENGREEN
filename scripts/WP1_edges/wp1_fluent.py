@@ -90,9 +90,11 @@ try:
     for nm, z in (("pup", "tap-up"), ("pdn", "tap-dn"), ("pback", "face-back"), ("pp1", "plane_p1"), ("pp2", "plane_p2")):
         surf_def(nm, "surface-areaavg", [z], "pressure")
     try:
-        surf_def("uoutmin", "surface-facetmin", ["outlet"], "x-velocity")
+        surf_def("uoutmin", "surface-facetmin", ["outlet"], "axial-velocity")   # axisymmetric field name
     except Exception as ex:                       # only a check value: do not lose the run over a field name
         log("u_out_min report not available: %r" % ex)
+        if "uoutmin" in rd.surface.keys():        # a half-made definition makes every compute fail (2025 R2 run)
+            del rd.surface["uoutmin"]
     for nm, z in (("m_in", "inlet"), ("m_out", "outlet")):
         if nm not in rd.flux.keys():
             rd.flux.create(nm)
@@ -104,7 +106,10 @@ try:
         return float(list(out[0].values())[0][0])
 
     ini = s.solution.initialization
-    ini.defaults["x-velocity"] = U_IN
+    try:
+        ini.defaults["axial-velocity"] = U_IN
+    except Exception as ex:
+        log("default axial velocity not set: %r" % ex)
     ini.standard_initialize()
 
     keys = tuple(k for k in ("pup", "pdn", "pback", "pp1", "pp2", "uoutmin", "m_in", "m_out")

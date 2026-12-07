@@ -1,6 +1,7 @@
 """Write the WP1 job files: 3 edge shapes x 9 oil temperatures (0..40 C, 5 C steps), flow rate fixed.
 
 Usage: python make_jobs.py            -> jobs_src/WP1_edges/wp1_<edge>_T<TT>.json (27 files)
+Route: Workbench (run_wp1_job.ps1 -> wp1_wb.wbjn). Mesh pictures are kept for the 40 C job of each shape.
 Oil (MIDTERM_SUMMARY 2.2, Castrol Fork Oil 10W):
   density   ASTM D1250 form, rho15 = 880 kg/m3, alpha15 = 7.1e-4 /C: rho = rho15 exp(-a dT (1 + 0.8 a dT))
   viscosity Walther (ASTM D341) through 40 C 15 mm2/s and 100 C 3.8 mm2/s: loglog(nu + 0.7) = A - B log T[K]
@@ -36,11 +37,11 @@ def job(edge, T):
         "script": "scripts/WP1_edges/run_wp1_job.ps1",
         "params": {
             "edge": edge, "T_C": T, "rho": round(rho, 3), "mu": round(mu, 7), "Q": Q, "level": 1.0,
-            "processors": 2, "max_iterations": 5000,
+            "processors": 2, "max_iterations": 5000, "keep_images": T == 40,
             "note": "WP1 %s 입구, %d °C (ν %.2f mm²/s, Re_D %.0f), 유량 39.1 mL/s 고정" % (edge, T, nu, re)
         },
-        "needs": {"ansys": True, "ram_gb": 4, "est_minutes": 20, "timeout_minutes": 120},
-        "outputs": ["result.json", "summary.csv", "notes.md"],
+        "needs": {"ansys": True, "ram_gb": 6, "est_minutes": 30, "timeout_minutes": 150},
+        "outputs": ["result.json", "summary.csv", "notes.md", "iterations.csv", "residuals.csv", "axis.csv", "walls.csv"],
         "checks": [
             {"key": "status", "equals": "Done"},
             {"key": "mass_imbalance_pct", "min": -0.1, "max": 0.1},
