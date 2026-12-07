@@ -1,10 +1,14 @@
 {
     "status":  "Failed",
+    "route":  "workbench",
     "edge":  "sharp",
     "T_C":  40,
-    "cells":  78484,
-    "ansys":  "2025 R2",
+    "cells":  {
+
+              },
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\wp1_sharp_T40\\case\\wb\\wp1.wbpj",
     "notes":  [
-                  "실패: Fluent run failed: RuntimeError(\u0027CDR: invalid argument [1]: wrong type [not a pair]\\nError Object: #f\u0027)"
+                  "실패: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)"
               ]
 }
