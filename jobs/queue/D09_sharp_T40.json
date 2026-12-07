@@ -63,11 +63,14 @@
                      ],
     "max_retries":  2,
     "added":  "2026-12-07T17:39:51Z",
-    "claim":  {
-                  "worker":  "sungpil2da",
-                  "ansys":  "2026 R1",
-                  "token":  "bda1fe8d3f9d",
-                  "started":  "2026-12-07T17:40:20Z",
-                  "heartbeat":  "2026-12-07T17:45:27Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "sungpil2da",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-07T17:40:20Z",
+                         "ended":  "2026-12-07T17:48:27Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
