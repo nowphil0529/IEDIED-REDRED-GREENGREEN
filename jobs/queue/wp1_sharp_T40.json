@@ -55,11 +55,14 @@
                      ],
     "max_retries":  1,
     "added":  "2026-12-07T16:57:40Z",
-    "claim":  {
-                  "worker":  "KBG0503",
-                  "ansys":  "2025 R2",
-                  "token":  "3c88b9403515",
-                  "started":  "2026-12-07T16:57:46Z",
-                  "heartbeat":  "2026-12-07T17:02:53Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "KBG0503",
+                         "ansys":  "2025 R2",
+                         "started":  "2026-12-07T16:57:46Z",
+                         "ended":  "2026-12-07T17:07:47Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
