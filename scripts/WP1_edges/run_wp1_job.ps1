@@ -33,7 +33,7 @@ try {
     & $py "$PSScriptRoot\wp1_fluent.py" $case "$case\params.json" *> (Join-Path $OutDir 'fluent_stdout.txt')
     $code = $LASTEXITCODE
     Stop-AnsysProcesses -Since $t0 | Out-Null
-    foreach ($f in 'iterations.csv', 'fluent_log.txt') { if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force } }
+    foreach ($f in 'iterations.csv', 'residuals.csv', 'axis.csv', 'walls.csv', 'fluent_log.txt') { if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force } }
     $r = Read-JsonFile "$case\result.json"
     if (-not $r) { throw "no result.json (python exit $code)" }
     if (-not $r.ok) { throw "Fluent run failed: $($r.error)" }

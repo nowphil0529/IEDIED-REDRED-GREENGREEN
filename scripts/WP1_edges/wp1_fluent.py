@@ -4,6 +4,7 @@ Usage: python wp1_fluent.py <case_dir> <params.json>
   Reads <case_dir>\mesh.msh (wp1_mesh.py), solves with PyFluent (batch, no GUI), writes <case_dir>\result.json,
   iterations.csv and fluent_log.txt. Case/data (.cas.h5/.dat.h5) stay in <case_dir> and are not committed.
   params: edge, T_C, rho [kg/m3], mu [Pa s], Q [m3/s], processors, max_iterations
+  Also writes residuals.csv (residual history), axis.csv and walls.csv (node x, r, pressure, velocities) for the report.
 
 Outputs (definitions: docs/WP1_형상/README.md 5절):
   dp_tap = AreaAve(p, tap-up) - AreaAve(p, tap-dn)          -> Cd, C, damping force F = dp_tap * A_ann (main result)
@@ -129,6 +130,29 @@ try:
     with open(os.path.join(CASE, "iterations.csv"), "w") as fh:
         fh.write("\n".join(hist) + "\n")
 
+    # extra outputs for the report; a failure here is logged and does not fail the run
+    exported = {}
+    try:                                           # residual history -> residuals.csv
+        idx, data = session.monitors.get_monitor_set_data(monitor_set_name="residual")
+        names = list(data.keys())
+        with open(os.path.join(CASE, "residuals.csv"), "w") as fh:
+            fh.write("iteration," + ",".join(names) + "\n")
+            for i, n in enumerate(idx):
+                fh.write("%d,%s\n" % (int(n), ",".join("%.6e" % data[k][i] for k in names)))
+        exported["residuals.csv"] = True
+    except Exception as ex:
+        exported["residuals.csv"] = False
+        log("residual export failed: %r" % ex)
+    for fname, zones in (("axis.csv", ["axis"]), ("walls.csv", ["wall-orifice", "face-back", "tap-up", "tap-dn", "wall"])):
+        try:                                       # node values: x, r, p, u, v (recirculation length, wall pressure)
+            s.file.export.ascii(file_name=os.path.join(CASE, fname), surface_name_list=zones, delimiter="comma",
+                                cell_func_domain=["pressure", "x-velocity", "y-velocity"], location="node")
+            exported[fname] = os.path.exists(os.path.join(CASE, fname))
+        except Exception as ex:
+            exported[fname] = False
+            log("%s export failed: %r" % (fname, ex))
+    log("exports: %s" % exported)
+
     # reported value: last value if converged, otherwise the mean of the last 10 chunks (500 iterations)
     tail = rows[-10:]
     dps = [r["dp"] for r in tail]
@@ -148,7 +172,7 @@ try:
                p_up_Pa=pick["pup"], p_dn_Pa=pick["pdn"], p_back_Pa=pick["pback"], dp_back_Pa=pick["pup"] - pick["pback"],
                dp_ch_Pa=pick["pp1"] - pick["pp2"], F_ch_N=(pick["pp1"] - pick["pp2"]) * A_ANN,
                u_out_min=pick.get("uoutmin"), outlet_reverse_flow=(pick["uoutmin"] < 0) if "uoutmin" in pick else None,
-               mass_imbalance_pct=pick["imb"], minutes=(time.time() - t_start) / 60.0)
+               mass_imbalance_pct=pick["imb"], exports=exported, minutes=(time.time() - t_start) / 60.0)
     with open(os.path.join(CASE, "result.json"), "w") as fh:
         json.dump(res, fh, indent=2)
     log("result: " + json.dumps(res))
