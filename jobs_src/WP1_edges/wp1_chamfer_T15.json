@@ -1,0 +1,57 @@
+{
+    "id": "wp1_chamfer_T15",
+    "group": "wp1",
+    "priority": 2,
+    "script": "scripts/WP1_edges/run_wp1_job.ps1",
+    "params": {
+        "edge": "chamfer",
+        "T_C": 15,
+        "rho": 880.0,
+        "mu": 0.0338864,
+        "Q": 3.91e-05,
+        "level": 1.0,
+        "processors": 2,
+        "max_iterations": 5000,
+        "note": "WP1 chamfer 입구, 15 °C (ν 38.51 mm²/s, Re_D 323), 유량 39.1 mL/s 고정"
+    },
+    "needs": {
+        "ansys": true,
+        "ram_gb": 4,
+        "est_minutes": 20,
+        "timeout_minutes": 120
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "mass_imbalance_pct",
+            "min": -0.1,
+            "max": 0.1
+        },
+        {
+            "key": "dp_tap_Pa",
+            "min": 1000
+        },
+        {
+            "key": "Cd",
+            "min": 0.3,
+            "max": 1.2
+        }
+    ],
+    "summary_keys": [
+        "edge",
+        "T_C",
+        "Cd",
+        "F_N",
+        "Re_D",
+        "minutes"
+    ],
+    "max_retries": 1
+}
