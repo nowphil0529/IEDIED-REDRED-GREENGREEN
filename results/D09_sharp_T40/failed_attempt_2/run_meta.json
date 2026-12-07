@@ -1,0 +1,30 @@
+{
+    "job":  "D09_sharp_T40",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "8d7d2e0",
+    "started":  "2026-12-07T17:48:33Z",
+    "ended":  "2026-12-07T17:50:06Z",
+    "minutes":  1.5,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "edge":  "sharp",
+                   "T_C":  40,
+                   "rho":  864.3,
+                   "mu":  0.012961,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  true,
+                   "note":  "WP1 sharp 입구, 40 °C (ν 15.00 mm²/s, Re_D 830), 유량 39.1 mL/s 고정 (Workbench 경로 시험)"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D09_sharp_T40"
+}

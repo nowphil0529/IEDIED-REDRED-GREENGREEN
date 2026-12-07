@@ -1,0 +1,4 @@
+﻿2026-12-08 02:48:37  Mechanical language: lang=en-us
+2026-12-08 02:48:37  RunWB2 (2026 R1): edge sharp, T 40 C, limit 140 min
+2026-12-08 02:50:03  Workbench finished in 1.4 min
+2026-12-08 02:50:03  FAILED: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)

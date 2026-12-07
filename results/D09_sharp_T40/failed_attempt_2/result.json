@@ -1,0 +1,14 @@
+{
+    "status":  "Failed",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "T_C":  40,
+    "cells":  {
+
+              },
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D09_sharp_T40\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "실패: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)"
+              ]
+}
