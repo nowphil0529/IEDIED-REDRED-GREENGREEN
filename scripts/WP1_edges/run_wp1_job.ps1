@@ -73,6 +73,15 @@ function Get-Stage {
 try {
     $wb = Join-Path $env:CAE_ANSYS_ROOT 'Framework\bin\Win64\RunWB2.exe'
     if (-not (Test-Path $wb)) { throw "RunWB2.exe not found: $wb" }
+    # Meshing (Mechanical) closes at start when its language is Korean (docs/LESSONS.md): use en-us, keep a backup.
+    # A missing file means Mechanical follows the Windows language, so it is written as well.
+    $ls = Join-Path $env:APPDATA "Ansys\v$($env:CAE_ANSYS_CODE)\languagesettings.txt"
+    $lt = if (Test-Path $ls) { (Get-Content $ls -Raw).Trim() } else { '(none)' }
+    if ($lt -notmatch 'lang=en') {
+        if (Test-Path $ls) { Copy-Item $ls "$ls.bak_$(Get-Date -Format yyyyMMdd)" -Force }
+        Write-Utf8File $ls 'lang=en-us'
+        Write-Log "Mechanical language was '$lt', set to lang=en-us ($ls)"
+    } else { Write-Log "Mechanical language: $lt" }
     if (Test-Path $case) { Remove-Item -Recurse -Force $case }
     New-Item -ItemType Directory -Force $case | Out-Null
     Write-JsonFile "$case\params.json" $pr
