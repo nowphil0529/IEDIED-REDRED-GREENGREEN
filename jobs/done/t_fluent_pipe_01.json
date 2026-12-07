@@ -83,5 +83,9 @@
                          "result":  "passed",
                          "error":  ""
                      }
-                 ]
+                 ],
+    "approved":  {
+                     "by":  "nowphil0529",
+                     "at":  "2026-12-07T12:34:20Z"
+                 }
 }
