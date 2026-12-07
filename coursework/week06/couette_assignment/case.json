@@ -1,0 +1,48 @@
+{
+  "title": "Lecture 6 Assignment 1 Topic 3-3: Couette flow, L = 0.03 m, b = 2 m, U = 2 m/s (air, a = 1 mm)",
+  "units": "SI (m, kg, s, Pa, N)",
+  "geometry": {
+    "type": "rect_channel",
+    "L": 0.03,
+    "R": 0.001,
+    "edges": {
+      "left": ["wall", "periodic_left"],
+      "right": ["wall", "periodic_right"],
+      "top": ["wall", "wall_moving"],
+      "bottom": ["wall", "wall_fixed"]
+    }
+  },
+  "mesh": {
+    "nx": 75,
+    "ny": 20,
+    "wall_ratio": 1.0,
+    "periodic": ["periodic_left", "periodic_right"]
+  },
+  "physics": {
+    "two_dim_space": "planar",
+    "viscous": "laminar",
+    "material": {
+      "name": "air",
+      "density": 1.225,
+      "viscosity": 1.7894e-05
+    }
+  },
+  "bc": {
+    "moving_wall": {
+      "wall_moving": 2.0
+    }
+  },
+  "solver": {
+    "scheme": "SIMPLE",
+    "iterations": 1000,
+    "check_convergence": false
+  },
+  "post": {
+    "span_b": 2.0,
+    "x_mm": [5, 15, 25]
+  },
+  "hand_calc": {
+    "tau": "mu*U/a = 1.7894e-5*2/0.001 = 0.035788 Pa",
+    "force": "tau*L*b = 0.035788*0.03*2 = 2.1473e-3 N"
+  }
+}

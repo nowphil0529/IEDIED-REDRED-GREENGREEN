@@ -1,0 +1,49 @@
+{
+  "title": "Lecture 6 Couette flow baseline (air, L = 20 mm, a = 1 mm, U = 1 m/s)",
+  "units": "SI (m, kg, s, Pa)",
+  "geometry": {
+    "type": "rect_channel",
+    "L": 0.02,
+    "R": 0.001,
+    "edges": {
+      "left": ["wall", "periodic_left"],
+      "right": ["wall", "periodic_right"],
+      "top": ["wall", "wall_moving"],
+      "bottom": ["wall", "wall_fixed"]
+    }
+  },
+  "mesh": {
+    "nx": 50,
+    "ny": 20,
+    "wall_ratio": 1.0,
+    "periodic": ["periodic_left", "periodic_right"]
+  },
+  "physics": {
+    "two_dim_space": "planar",
+    "viscous": "laminar",
+    "material": {
+      "name": "air",
+      "density": 1.225,
+      "viscosity": 1.7894e-05
+    }
+  },
+  "bc": {
+    "moving_wall": {
+      "wall_moving": 1.0
+    }
+  },
+  "solver": {
+    "scheme": "SIMPLE",
+    "iterations": 1000,
+    "check_convergence": false
+  },
+  "post": {
+    "span_b": 1.0,
+    "x_mm": [5, 10, 15]
+  },
+  "hand_calc": {
+    "profile": "u(y) = U*y/a",
+    "tau": "mu*U/a = 0.017894 Pa",
+    "force_per_1m_span": "tau*L*b = 3.5788e-4 N"
+  }
+}

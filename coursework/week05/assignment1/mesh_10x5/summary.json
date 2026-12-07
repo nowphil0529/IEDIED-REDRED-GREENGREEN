@@ -1,0 +1,12 @@
+{
+  "V_avg": 0.01,
+  "Re": 13.691740248127864,
+  "Le_hand_mm": 13.691740248127866,
+  "tau_fd_fluent": 6.897801722666667e-05,
+  "tau_fd_theory": 7.1576e-05,
+  "u_center_fd_fluent": 0.019241444205,
+  "u_max_theory": 0.02,
+  "Le_wall_shear_2pct_mm": 4.999999888,
+  "Le_centerline_99pct_mm": 35.2660315936431,
+  "wall_shear_first_face_x_mm": 4.999999888
+}
