@@ -139,7 +139,7 @@ function Reset-StaleJobs {
 
 # ---------------------------------------------------------------- claim
 function Select-Job {
-    $finished = @((Get-JobFiles 'done') + (Get-JobFiles 'review') | ForEach-Object { $_.BaseName })
+    $finished = @(@(Get-JobFiles 'done') + @(Get-JobFiles 'review') | ForEach-Object { $_.BaseName })
     $foreignAnsys = (-not $script:HaveAnsysSlot) -or (@(Get-AnsysProcesses).Count -gt 0)
     $cands = foreach ($f in Get-JobFiles 'queue') {
         $j = Read-JsonFile $f.FullName
