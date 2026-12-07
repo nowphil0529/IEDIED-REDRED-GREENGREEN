@@ -1,0 +1,33 @@
+{
+    "job":  "t_fluent_pipe_01",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "d8c1f5d",
+    "started":  "2026-12-07T12:28:19Z",
+    "ended":  "2026-12-07T12:29:52Z",
+    "minutes":  1.5,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "R_mm":  1.0,
+                   "L_mm":  60.0,
+                   "nx":  120,
+                   "ny":  20,
+                   "planes_mm":  [
+                                     18.0,
+                                     54.0
+                                 ],
+                   "rho":  860.0,
+                   "mu":  0.03,
+                   "U":  1.0,
+                   "processors":  2,
+                   "note":  "Fluent 작업자 점검: 원관 층류(Re 57, 포크 오일 수준 점도) 압력 강하·중심 속도를 Hagen-Poiseuille와 비교"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\t_fluent_pipe_01"
+}
