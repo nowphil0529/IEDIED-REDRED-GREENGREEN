@@ -1,0 +1,4 @@
+2026-12-08 01:57:56  WP1 start: C:\cfdwork\ied-worker\work\wp1_sharp_T40\case, edge sharp, T 40 C, 2 processes, Fluent 25.2.0
+2026-12-08 02:01:06  set: axisymmetric laminar, rho 864.3, mu 0.012961, Q 3.91e-05 m3/s, U_in 0.0311148, U_bore 3.1115 m/s, Re_D 830.0
+2026-12-08 02:01:28  u_out_min report not available: ValueError("'field' has no attribute 'x-velocity'.\nThe most similar names are: axial-velocity, mesh-x-velocity, radial-velocity, mesh-y-velocity, daxial-velocity-dy")
+2026-12-08 02:07:24  FAILED: RuntimeError('CDR: invalid argument [1]: wrong type [not a pair]\nError Object: #f')

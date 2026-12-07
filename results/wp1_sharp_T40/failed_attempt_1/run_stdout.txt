@@ -1,0 +1,7 @@
+2026-12-08 01:57:53  python: C:\cfdwork\ied-worker\pyfluent-venv\Scripts\python.exe
+2026-12-08 01:57:54  mesh: {"edge": "sharp", "level": 1.0, "cells": 78484, "nodes": 79490, "faces": {"axis": 727, "interior": 155651, "inlet": 147, "plane_p1": 147, "wall": 721, "wall-orifice": 114, "tap-up": 5, "plane_p2": 165, "face-back": 125, "tap-dn": 6, "outlet": 165}, "min_area_mm2": 5.298602381920148e-05, "max_aspect": 298.5473805035527, "max_angle_dev_deg": 9.9016972399113e-10, "h_min_mm": 0.006666666666665044, "h_max_mm": 1.9903158700236077}
+2026-12-08 02:07:26    stopping leftover cx2520 (17324)
+2026-12-08 02:07:27    stopping leftover fl2520 (23360)
+2026-12-08 02:07:27    stopping leftover fluent (2748)
+2026-12-08 02:07:27    stopping leftover fluent (15748)
+2026-12-08 02:07:27  FAILED: Fluent run failed: RuntimeError('CDR: invalid argument [1]: wrong type [not a pair]\nError Object: #f')

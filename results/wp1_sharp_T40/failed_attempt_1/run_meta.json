@@ -1,0 +1,29 @@
+{
+    "job":  "wp1_sharp_T40",
+    "worker":  "KBG0503",
+    "github":  "KBG0503",
+    "computer":  "DESKTOP-TB70GFK",
+    "ansys":  "2025 R2",
+    "main_commit":  "2603b66",
+    "started":  "2026-12-07T16:57:46Z",
+    "ended":  "2026-12-07T17:07:42Z",
+    "minutes":  9.86,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "edge":  "sharp",
+                   "T_C":  40,
+                   "rho":  864.3,
+                   "mu":  0.012961,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "note":  "WP1 sharp 입구, 40 °C (ν 15.00 mm²/s, Re_D 830), 유량 39.1 mL/s 고정 (시험 케이스: 가장 높은 Re)"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\wp1_sharp_T40"
+}
