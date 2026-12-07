@@ -9,7 +9,7 @@
     "cores":  10,
     "ram_gb":  16,
     "registered":  "2026-12-07T12:23:23Z",
-    "last_seen":  "2026-12-07T12:28:16Z",
-    "state":  "idle",
-    "job":  ""
+    "last_seen":  "2026-12-07T12:28:19Z",
+    "state":  "running",
+    "job":  "t_fluent_pipe_01"
 }
