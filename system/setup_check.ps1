@@ -34,7 +34,13 @@ if (Assert-Git) {
 if (Assert-Git) {
     $env:GCM_INTERACTIVE = 'auto'
     try {
-        $cred = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
+        # Do not pipe the request into git: on Windows PowerShell 5.1 with the UTF-8 system locale the pipe adds a
+        # BOM, git then reports "missing protocol field" and the check fails although a login is stored.
+        $credIn = [IO.Path]::GetTempFileName()
+        try {
+            [IO.File]::WriteAllText($credIn, "protocol=https`nhost=github.com`n`n", (New-Object Text.UTF8Encoding $false))
+            $cred = cmd /c "git credential fill < `"$credIn`" 2>nul"
+        } finally { Remove-Item $credIn -ErrorAction SilentlyContinue }
         $tok = ($cred | Where-Object { $_ -like 'password=*' }) -replace '^password=', ''
         if (-not $tok) { throw 'no credential' }
         $hdr = @{ Authorization = "token $tok"; Accept = 'application/vnd.github+json'; 'User-Agent' = 'cfd-worker-setup' }
