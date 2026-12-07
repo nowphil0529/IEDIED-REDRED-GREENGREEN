@@ -1,6 +1,6 @@
 {
-    "name":  "wp1",
-    "ansys":  null,
-    "consecutive_failures":  2,
-    "paused":  true
+    "name": "wp1",
+    "ansys": null,
+    "consecutive_failures": 0,
+    "paused": false
 }
