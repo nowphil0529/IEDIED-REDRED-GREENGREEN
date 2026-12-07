@@ -1,0 +1,5 @@
+2026-12-07 21:23:50  pipe check start: C:\cfdwork\ied-worker\work\t_fluent_pipe_01\case, 2 processes, Fluent 26.1.0
+2026-12-07 21:25:57  set: axisymmetric laminar, rho 860, mu 0.03, U 1 m/s, R 1 mm, Re 57.3
+2026-12-07 21:26:19  it 50: dp 0.0000 Pa, u_max 1.00000 m/s, mass imbalance 200.00000 %
+2026-12-07 21:26:22  it 100: dp 0.0000 Pa, u_max 1.00000 m/s, mass imbalance nan %
+2026-12-07 21:26:22  FAILED: RuntimeError('values did not change between chunks: iterate probably failed silently')

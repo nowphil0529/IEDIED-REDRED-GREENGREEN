@@ -1,0 +1,7 @@
+﻿2026-12-07 21:23:48  python: C:\Users\user\ansys-work\.venv\Scripts\python.exe
+2026-12-07 21:23:48  mesh: {"cells": 2400, "nodes": 2541, "faces": {"inlet": 20, "interior": 4620, "plane_1": 20, "plane_2": 20, "outlet": 20, "axis": 120, "wall": 120}, "R_mm": 1.0, "L_mm": 60.0, "nx": 120, "ny": 20, "planes_mm": [18.0, 54.0], "dy_wall_mm": 0.07188601013545382}
+2026-12-07 21:26:23    stopping leftover cx2610 (14416)
+2026-12-07 21:26:23    stopping leftover fl2610 (36564)
+2026-12-07 21:26:24    stopping leftover fluent (10156)
+2026-12-07 21:26:24    stopping leftover fluent (38760)
+2026-12-07 21:26:25  FAILED: Fluent run failed: RuntimeError('values did not change between chunks: iterate probably failed silently')
