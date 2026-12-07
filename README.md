@@ -17,7 +17,6 @@ IED 프로젝트(쇼크업소버 오리피스 유동, 주로 ANSYS Fluent)의 �
 | `results/<작업 id>/` | 작업자가 올린 결과(result.json, CSV, 그림, 로그) |
 | `docs/` | 계획, 근거, 교훈 |
 | `templates/` | 작업 틀과 시험 작업 (`fluent_pipe/` = Fluent 작업 기본 틀) |
-| `coursework/` | 프로젝트 전에 한 수업 과제(Lecture 05·06 원관 층류·난류, Couette) PyFluent 기록과 대화형 Fluent 도구 `cfd_lab` |
 | `queue` 브랜치 | 작업 상태와 현황판(`STATUS.md`). 작업자가 자동으로 관리한다 |
 
 ## 규칙
