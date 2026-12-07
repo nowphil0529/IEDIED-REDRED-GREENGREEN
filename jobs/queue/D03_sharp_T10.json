@@ -1,0 +1,69 @@
+{
+    "id": "D03_sharp_T10",
+    "group": "D03",
+    "priority": 2,
+    "script": "scripts/WP1_edges/run_wp1_job.ps1",
+    "params": {
+        "edge": "sharp",
+        "T_C": 10,
+        "rho": 883.121,
+        "mu": 0.0428904,
+        "Q": 3.91e-05,
+        "level": 1.0,
+        "processors": 2,
+        "max_iterations": 5000,
+        "keep_images": false,
+        "note": "WP1 sharp 입구, 10 °C (ν 48.57 mm²/s, Re_D 256), 유량 39.1 mL/s 고정"
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 6,
+        "est_minutes": 30,
+        "timeout_minutes": 150
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md",
+        "iterations.csv",
+        "residuals.csv",
+        "axis.csv",
+        "walls.csv"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "mass_imbalance_pct",
+            "min": -0.1,
+            "max": 0.1
+        },
+        {
+            "key": "dp_tap_Pa",
+            "min": 1000
+        },
+        {
+            "key": "Cd",
+            "min": 0.3,
+            "max": 1.2
+        }
+    ],
+    "summary_keys": [
+        "edge",
+        "T_C",
+        "Cd",
+        "F_N",
+        "Re_D",
+        "minutes"
+    ],
+    "max_retries": 2,
+    "depends_on": [
+        "D09_sharp_T40"
+    ],
+    "added": "2026-12-07T17:45:47Z"
+}
