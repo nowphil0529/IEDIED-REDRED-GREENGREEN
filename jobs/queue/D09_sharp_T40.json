@@ -71,13 +71,14 @@
                          "ended":  "2026-12-07T17:48:27Z",
                          "result":  "failed",
                          "error":  "script exit code 1"
+                     },
+                     {
+                         "worker":  "nowphil0529-2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-07T17:48:33Z",
+                         "ended":  "2026-12-07T17:50:10Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
                      }
-                 ],
-    "claim":  {
-                  "worker":  "nowphil0529-2",
-                  "ansys":  "2026 R1",
-                  "token":  "b6f695756831",
-                  "started":  "2026-12-07T17:48:33Z",
-                  "heartbeat":  "2026-12-07T17:48:33Z"
-              }
+                 ]
 }
