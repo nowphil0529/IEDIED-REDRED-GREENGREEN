@@ -2,6 +2,8 @@
 
 Golijanek-Jędrzejczyk & Mrowiec, *Scientific Reports* 13, 15411 (2023)의 원통형 오리피스 실험을 ANSYS Fluent로 다시 계산해 유량계수 C를 비교한 기록이다. 작업자 시스템이 생기기 전에 한 노트북(nowphil0529, `C:\cfdwork\ied_v2`)에서 직접 돌렸다. 이 폴더는 그 원본 폴더를 같은 구조로 옮긴 것이다.
 
+**설계변수, 설정, 메시, 수렴, 결과를 한 번에 정리한 문서: [VALIDATION_SUMMARY.md](VALIDATION_SUMMARY.md)**
+
 [MIDTERM_SUMMARY.md](../../docs/MIDTERM_SUMMARY.md) 4.1절의 V1~V4와 겹친다. 무엇이 끝났고 무엇이 남았는지는 아래 "검증 항목과의 관계"에 정리했다.
 
 ## 1. 해석 조건
