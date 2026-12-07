@@ -1,19 +1,19 @@
 {
-    "id": "wp1_chamfer_T00",
-    "group": "wp1",
+    "id": "D22_round_T15",
+    "group": "D22",
     "priority": 2,
     "script": "scripts/WP1_edges/run_wp1_job.ps1",
     "params": {
-        "edge": "chamfer",
-        "T_C": 0,
-        "rho": 889.341,
-        "mu": 0.0726866,
+        "edge": "round",
+        "T_C": 15,
+        "rho": 880.0,
+        "mu": 0.0338864,
         "Q": 3.91e-05,
         "level": 1.0,
         "processors": 2,
         "max_iterations": 5000,
         "keep_images": false,
-        "note": "WP1 chamfer 입구, 0 °C (ν 81.73 mm²/s, Re_D 152), 유량 39.1 mL/s 고정"
+        "note": "WP1 round 입구, 15 °C (ν 38.51 mm²/s, Re_D 323), 유량 39.1 mL/s 고정"
     },
     "needs": {
         "ansys": true,

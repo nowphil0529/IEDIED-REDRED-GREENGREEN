@@ -1,6 +1,7 @@
 """Write the WP1 job files: 3 edge shapes x 9 oil temperatures (0..40 C, 5 C steps), flow rate fixed.
 
-Usage: python make_jobs.py            -> jobs_src/WP1_edges/wp1_<edge>_T<TT>.json (27 files)
+Usage: python make_jobs.py            -> jobs_src/WP1_edges/D<NN>_<edge>_T<TT>.json (27 files)
+Job ids follow docs/해석계획/ANSYS_해석계획.md: D01-D09 sharp, D10-D18 chamfer, D19-D27 round (0, 5, ..., 40 C).
 Route: Workbench (run_wp1_job.ps1 -> wp1_wb.wbjn). Mesh pictures are kept for the 40 C job of each shape.
 Oil (MIDTERM_SUMMARY 2.2, Castrol Fork Oil 10W):
   density   ASTM D1250 form, rho15 = 880 kg/m3, alpha15 = 7.1e-4 /C: rho = rho15 exp(-a dT (1 + 0.8 a dT))
@@ -27,12 +28,16 @@ def oil(T):
     return rho, nu * 1e-6 * rho, nu
 
 
+def work_id(edge, T):
+    return "D%02d" % (EDGES.index(edge) * 9 + T // 5 + 1)
+
+
 def job(edge, T):
     rho, mu, nu = oil(T)
     re = (Q / (math.pi * D_BORE ** 2 / 4)) * D_BORE / (nu * 1e-6)
     return {
-        "id": "wp1_%s_T%02d" % (edge, T),
-        "group": "wp1",
+        "id": "%s_%s_T%02d" % (work_id(edge, T), edge, T),
+        "group": work_id(edge, T),
         "priority": 2,
         "script": "scripts/WP1_edges/run_wp1_job.ps1",
         "params": {

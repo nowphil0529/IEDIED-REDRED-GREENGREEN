@@ -1,19 +1,19 @@
 {
-    "id": "wp1_round_T20",
-    "group": "wp1",
+    "id": "D04_sharp_T15",
+    "group": "D04",
     "priority": 2,
     "script": "scripts/WP1_edges/run_wp1_job.ps1",
     "params": {
-        "edge": "round",
-        "T_C": 20,
-        "rho": 876.873,
-        "mu": 0.0272145,
+        "edge": "sharp",
+        "T_C": 15,
+        "rho": 880.0,
+        "mu": 0.0338864,
         "Q": 3.91e-05,
         "level": 1.0,
         "processors": 2,
         "max_iterations": 5000,
         "keep_images": false,
-        "note": "WP1 round 입구, 20 °C (ν 31.04 mm²/s, Re_D 401), 유량 39.1 mL/s 고정"
+        "note": "WP1 sharp 입구, 15 °C (ν 38.51 mm²/s, Re_D 323), 유량 39.1 mL/s 고정"
     },
     "needs": {
         "ansys": true,

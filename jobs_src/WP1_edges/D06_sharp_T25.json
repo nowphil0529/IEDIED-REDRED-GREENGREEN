@@ -1,19 +1,19 @@
 {
-    "id": "wp1_chamfer_T15",
-    "group": "wp1",
+    "id": "D06_sharp_T25",
+    "group": "D06",
     "priority": 2,
     "script": "scripts/WP1_edges/run_wp1_job.ps1",
     "params": {
-        "edge": "chamfer",
-        "T_C": 15,
-        "rho": 880.0,
-        "mu": 0.0338864,
+        "edge": "sharp",
+        "T_C": 25,
+        "rho": 873.739,
+        "mu": 0.0221827,
         "Q": 3.91e-05,
         "level": 1.0,
         "processors": 2,
         "max_iterations": 5000,
         "keep_images": false,
-        "note": "WP1 chamfer 입구, 15 °C (ν 38.51 mm²/s, Re_D 323), 유량 39.1 mL/s 고정"
+        "note": "WP1 sharp 입구, 25 °C (ν 25.39 mm²/s, Re_D 490), 유량 39.1 mL/s 고정"
     },
     "needs": {
         "ansys": true,
