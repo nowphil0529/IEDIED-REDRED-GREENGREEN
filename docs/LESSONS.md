@@ -38,11 +38,11 @@ CAECAE-1에서 가져온 문서다(2026-12-07). 기본은 `docs/caecae/03_troubl
 - 사이클릭 정적 해석에서도 솔버 절점은 메시 절점의 2배다.
 - 매번 나오지만 결과에 영향 없던 메시지: `Invalid "Geometry"`, 강체 운동 경고. 이론값과 맞는지로 확인했다.
 
-
 ## 3-1. Fluent 직접 만든 .msh (IED, 2026-12-07)
 
 - Fluent ASCII .msh의 면 `(n0 n1 c0 c1)`에서 **c0는 n0 → n1로 걸을 때 왼쪽 셀**이다. 반대로 쓰면 읽기는 되지만 셀 전부가 음의 체적("left-handed faces", "non-positive volume")이 되고, iterate가 오류 없이 값만 그대로 둔다(출구 질량유량 nan). 시험 작업 `t_fluent_pipe_01` 첫 실행이 이것으로 실패했다. 새 격자 생성기는 `coursework/cfd_lab/geometry/rect_axisym.py`의 규칙을 따르고, 넣기 전에 `mesh.check()` 출력에 left-handed가 없는지 본다.
 - 두 번째 묶음 뒤 값이 그대로면 실패로 보는 `pipe_fluent.py`의 검사가 이 경우를 잡았다. 새 Fluent 스크립트에도 넣는다.
+
 ## 4. 운영
 
 - PowerShell `Set-Content -Encoding UTF8`은 BOM을 붙인다(README가 깨짐). `[IO.File]::WriteAllText(경로, 내용, (New-Object Text.UTF8Encoding $false))`를 쓴다.
