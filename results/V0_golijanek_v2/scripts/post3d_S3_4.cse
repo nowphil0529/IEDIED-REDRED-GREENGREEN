@@ -1,0 +1,241 @@
+COMMAND FILE:
+  CFX Post Version = 26.1
+END
+> load filename=C:/cfdwork/ied_v2/05_solve/S3_4.cas.h5
+
+PLANE: Mid plane
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = XY Plane
+  Z = 0 [m]
+  Visibility = Off
+END
+CONTOUR: P mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Mid plane
+  Colour Variable = Pressure
+  Number of Contours = 41
+  Visibility = Off
+END
+CONTOUR: V mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Mid plane
+  Colour Variable = Velocity
+  Number of Contours = 41
+  Visibility = Off
+END
+CONTOUR: P orifice wall
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = wall-orifice
+  Colour Variable = Pressure
+  Number of Contours = 41
+  Visibility = Off
+END
+PLANE: Mesh mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = XY Plane
+  Z = 0 [m]
+  Draw Faces = Off
+  Draw Lines = On
+  Visibility = Off
+END
+PLANE: Slice 0
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = -0.05 [m]
+  Visibility = Off
+END
+PLANE: Slice 1
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.0125 [m]
+  Visibility = Off
+END
+PLANE: Slice 2
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.075 [m]
+  Visibility = Off
+END
+PLANE: Slice 3
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.2 [m]
+  Visibility = Off
+END
+CONTOUR: V slices
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Slice 0,/PLANE:Slice 1,/PLANE:Slice 2,/PLANE:Slice 3
+  Colour Variable = Velocity
+  Number of Contours = 41
+  Visibility = Off
+END
+CONTOUR:P mid
+  Visibility = On
+END
+CONTOUR:V mid
+  Visibility = Off
+END
+CONTOUR:P orifice wall
+  Visibility = Off
+END
+PLANE:Mesh mid
+  Visibility = Off
+END
+CONTOUR:V slices
+  Visibility = Off
+END
+VIEW:View 1
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.03, 0.0, 0.0
+    Scale = 9
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+  END
+END
+HARDCOPY:
+  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S3_4_p_mid.png
+  Hardcopy Format = png
+  Image Width = 1800
+  Image Height = 1000
+  White Background = On
+  Antialiasing = On
+  Use Screen Size = Off
+END
+>print
+CONTOUR:P mid
+  Visibility = Off
+END
+CONTOUR:V mid
+  Visibility = On
+END
+CONTOUR:P orifice wall
+  Visibility = Off
+END
+PLANE:Mesh mid
+  Visibility = Off
+END
+CONTOUR:V slices
+  Visibility = Off
+END
+VIEW:View 1
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.03, 0.0, 0.0
+    Scale = 9
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+  END
+END
+HARDCOPY:
+  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S3_4_v_mid.png
+  Hardcopy Format = png
+  Image Width = 1800
+  Image Height = 1000
+  White Background = On
+  Antialiasing = On
+  Use Screen Size = Off
+END
+>print
+CONTOUR:P mid
+  Visibility = Off
+END
+CONTOUR:V mid
+  Visibility = Off
+END
+CONTOUR:P orifice wall
+  Visibility = Off
+END
+PLANE:Mesh mid
+  Visibility = On
+END
+CONTOUR:V slices
+  Visibility = Off
+END
+VIEW:View 1
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.03, 0.0, 0.0
+    Scale = 9
+    Pan = 0, 0
+    Rotation Quaternion = 0, 0, 0, 1
+  END
+END
+HARDCOPY:
+  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S3_4_mesh_mid.png
+  Hardcopy Format = png
+  Image Width = 1800
+  Image Height = 1000
+  White Background = On
+  Antialiasing = On
+  Use Screen Size = Off
+END
+>print
+CONTOUR:P mid
+  Visibility = On
+END
+CONTOUR:V mid
+  Visibility = Off
+END
+CONTOUR:P orifice wall
+  Visibility = Off
+END
+PLANE:Mesh mid
+  Visibility = Off
+END
+CONTOUR:V slices
+  Visibility = On
+END
+VIEW:View 1
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.05, 0.0, 0.0
+    Scale = 5
+    Pan = 0, 0
+    Rotation Quaternion = -0.2, 0.35, 0.08, 0.91
+  END
+END
+HARDCOPY:
+  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S3_4_iso_slices.png
+  Hardcopy Format = png
+  Image Width = 1800
+  Image Height = 1000
+  White Background = On
+  Antialiasing = On
+  Use Screen Size = Off
+END
+>print
+CONTOUR:P mid
+  Visibility = Off
+END
+CONTOUR:V mid
+  Visibility = On
+END
+CONTOUR:P orifice wall
+  Visibility = On
+END
+PLANE:Mesh mid
+  Visibility = Off
+END
+CONTOUR:V slices
+  Visibility = Off
+END
+VIEW:View 1
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.05, 0.0, 0.0
+    Scale = 5
+    Pan = 0, 0
+    Rotation Quaternion = -0.2, 0.35, 0.08, 0.91
+  END
+END
+HARDCOPY:
+  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S3_4_iso_wall.png
+  Hardcopy Format = png
+  Image Width = 1800
+  Image Height = 1000
+  White Background = On
+  Antialiasing = On
+  Use Screen Size = Off
+END
+>print

@@ -1,0 +1,62 @@
+# encoding: utf-8
+# Workbench 2026 R1 journal (ied_v2): create design points from 05_solve\dp_table.json, retain their data,
+# update them one by one (progress saved after each), export the parameter table.
+import json
+LOG = r"C:\cfdwork\ied_v2\logs\wb_dps.log"
+f = open(LOG, "a")
+
+
+def w(m):
+    f.write(str(m) + "\n")
+    f.flush()
+
+
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    rows = json.load(open(r"C:\cfdwork\ied_v2\05_solve\dp_table.json"))
+    P = {}
+    for p in Parameters.GetAllParameters():
+        P[p.DisplayText] = p
+        w("param %s %s %s" % (p.Name, p.DisplayText, p.Value))
+
+    def unit(p):
+        s = str(p.Value)
+        return (" [" + s.split("[", 1)[1]) if "[" in s else ""
+
+    dps = list(Parameters.GetAllDesignPoints())
+    w("existing design points: %d" % len(dps))
+    # DP0 = rows[0]; create the rest if missing
+    while len(dps) < len(rows):
+        dps.append(Parameters.CreateDesignPoint())
+    for dp, r in zip(dps, rows):
+        for key, name in (("rho", "rho_in"), ("mu", "mu_in"), ("U", "U_in"), ("profile", "profile")):
+            dp.SetParameterExpression(Parameter=P[name], Expression="%r%s" % (r[key], unit(P[name])))
+        try:
+            dp.Retained = True
+        except Exception as ex:
+            w("retain failed %s" % ex)
+        try:
+            dp.Note = r["id"]
+        except Exception:
+            pass
+    Save(Overwrite=True)
+    w("design points set: %d" % len(dps))
+    for i, (dp, r) in enumerate(zip(dps, rows)):
+        if i == 0:
+            continue                       # DP0 already solved by wb_setup.wbjn
+        try:
+            UpdateAllDesignPoints(DesignPoints=[dp])
+            outs = ["%s=%s" % (n, dp.GetParameterValue(P[n])) for n in ("dp_tap", "C_cfd", "Re_D")]
+            w("DP%d %s done: %s" % (i, r["id"], " ".join(outs)))
+        except Exception as ex:
+            w("DP%d %s FAILED: %s" % (i, r["id"], ex))
+        Save(Overwrite=True)
+    Parameters.ExportAllDesignPointsData(FilePath="C:/cfdwork/ied_v2/05_solve/design_points.csv")
+    w("exported table")
+except Exception as ex:
+    w("ERROR %s" % ex)
+    try:
+        Save(Overwrite=True)
+    except Exception:
+        pass
+f.close()

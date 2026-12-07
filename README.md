@@ -3,6 +3,7 @@
 IED 프로젝트(쇼크업소버 오리피스 유동, 주로 ANSYS Fluent)의 해석을 노트북 여러 대에서 무인으로 나눠 돌리고, 결과를 이 저장소에 모은다. 운영 방식은 [CAECAE-1](https://github.com/nowphil0529/CAECAE-1)과 같다.
 
 - **연구 내용 (중간발표까지의 스토리라인, 참고문헌, 남은 검증): [docs/MIDTERM_SUMMARY.md](docs/MIDTERM_SUMMARY.md)**
+- **Golijanek(2023) 오리피스 CFD 검증 v2 (12점, 작업자 시스템 이전): [results/V0_golijanek_v2/](results/V0_golijanek_v2/README.md)**
 - 작업자 설치·사용: [docs/WORKER_GUIDE.md](docs/WORKER_GUIDE.md)
 - 시스템 설계: [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
 - 교훈 모음(CAECAE-1에서 가져옴): [docs/LESSONS.md](docs/LESSONS.md), [docs/caecae/](docs/caecae/)

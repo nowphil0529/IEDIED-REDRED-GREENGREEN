@@ -1,0 +1,23 @@
+# encoding: utf-8
+# Separate project: medium mesh of the 50D-downstream geometry (outlet-length check at high Re).
+LOG = r"C:\cfdwork\ied_v2\logs\wb_mesh_long.log"
+f = open(LOG, "w")
+try:
+    sysx = GetTemplate(TemplateName="Fluid Flow").CreateSystem()
+    sysx.DisplayText = "Orifice (medium mesh, 50D downstream)"
+    Save(FilePath="C:/cfdwork/ied_v2/wb/mesh_long.wbpj", Overwrite=True)
+    geo = sysx.GetContainer(ComponentName="Geometry")
+    geo.GetGeometryProperties().GeometryImportAnalysisType = "AnalysisType_2D"
+    geo.SetFile(FilePath="C:/cfdwork/ied_v2/02_geometry/orifice_2d_long50D.scdocx")
+    sysx.GetComponent(Name="Geometry").Update(AllDependencies=True)
+    m = sysx.GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=False)
+    m.SendCommand(Language="Python", Command='LEVEL = 1.0\nTAG = "long50D"\nSHOTS = False\nXO_M = 2.525\n' +
+                  open(r"C:\cfdwork\ied_v2\scripts\wb_mesh.py").read())
+    m.Exit()
+    sysx.GetComponent(Name="Mesh").Update(AllDependencies=True)
+    Save(Overwrite=True)
+    f.write("ok\n")
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+f.close()

@@ -1,0 +1,3 @@
+/file/read-case "C:/cfdwork/ied_v2/03_mesh/orifice_medium.msh"
+/define/models/axisymmetric? yes
+/file/read-journal "C:/cfdwork/ied_v2/scripts/probe_api.py"

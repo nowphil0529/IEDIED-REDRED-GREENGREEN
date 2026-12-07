@@ -1,0 +1,36 @@
+﻿# encoding: utf-8
+# Separate Workbench project: coarse (x0.5) and fine (x2) meshes of the same geometry for the grid study.
+LOG = r"C:\cfdwork\ied_v2\logs\wb_mesh_levels.log"
+PROJ = "C:/cfdwork/ied_v2/wb/mesh_levels.wbpj"
+MESHPY = open(r"C:\cfdwork\ied_v2\scripts\wb_mesh.py").read()
+SHOTPY = open(r"C:\cfdwork\ied_v2\scripts\wb_mesh_shots.py").read()
+f = open(LOG, "w")
+try:
+    systems = []
+    for i, (tag, lev) in enumerate((("coarse", 0.5), ("fine", 2.0))):
+        sysx = GetTemplate(TemplateName="Fluid Flow").CreateSystem(Position="Below", RelativeTo=systems[-1]) if systems \
+            else GetTemplate(TemplateName="Fluid Flow").CreateSystem()
+        sysx.DisplayText = "Orifice (%s mesh)" % tag
+        systems.append(sysx)
+        if i == 0:
+            Save(FilePath=PROJ, Overwrite=True)
+        geo = sysx.GetContainer(ComponentName="Geometry")
+        geo.GetGeometryProperties().GeometryImportAnalysisType = "AnalysisType_2D"
+        geo.SetFile(FilePath="C:/cfdwork/ied_v2/02_geometry/orifice_2d.scdocx")
+        sysx.GetComponent(Name="Geometry").Update(AllDependencies=True)
+        m = sysx.GetContainer(ComponentName="Mesh")
+        m.Edit(Interactive=False)
+        m.SendCommand(Language="Python", Command='LEVEL = %s\nTAG = "%s"\nSHOTS = False\n' % (lev, tag) + MESHPY)
+        m.SendCommand(Language="Python", Command='TAG = "%s"\n' % tag + SHOTPY)
+        m.Exit()
+        sysx.GetComponent(Name="Mesh").Update(AllDependencies=True)
+        f.write("%s mesh ok\n" % tag)
+        Save(Overwrite=True)
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+    try:
+        Save(Overwrite=True)
+    except Exception:
+        pass
+f.close()
+

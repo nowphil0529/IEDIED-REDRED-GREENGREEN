@@ -1,0 +1,22 @@
+/file/start-transcript "C:/cfdwork/ied_v2/logs/probe1.trn"
+/file/read-case "C:/cfdwork/ied_v2/03_mesh/orifice_medium.msh"
+/define/boundary-conditions/list-zones
+/define/named-expressions/
+?
+q
+/define/named-expressions/add
+?
+q
+q
+/define/parameters/
+?
+q
+/solve/report-definitions/
+?
+q
+/solve/report-definitions/add
+?
+q
+q
+/file/stop-transcript
+/exit yes

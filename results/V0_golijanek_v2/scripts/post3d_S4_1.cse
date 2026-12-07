@@ -1,0 +1,101 @@
+COMMAND FILE:
+  CFX Post Version = 26.1
+END
+# CFD-Post 2026 R1 batch: 3D pictures of a revolved axisymmetric result. Case path is substituted by
+# post3d.ps1 (C:/cfdwork/ied_v2/05_solve/S4_1.cas.h5, S4_1). The 2D case is revolved to 3D by CFD-Post on load.
+> load filename=C:/cfdwork/ied_v2/05_solve/S4_1.cas.h5
+
+PLANE: Mid plane
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = XY Plane
+  Z = 0 [m]
+  Visibility = Off
+END
+
+CONTOUR: P mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Mid plane
+  Colour Variable = Pressure
+  Number of Contours = 41
+  Visibility = Off
+END
+
+CONTOUR: V mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Mid plane
+  Colour Variable = Velocity
+  Number of Contours = 41
+  Visibility = Off
+END
+
+CONTOUR: P orifice wall
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = wall-orifice
+  Colour Variable = Pressure
+  Number of Contours = 41
+  Visibility = Off
+END
+
+PLANE: Mesh mid
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = XY Plane
+  Z = 0 [m]
+  Draw Faces = Off
+  Draw Lines = On
+  Line Colour = 0.15, 0.15, 0.15
+  Visibility = Off
+END
+
+# ---- velocity on circular cross-sections downstream of the orifice
+PLANE: Slice 1
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.0125 [m]
+  Visibility = Off
+END
+PLANE: Slice 2
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.075 [m]
+  Visibility = Off
+END
+PLANE: Slice 3
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = 0.2 [m]
+  Visibility = Off
+END
+PLANE: Slice 0
+  Domain List = /DOMAIN GROUP:All Domains
+  Option = YZ Plane
+  X = -0.05 [m]
+  Visibility = Off
+END
+CONTOUR: V slices
+  Domain List = /DOMAIN GROUP:All Domains
+  Location List = /PLANE:Slice 0,/PLANE:Slice 1,/PLANE:Slice 2,/PLANE:Slice 3
+  Colour Variable = Velocity
+  Number of Contours = 41
+  Visibility = Off
+END
+
+!sub shot { my ($name, $objs, $cam) = @_;
+!  foreach my $o ('CONTOUR:P mid','CONTOUR:V mid','CONTOUR:P orifice wall','PLANE:Mesh mid','CONTOUR:V slices') {
+!    my $vis = (grep { $_ eq $o } @$objs) ? 'On' : 'Off';
+!    print "set $o $vis\n";
+!    CFXPost::Execute("$o\n  Visibility = $vis\nEND\n");
+!  }
+!  CFXPost::Execute("VIEW:View 1\n  CAMERA:\n    Option = Pivot Point and Quaternion\n$cam  END\nEND\n");
+!  CFXPost::Execute("HARDCOPY:\n  Hardcopy Filename = C:/cfdwork/ied_v2/06_results/post3d/S4_1_$name.png\n  Hardcopy Format = png\n  Image Width = 1800\n  Image Height = 1000\n  White Background = On\n  Antialiasing = On\n  Use Screen Size = Off\nEND\n");
+!  CFXPost::Execute(">print\n");
+!}
+!my $front = "    Pivot Point = 0.03, 0.0, 0.0\n    Scale = 9\n    Pan = 0, 0\n    Rotation Quaternion = 0, 0, 0, 1\n";
+!my $iso = "    Pivot Point = 0.04, 0.0, 0.0\n    Scale = 6\n    Pan = 0, 0\n    Rotation Quaternion = -0.2, 0.35, 0.08, 0.91\n";
+!shot('p_mid', ['CONTOUR:P mid'], $front);
+!shot('v_mid', ['CONTOUR:V mid'], $front);
+!shot('mesh_mid', ['PLANE:Mesh mid'], $front);
+!shot('iso_slices', ['CONTOUR:V slices','CONTOUR:P mid'], $iso);
+!shot('iso_wall', ['CONTOUR:P orifice wall','CONTOUR:V mid'], $iso);
+!print "POST3D DONE\n";
+
+

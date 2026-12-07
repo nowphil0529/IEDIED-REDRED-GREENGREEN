@@ -1,0 +1,7 @@
+/file/start-transcript "C:/cfdwork/ied_v2/logs/probe5.trn"
+/file/read-case "C:/cfdwork/ied_v2/03_mesh/orifice_medium.msh"
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_setup.py"
+
+/file/read-journal "C:/cfdwork/ied_v2/scripts/probe_run.py"
+
+

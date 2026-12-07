@@ -1,0 +1,24 @@
+# encoding: utf-8
+LOG = r"C:\cfdwork\ied_v2\logs\wb_probe_params.log"
+f = open(LOG, "w")
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    sys1 = GetAllSystems()[0]
+    setup1 = sys1.GetContainer(ComponentName="Setup")
+    setup1.Edit()
+    import time
+    for attempt in range(20):
+        try:
+            setup1.SendCommand(Command="/report/system/proc-stats")
+            break
+        except Exception:
+            time.sleep(15)
+    setup1.SendCommand(Command='/file/read-journal "C:/cfdwork/ied_v2/scripts/probe_params.py"\n')
+    setup1.Exit()
+    for p in Parameters.GetAllParameters():
+        f.write("param %s %s %s %s\n" % (p.Name, p.DisplayText, p.Usage, p.Value))
+    f.write("props: %s\n" % [m for m in dir(setup1) if 'aram' in m])
+    Save(Overwrite=True)
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+f.close()

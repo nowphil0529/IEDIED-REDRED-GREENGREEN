@@ -1,0 +1,755 @@
+<title>오리피스 CFD 설정 매뉴얼</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab manual. Sticky step index on the left, one "setting sheet" per Ansys window: screenshot, value table (값 · 이유 · 출처), one-line pitch, professor Q&A. */
+:root {
+  --bg: #f4f6f8;
+  --paper: #ffffff;
+  --ink: #18202a;
+  --muted: #5b6673;
+  --line: #d9dfe6;
+  --accent: #b86e00;        /* Ansys amber: values you type in */
+  --accent-soft: #fff3df;
+  --why: #0f6a78;           /* teal: reasons */
+  --why-soft: #e3f3f5;
+  --warn: #a8321f;
+  --warn-soft: #fbe9e5;
+  --ok: #2c7a3f;
+  --ok-soft: #e6f4ea;
+  --code-bg: #eef1f4;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151a; --paper: #182029; --ink: #e5e9ee; --muted: #9aa5b1; --line: #2c3743;
+    --accent: #f0a63a; --accent-soft: #3a2c14; --why: #5cc3d1; --why-soft: #13323a;
+    --warn: #f08a76; --warn-soft: #3d1f1a; --ok: #7fcf91; --ok-soft: #173322; --code-bg: #1f2833;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151a; --paper: #182029; --ink: #e5e9ee; --muted: #9aa5b1; --line: #2c3743;
+  --accent: #f0a63a; --accent-soft: #3a2c14; --why: #5cc3d1; --why-soft: #13323a;
+  --warn: #f08a76; --warn-soft: #3d1f1a; --ok: #7fcf91; --ok-soft: #173322; --code-bg: #1f2833;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; max-width: 1280px; margin: 0 auto;
+  padding-block: 32px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.toc { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; }
+nav.toc .ttl { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+nav.toc a { display: block; padding: 4px 10px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.4; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); border-left-color: var(--accent); outline: none; }
+nav.toc .grp { margin-top: 12px; font-size: 12px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; padding-left: 12px; }
+main { min-width: 0; display: grid; gap: 56px; }
+header.hero { display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: .04em; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; font-weight: 700; }
+h2 { font-size: 26px; line-height: 1.3; margin: 0; text-wrap: balance; }
+h3 { font-size: 19px; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+section { display: grid; gap: 20px; scroll-margin-top: 20px; }
+.sec-head { display: grid; gap: 6px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+.sec-head .where { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .lv::before { background: var(--accent); } .legend .lw::before { background: var(--why); } .legend .ls::before { background: var(--muted); }
+
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 16px; padding: 22px; scroll-margin-top: 16px; }
+.sheet > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.sheet .path { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.shot { margin: 0; display: grid; gap: 6px; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; cursor: zoom-in; background: var(--code-bg); display: block; }
+.shot figcaption { font-size: 14px; color: var(--muted); }
+.shots2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+td.k { font-weight: 600; white-space: nowrap; }
+td.v { font-family: var(--font-mono); color: var(--accent); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.w { color: var(--ink); min-width: 260px; }
+td.s { font-size: 13px; color: var(--muted); min-width: 120px; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pitch { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 15px; }
+.pitch b { color: var(--accent); margin-right: 6px; }
+.note { background: var(--why-soft); border-left: 4px solid var(--why); padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 15px; }
+.note b { color: var(--why); }
+.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 0 4px 4px 0; font-size: 15px; }
+.warn b { color: var(--warn); }
+.formula { font-family: var(--font-mono); background: var(--code-bg); padding: 10px 14px; border-radius: 4px; font-size: 14px; overflow-x: auto; white-space: pre; }
+
+.qa { display: grid; gap: 6px; }
+.qa details { border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.qa summary { cursor: pointer; padding: 9px 14px; font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: "Q"; font-family: var(--font-mono); color: var(--why); font-weight: 700; margin-right: 10px; }
+.qa summary:focus-visible { outline: 2px solid var(--why); outline-offset: 2px; }
+.qa details > div { padding: 0 14px 12px 38px; color: var(--ink); font-size: 15px; }
+.qa details[open] summary { border-bottom: 1px dashed var(--line); margin-bottom: 8px; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; counter-reset: f; }
+.flow a { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); text-decoration: none; color: var(--ink); }
+.flow a:hover, .flow a:focus-visible { border-color: var(--accent); outline: none; }
+.flow .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.flow .t { font-weight: 600; }
+.flow .d { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.big { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.big div { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; display: grid; gap: 2px; }
+.big span { font-size: 13px; color: var(--muted); }
+.big strong { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+ul.tight { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 75ch; }
+code { font-family: var(--font-mono); background: var(--code-bg); padding: 1px 5px; border-radius: 3px; font-size: .92em; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); }
+.tag.mine { border-color: var(--why); color: var(--why); }
+.tag.paper { border-color: var(--accent); color: var(--accent); }
+.tag.def { border-color: var(--muted); }
+
+#lb { position: fixed; inset: 0; background: rgba(8, 10, 14, .88); display: grid; place-items: center; z-index: 50; padding: 16px; cursor: zoom-out; }
+#lb img { max-width: 100%; max-height: 100%; border-radius: 4px; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  nav.toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: var(--paper); }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sheet { padding: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="목차">
+  <div class="ttl">설정 매뉴얼</div>
+  <ol>
+    <li><a href="#how">읽는 법</a></li>
+    <li><a href="#summary">한 장 요약</a></li>
+    <li><a href="#flow">전체 흐름</a></li>
+    <li><a href="#hand">0 손계산</a></li>
+    <div class="grp">Geometry</div>
+    <li><a href="#geo">1 형상</a></li>
+    <div class="grp">Mesh</div>
+    <li><a href="#mesh-global">2-1 Mesh 전체</a></li>
+    <li><a href="#mesh-face">2-2 Face Meshing</a></li>
+    <li><a href="#mesh-sizing">2-3 Edge Sizing 7개</a></li>
+    <li><a href="#mesh-quality">2-4 품질</a></li>
+    <li><a href="#ns">2-5 Named Selection</a></li>
+    <div class="grp">Fluent Setup</div>
+    <li><a href="#launch">3-0 실행 옵션</a></li>
+    <li><a href="#general">3-1 General</a></li>
+    <li><a href="#models">3-2 Models</a></li>
+    <li><a href="#material">3-3 Materials</a></li>
+    <li><a href="#expr">3-4 Named Expressions</a></li>
+    <li><a href="#bc-inlet">3-5 inlet</a></li>
+    <li><a href="#bc-outlet">3-6 outlet</a></li>
+    <li><a href="#bc-wall">3-7 wall · tap</a></li>
+    <li><a href="#bc-axis">3-8 axis</a></li>
+    <div class="grp">Fluent Solution</div>
+    <li><a href="#methods">4-1 Methods</a></li>
+    <li><a href="#controls">4-2 Controls</a></li>
+    <li><a href="#report">4-3 Report Definition</a></li>
+    <li><a href="#residual">4-4 Residual</a></li>
+    <li><a href="#init">4-5 Initialization</a></li>
+    <li><a href="#run">4-6 Run Calculation</a></li>
+    <div class="grp">발표 준비</div>
+    <li><a href="#trust">5 결과를 믿는 근거</a></li>
+    <li><a href="#prof">6 예상 질문 모음</a></li>
+    <li><a href="#limits">7 가정과 한계</a></li>
+    <li><a href="#terms">8 용어</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">IED Project · Golijanek &amp; Mrowiec (2023) 원통형 오리피스 β = 0.5 · Ansys 2026 R1 Student</div>
+  <h1>오리피스 CFD 설정 매뉴얼: 창마다 무엇을, 왜 그렇게 넣었나</h1>
+  <p class="lede">실제 계산에 쓴 Workbench · Meshing · Fluent 창을 하나씩 열어 찍었습니다. 화면에 보이는 값 하나하나에 대해 "무슨 뜻인지, 왜 이 값인지, 근거가 어디인지"를 적었습니다. 화면은 대표 케이스 <b>S3_4</b>(35.1 °C, Q = 0.3064 L/s, Re = 372)입니다. 나머지 11점은 이 케이스에서 물성과 속도 4개만 바꿨습니다.</p>
+</header>
+
+<section id="how">
+  <div class="sec-head"><h2>읽는 법</h2></div>
+  <div class="legend"><span class="lv">주황 = 우리가 넣은 값</span><span class="lw">청록 = 그 값을 고른 이유</span><span class="ls">회색 = 근거(논문, 수업, 확인 계산)</span></div>
+  <p>설정 표의 마지막 칸에는 값의 출처를 붙였습니다.</p>
+  <ul class="tight">
+    <li><span class="tag paper">논문</span> 논문에서 그대로 가져온 값 (치수, 물성, 유량). 실험 조건이라 바꿀 수 없습니다.</li>
+    <li><span class="tag mine">우리 판단</span> 논문에 CFD가 없어서 우리가 정한 값. 발표에서 질문이 나올 곳이 여기입니다. 각각 확인 계산으로 뒷받침했습니다.</li>
+    <li><span class="tag def">기본값</span> Fluent 기본값을 그대로 둔 항목. 바꿀 이유가 없어서 두었고, 왜 괜찮은지 적었습니다.</li>
+  </ul>
+  <p>각 창 아래의 <b>발표 한 줄</b>은 교수님 앞에서 그 설정을 한 문장으로 설명할 때 쓰면 됩니다. <b>Q</b> 항목은 나올 만한 질문과 답입니다. 스크린샷은 누르면 크게 볼 수 있습니다.</p>
+</section>
+
+<section id="summary">
+  <div class="sec-head"><h2>한 장 요약</h2><div class="where">발표 첫 장에 그대로 써도 되는 표</div></div>
+  <div class="tbl"><table>
+    <thead><tr><th>단계</th><th>설정</th><th>값</th><th>한 줄 근거</th></tr></thead>
+    <tbody>
+      <tr><td class="k">형상</td><td>계산 영역</td><td class="v">2D 축대칭, 위쪽 절반</td><td>배관·구멍 모두 원형, 회전 없음</td></tr>
+      <tr><td class="k"></td><td>직관 길이</td><td class="v">상류 30D, 하류 20D</td><td>논문 개략도. 하류 50D로 늘려도 Δp 0.02 % 차이</td></tr>
+      <tr><td class="k">메시</td><td>격자 형태</td><td class="v">사각형 mapped 66,800칸</td><td>직교 격자라 품질 최고 (Orthogonal Quality 1.0)</td></tr>
+      <tr><td class="k"></td><td>가장 작은 칸</td><td class="v">0.1 mm</td><td>0.2 / 0.1 / 0.05 mm 비교에서 Δp ±0.11 % (Re 372)</td></tr>
+      <tr><td class="k">모델</td><td>유동</td><td class="v">Laminar, Steady</td><td>Re 120–920 (구멍 안 ≤ 1840) &lt; 2300</td></tr>
+      <tr><td class="k"></td><td>에너지</td><td class="v">Off</td><td>온도는 점도로만 반영, 열전달 없음</td></tr>
+      <tr><td class="k">물성</td><td>ρ, μ</td><td class="v">점마다 Table 1 값</td><td>논문. μ = ρ·ν</td></tr>
+      <tr><td class="k">경계</td><td>inlet</td><td class="v">Velocity Inlet, 포물선 2U(1 − r²/R²)</td><td>필요 입구 길이 최대 46D &gt; 모델 30D</td></tr>
+      <tr><td class="k"></td><td>outlet</td><td class="v">Pressure Outlet 0 Pa</td><td>압력 기준점. Δp는 차이라 무관</td></tr>
+      <tr><td class="k"></td><td>벽 · 축</td><td class="v">No-slip Wall · Axis</td><td>점성 유체 벽 속도 0 · 대칭축</td></tr>
+      <tr><td class="k">해법</td><td>Scheme · 차분</td><td class="v">SIMPLE · 2nd order</td><td>수업 방식 · 수치 확산 감소</td></tr>
+      <tr><td class="k">수렴</td><td>잔차 기준</td><td class="v">1e-9</td><td>Δp(수백 Pa)가 소수점까지 멈출 때까지</td></tr>
+      <tr><td class="k">출력</td><td>Δp, C</td><td class="v">탭 면적평균 압력 차, 논문 식 (1)</td><td>실험과 같은 정의로 비교</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="flow">
+  <div class="sec-head"><h2>전체 흐름</h2><div class="where">Workbench › Fluid Flow (Fluent) 시스템</div></div>
+  <figure class="shot"><img src="img/w01_project.jpg" alt="Workbench 프로젝트 화면" loading="lazy"><figcaption>Workbench 프로젝트 ied_v2. 셀 하나가 프로그램 하나입니다. Geometry(SpaceClaim) → Mesh(Ansys Meshing) → Setup·Solution(Fluent) → Results 순서로 앞 단계 결과가 다음 단계로 넘어갑니다.</figcaption></figure>
+  <div class="flow">
+    <a href="#hand"><span class="n">0</span><span class="t">손계산</span><span class="d">Re, 입구 길이로 모델 결정</span></a>
+    <a href="#geo"><span class="n">1 · A2</span><span class="t">Geometry</span><span class="d">유체 영역 절반, 면 9개, 경계 이름</span></a>
+    <a href="#mesh-global"><span class="n">2 · A3</span><span class="t">Mesh</span><span class="d">사각형 66,800칸, 모서리 0.1 mm</span></a>
+    <a href="#launch"><span class="n">3 · A4</span><span class="t">Setup</span><span class="d">모델, 물성, 경계조건, 수식</span></a>
+    <a href="#methods"><span class="n">4 · A5</span><span class="t">Solution</span><span class="d">해법, 수렴 기준, 계산</span></a>
+    <a href="#trust"><span class="n">5</span><span class="t">검증</span><span class="d">격자, 길이, 입구, 비정상</span></a>
+  </div>
+  <div class="note"><b>12점을 돌린 방법.</b> Workbench에서 S3_4를 끝까지 풀었습니다(Δp = 254.88 Pa). 학생판 Workbench가 Fluent 입력 파라미터를 가져오지 못해서, 나머지 점은 같은 케이스 파일을 Fluent에서 열고 입력 수식 4개(rho_in, mu_in, U_in, profile)만 바꿔 계산했습니다. 그래서 모든 점의 설정은 이 매뉴얼의 화면과 같습니다.</div>
+</section>
+
+<section id="hand">
+  <div class="sec-head"><h2>0 · 손계산: 설정을 정하기 전에</h2><div class="where">Lecture 04 p.53–54 방식</div></div>
+  <p>Ansys를 열기 전에 손으로 계산해서 어떤 모델이 필요한지 정했습니다. 아래 세 숫자가 이후 설정 대부분의 근거입니다.</p>
+  <div class="formula">평균 속도     U   = Q / (πD²/4)                 S3_4: 0.3064e-3 / (π·0.05²/4) = 0.156 m/s
+배관 Re       Re  = U·D/ν                       S3_4: 0.156 × 0.05 / 21.0e-6   = 372
+구멍 Re       Re_d = 4U·(D/2)/ν = 2·Re           (구멍 속도 4배, 지름 1/2)      = 743
+입구 길이     L_h ≈ 0.05·Re·D                   S3_4: 18.6D,   S1_9(Re 921): 46D</div>
+  <div class="tbl"><table>
+    <thead><tr><th>점</th><th>T [°C]</th><th>ρ [kg/m³]</th><th>ν [cSt]</th><th>Q [L/s]</th><th>U [m/s]</th><th>Re</th><th>구멍 Re</th><th>L_h / D</th><th>30D 안?</th></tr></thead>
+    <tbody>
+      <tr><td class="k">S4_1</td><td class="num">25.11</td><td class="num">862.5</td><td class="num">35.76</td><td class="num">0.1706</td><td class="num">0.087</td><td class="num">122</td><td class="num">243</td><td class="num">6.1</td><td>예</td></tr>
+      <tr><td class="k">S3_1</td><td class="num">35.10</td><td class="num">855.6</td><td class="num">21.00</td><td class="num">0.1715</td><td class="num">0.087</td><td class="num">208</td><td class="num">416</td><td class="num">10.4</td><td>예</td></tr>
+      <tr><td class="k">S4_5</td><td class="num">25.11</td><td class="num">862.5</td><td class="num">33.26</td><td class="num">0.3399</td><td class="num">0.173</td><td class="num">260</td><td class="num">520</td><td class="num">13.0</td><td>예</td></tr>
+      <tr><td class="k">S2_1</td><td class="num">44.35</td><td class="num">849.3</td><td class="num">15.27</td><td class="num">0.1698</td><td class="num">0.086</td><td class="num">283</td><td class="num">566</td><td class="num">14.2</td><td>예</td></tr>
+      <tr><td class="k">S1_1</td><td class="num">48.89</td><td class="num">846.2</td><td class="num">13.37</td><td class="num">0.1695</td><td class="num">0.086</td><td class="num">323</td><td class="num">646</td><td class="num">16.1</td><td>예</td></tr>
+      <tr><td class="k">S3_4</td><td class="num">35.10</td><td class="num">855.6</td><td class="num">21.00</td><td class="num">0.3064</td><td class="num">0.156</td><td class="num">372</td><td class="num">743</td><td class="num">18.6</td><td>예</td></tr>
+      <tr><td class="k">S4_9</td><td class="num">25.11</td><td class="num">862.5</td><td class="num">29.86</td><td class="num">0.4836</td><td class="num">0.246</td><td class="num">412</td><td class="num">825</td><td class="num">20.6</td><td>예</td></tr>
+      <tr><td class="k">S2_4</td><td class="num">44.35</td><td class="num">849.3</td><td class="num">15.27</td><td class="num">0.3054</td><td class="num">0.156</td><td class="num">509</td><td class="num">1019</td><td class="num">25.5</td><td>예</td></tr>
+      <tr><td class="k">S1_4</td><td class="num">48.89</td><td class="num">846.2</td><td class="num">13.37</td><td class="num">0.3060</td><td class="num">0.156</td><td class="num">583</td><td class="num">1166</td><td class="num">29.1</td><td>예</td></tr>
+      <tr><td class="k">S3_9</td><td class="num">35.10</td><td class="num">855.6</td><td class="num">21.00</td><td class="num">0.4835</td><td class="num">0.246</td><td class="num">586</td><td class="num">1173</td><td class="num">29.3</td><td>예</td></tr>
+      <tr><td class="k">S2_9</td><td class="num">44.35</td><td class="num">849.3</td><td class="num">15.27</td><td class="num">0.4832</td><td class="num">0.246</td><td class="num">806</td><td class="num">1612</td><td class="num">40.3</td><td>아니요</td></tr>
+      <tr><td class="k">S1_9</td><td class="num">48.89</td><td class="num">846.2</td><td class="num">13.37</td><td class="num">0.4833</td><td class="num">0.246</td><td class="num">921</td><td class="num">1841</td><td class="num">46.0</td><td>아니요</td></tr>
+    </tbody>
+  </table></div>
+  <p class="where" style="font-size:13px;color:var(--muted)">S4 계열은 측정 중 오일 온도가 올라 점도가 변했습니다(36 → 30 cSt). 논문 Table 1의 Re에서 점마다 점도를 역산해 썼습니다.</p>
+  <div class="note"><b>손계산이 정한 것.</b> ① 가장 큰 Re도 2300보다 작으므로 <b>층류 모델</b>. ② S2_9, S1_9는 상류 30D로 유동이 다 발달하지 못하므로 입구에 처음부터 <b>포물선 속도</b>를 넣음. ③ 완전 발달 유동의 중심 속도 2U와 Hagen–Poiseuille 압력 구배(dp/dx = 32μU/D²)는 나중에 CFD를 검사하는 기준으로 씀.</div>
+  <figure class="shot"><img src="img/fig1_entrance.png" alt="필요 입구 길이" loading="lazy"><figcaption>점마다 필요한 입구 길이(막대)와 모델의 상류 길이 30D(선). 두 점이 선을 넘습니다.</figcaption></figure>
+</section>
+
+<!-- ===================== GEOMETRY ===================== -->
+<section id="geo">
+  <div class="sec-head"><h2>1 · 형상 (Geometry)</h2><div class="where">Workbench A2 Geometry › SpaceClaim</div></div>
+  <div class="sheet">
+    <header><h3>SpaceClaim: 계산 영역 그리기</h3><span class="path">Geometry 셀 더블클릭 → SpaceClaim</span></header>
+    <div class="shots2">
+      <figure class="shot"><img src="img/sc_window_2d.jpg" alt="SpaceClaim 전체" loading="lazy"><figcaption>전체 영역. 길이 2,525 mm, 높이 25 mm라서 정면에서는 가는 선으로 보입니다.</figcaption></figure>
+      <figure class="shot"><img src="img/sc_2d_zoom.jpg" alt="SpaceClaim 오리피스 확대" loading="lazy"><figcaption>오리피스 주변(그림용으로 짧게 자른 같은 단면). 빨강 = 구멍, 하늘색 = 안쪽, 파랑 = 바깥쪽, 주황 = 탭 구간 0.5 mm.</figcaption></figure>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">그리는 것</td><td class="v">유체 영역만</td><td class="w">CFD는 유체가 있는 공간만 풉니다. 오리피스 판은 고체이고 열도 풀지 않으므로 그리지 않고 빈 칸으로 둡니다. 판 표면은 유체 영역의 경계(wall-orifice)가 됩니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">차원</td><td class="v">2D, 위쪽 절반</td><td class="w">배관과 구멍이 원형이고 회전(swirl)이 없어서 단면 절반을 축 둘레로 360° 돌리면 3D 전체가 됩니다. x축이 회전축(y = 0)이고 형상은 y ≥ 0에만 있어야 합니다. Fluent 축대칭의 규칙입니다.</td><td class="s"><span class="tag mine">우리 판단</span> 수업 축대칭 규칙</td></tr>
+        <tr><td class="k">배관 반지름</td><td class="v">R = 25 mm</td><td class="w">DN50, D = 50 mm.</td><td class="s"><span class="tag paper">논문</span> Fig. 1a</td></tr>
+        <tr><td class="k">구멍</td><td class="v">r = 12.5 mm, L = 25 mm</td><td class="w">β = d/D = 0.5, L/d = 1. 모서리는 도면대로 날카로운 직각.</td><td class="s"><span class="tag paper">논문</span> Fig. 1a</td></tr>
+        <tr><td class="k">상류 직관</td><td class="v">30D = 1,500 mm</td><td class="w">실험 장치의 오리피스 앞 직관 길이. 개략도에서 읽은 값이라 가정입니다. 입구에 완전 발달 포물선을 넣으므로 상류 길이는 결과에 거의 영향이 없습니다.</td><td class="s"><span class="tag paper">논문</span> Fig. 2 (가정)</td></tr>
+        <tr><td class="k">하류 직관</td><td class="v">20D = 1,000 mm</td><td class="w">판 뒤 재순환(되돌아 도는 흐름)이 출구 전에 끝나야 출구 조건이 결과를 건드리지 않습니다. Re 921에서는 재순환이 23D라 20D를 넘어서, 50D로 늘린 계산으로 확인했습니다(Δp 차이 0.02 %).</td><td class="s"><span class="tag paper">논문</span> + <span class="tag mine">50D 확인</span></td></tr>
+        <tr><td class="k">면 분할</td><td class="v">사각형 면 9개</td><td class="w">모든 면이 사각형이어야 바둑판(mapped) 격자를 깔 수 있습니다. 구멍 높이 r = 12.5 mm에서 위·아래로, 판 앞뒤와 탭 구간 0.5 mm에서 좌우로 잘라 9개가 됐습니다.</td><td class="s"><span class="tag mine">우리 판단</span> Lecture 04 p.29–32</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>원형 배관이고 회전이 없어서 단면 위쪽 절반만 그리는 2D 축대칭으로 풀었고, 오리피스 판은 고체라 영역에서 빼고 경계로만 넣었습니다.</div>
+  </div>
+
+  <div class="sheet" id="geo-mech">
+    <header><h3>Meshing 창에서 본 Geometry</h3><span class="path">Mesh 셀 › Outline › Geometry</span></header>
+    <div class="shots2">
+      <figure class="shot"><img src="img/m01_geometry.jpg" alt="Meshing Geometry 상세" loading="lazy"><figcaption>Geometry 선택. Source = SpaceClaim 파일, Length Unit = Meters, 2D Behavior = Plane Stress.</figcaption></figure>
+      <figure class="shot"><img src="img/m02_body.jpg" alt="Body 상세" loading="lazy"><figcaption>몸체 orifice_2d\fluid 하나. 오리피스 주변 확대: 판 자리(가운데 위 빈 칸)가 비어 있고, 면이 사각형 조각으로 나뉜 것이 보입니다.</figcaption></figure>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Analysis Type (Workbench Geometry 셀 속성)</td><td class="v">2D</td><td class="w">면(surface) 형상을 2D 메시로 넘기려면 Workbench Geometry 셀에서 2D로 둬야 합니다. 그래야 Fluent가 2D 솔버로 열립니다. 이 창에는 보이지 않고 Workbench 셀 속성에 있습니다.</td><td class="s"><span class="tag mine">필수</span></td></tr>
+        <tr><td class="k">2D Behavior</td><td class="v">Plane Stress</td><td class="w">구조해석(Mechanical)용 옵션이라 메시와 Fluent에는 영향이 없습니다. <b>축대칭은 여기서가 아니라 Fluent General의 2D Space = Axisymmetric에서 정합니다.</b> 교수님이 이 화면을 보고 물으시면 이렇게 답하면 됩니다.</td><td class="s"><span class="tag def">기본값, 영향 없음</span></td></tr>
+        <tr><td class="k">Fluid/Solid</td><td class="v">Defined By Geometry (Solid)</td><td class="w">Meshing 화면에는 Solid로 표시되지만, Fluent로 넘어간 셀 영역은 fluid 종류였습니다. 설정 로그(<code>fl_setup.log</code>)에서 fluid 목록의 영역 이름을 fluid로 바꾸고 오일 재료를 지정한 단계가 정상 처리됐습니다. 더 깔끔하게 하려면 SpaceClaim에서 몸체를 Fluid로 지정해 두는 것이 좋습니다.</td><td class="s">로그로 확인</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===================== MESH ===================== -->
+<section id="mesh-global">
+  <div class="sec-head"><h2>2 · 메시 (Mesh)</h2><div class="where">Workbench A3 Mesh › Ansys Meshing (Mechanical)</div></div>
+  <p><b>원칙은 두 가지</b>입니다. 첫째, 속도와 압력이 급하게 변하는 곳(판 모서리, 구멍 입구·출구, 판 뒤 제트)만 촘촘하게 하고, 이미 다 발달한 먼 상류는 성기게 둡니다. 둘째, 모든 칸을 사각형으로 만들어 칸끼리 직각이 되게 합니다. 직각 격자는 수치 오차가 가장 작고 수렴이 잘 됩니다.</p>
+  <div class="sheet">
+    <header><h3>2-1 · Mesh 전체 설정</h3><span class="path">Outline › Mesh</span></header>
+    <figure class="shot"><img src="img/m03_mesh.jpg" alt="Mesh 상세" loading="lazy"><figcaption>Mesh를 선택했을 때. Details의 Defaults(Physics Preference, Solver Preference, Element Order)와 Statistics(노드·요소 수)를 봅니다.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Physics Preference</td><td class="v">CFD</td><td class="w">구조해석용 기본값 대신 유동 해석에 맞는 크기·품질 기준을 씁니다.</td><td class="s"><span class="tag mine">우리 판단</span> 수업</td></tr>
+        <tr><td class="k">Solver Preference</td><td class="v">Fluent</td><td class="w">Fluent 형식과 Fluent 품질 지표(Orthogonal Quality)를 기준으로 메시를 만듭니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Element Order</td><td class="v">Linear</td><td class="w">Fluent는 유한체적법이라 칸 중심값 하나만 씁니다. 중간 노드(Quadratic)는 쓰지 않습니다.</td><td class="s"><span class="tag def">CFD 기본</span></td></tr>
+        <tr><td class="k">결과</td><td class="v">67,781 노드 / 66,800 요소</td><td class="w">전부 사각형. 격자 비교용 coarse는 16,740, fine은 267,200 요소.</td><td class="s">Statistics</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sheet" id="mesh-face">
+    <header><h3>2-2 · Face Meshing: 바둑판(mapped) 사각형</h3><span class="path">Mesh › Face Meshing - mapped quads (9 faces)</span></header>
+    <figure class="shot"><img src="img/m04_facemeshing.jpg" alt="Face Meshing 상세" loading="lazy"><figcaption>면 9개 전부에 Face Meshing을 걸었습니다. 각 사각형 면 안에 격자가 바둑판처럼 들어갑니다.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Scope</td><td class="v">9 Faces</td><td class="w">영역 전체. 한 면이라도 빠지면 그 면은 자동(삼각형 섞임) 메시가 되어 경계에서 칸 모양이 달라집니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Mapped Mesh</td><td class="v">Yes (Quadrilaterals)</td><td class="w">마주보는 변의 분할 수가 같으면 칸이 격자처럼 정렬됩니다. 칸 면이 유동 방향과 나란해서 수치 확산(false diffusion)이 작습니다.</td><td class="s">Lecture 04 p.29–32</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>영역을 사각형 면 9개로 나눠 전부 mapped 사각형 격자로 만들었고, 그래서 Orthogonal Quality가 모든 칸에서 1.0입니다.</div>
+  </div>
+
+  <div class="sheet" id="mesh-sizing">
+    <header><h3>2-3 · Edge Sizing 7종: 칸 수와 Bias</h3><span class="path">Mesh › Edge Sizing (Type = Number of Divisions, Behavior = Hard)</span></header>
+    <p><b>Bias</b>는 한 변 안에서 칸 크기를 등비수열로 키우는 기능입니다. Bias Factor = 가장 큰 칸 / 가장 작은 칸입니다. 우리는 "가장 작은 칸이 정확히 0.1 mm"가 되도록 칸 수와 변 길이로 Bias Factor를 거꾸로 계산했습니다(스크립트 <code>wb_mesh.py</code>의 q_for 함수). <b>Behavior = Hard</b>는 메셔가 이 분할 수를 임의로 바꾸지 못하게 고정합니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>변</th><th>길이</th><th>분할</th><th>Bias</th><th>가장 큰 칸</th><th>촘촘한 쪽과 이유</th></tr></thead>
+      <tbody>
+        <tr><td class="k">상류 축방향</td><td class="num">1,499.5 mm</td><td class="v">300</td><td class="v">281 (한쪽)</td><td class="num">28.1 mm</td><td class="w">판 쪽. 먼 상류는 완전 발달 포물선이라 축방향으로 변화가 없어 칸이 길어도 됩니다.</td></tr>
+        <tr><td class="k">탭 구간 (앞)</td><td class="num">0.5 mm</td><td class="v">5</td><td class="v">없음</td><td class="num">0.1 mm</td><td class="w">Δp를 읽는 벽 구간. 0.1 mm 균일 5칸.</td></tr>
+        <tr><td class="k">구멍 축방향</td><td class="num">25 mm</td><td class="v">50</td><td class="v">13.9 (양쪽)</td><td class="num">1.39 mm</td><td class="w">구멍 입구(박리 시작)와 출구(제트 시작) 양끝.</td></tr>
+        <tr><td class="k">탭 구간 (뒤)</td><td class="num">0.5 mm</td><td class="v">5</td><td class="v">없음</td><td class="num">0.1 mm</td><td class="w">판 뒤 탭. 앞과 같음.</td></tr>
+        <tr><td class="k">하류 축방향</td><td class="num">999.5 mm</td><td class="v">500</td><td class="v">90.9 (한쪽)</td><td class="num">9.1 mm</td><td class="w">판 뒷면 쪽. 제트와 재순환이 수십 cm 이어져서 상류보다 칸을 많이, 덜 늘렸습니다.</td></tr>
+        <tr><td class="k">반지름 안쪽</td><td class="num">0–12.5 mm</td><td class="v">40</td><td class="v">7.06 (한쪽)</td><td class="num">0.71 mm</td><td class="w">r = 12.5 mm(구멍 모서리 높이) 쪽. 제트 가장자리 전단층이 여기 생깁니다.</td></tr>
+        <tr><td class="k">반지름 바깥쪽</td><td class="num">12.5–25 mm</td><td class="v">40</td><td class="v">6.98 (양쪽)</td><td class="num">0.70 mm</td><td class="w">구멍 모서리와 배관 벽 양쪽. 벽 근처 속도 기울기를 잡습니다.</td></tr>
+      </tbody>
+    </table></div>
+    <p>아래 화면마다 왼쪽 Details에서 <b>Number of Divisions</b>, <b>Behavior = Hard</b>, <b>Bias Type</b>(막대 모양: 한쪽으로 커짐 / 가운데가 큼), <b>Bias Factor</b>를 읽으면 됩니다. 노란 선이 그 설정이 걸린 변입니다.</p>
+    <div class="shots2">
+      <figure class="shot"><img src="img/m05_sz_upstream.jpg" alt="상류 sizing" loading="lazy"><figcaption>상류 축방향: 300 div, bias 281.</figcaption></figure>
+      <figure class="shot"><img src="img/m06_sz_tapup.jpg" alt="탭 sizing" loading="lazy"><figcaption>탭 구간 앞: 5 div, bias 없음.</figcaption></figure>
+      <figure class="shot"><img src="img/m07_sz_bore.jpg" alt="구멍 sizing" loading="lazy"><figcaption>구멍 축방향: 50 div, 양쪽 bias 13.9.</figcaption></figure>
+      <figure class="shot"><img src="img/m08_sz_tapdn.jpg" alt="탭 뒤 sizing" loading="lazy"><figcaption>탭 구간 뒤: 5 div.</figcaption></figure>
+      <figure class="shot"><img src="img/m09_sz_downstream.jpg" alt="하류 sizing" loading="lazy"><figcaption>하류 축방향: 500 div, bias 90.9.</figcaption></figure>
+      <figure class="shot"><img src="img/m10_sz_core.jpg" alt="반지름 안쪽 sizing" loading="lazy"><figcaption>반지름 안쪽: 40 div, bias 7.06.</figcaption></figure>
+      <figure class="shot"><img src="img/m11_sz_annulus.jpg" alt="반지름 바깥쪽 sizing" loading="lazy"><figcaption>반지름 바깥쪽: 40 div, 양쪽 bias 6.98.</figcaption></figure>
+    </div>
+    <div class="shots2">
+      <figure class="shot"><img src="img/mesh_medium_orifice.jpg" alt="오리피스 주변 메시" loading="lazy"><figcaption>결과 메시, 오리피스 주변(폭 약 7 cm). 판 앞뒤와 r = 12.5 mm 높이에 칸이 몰립니다.</figcaption></figure>
+      <figure class="shot"><img src="img/mesh_medium_edge.jpg" alt="모서리 확대" loading="lazy"><figcaption>판 앞 모서리 확대(폭 약 4 mm). 칸 하나가 0.1 mm입니다.</figcaption></figure>
+    </div>
+    <div class="note"><b>왜 0.1 mm인가.</b> 처음부터 정답이 있는 값은 아닙니다. 0.1 mm로 시작해 절반(0.2 mm, coarse)과 두 배(0.05 mm, fine)로 바꿔 Δp가 얼마나 변하는지 봤습니다. Re 372에서는 세 격자의 Δp가 255.44 / 254.88 / 255.09 Pa로 ±0.11 % 안에 있어서 0.1 mm로 충분하다고 판단했습니다. Re 921에서는 ±1.2 %였습니다(5장).</div>
+    <div class="pitch"><b>발표 한 줄</b>Edge Sizing으로 칸 수를 고정하고 Bias로 가장 작은 칸이 0.1 mm가 되게 해서, 판 모서리·구멍·제트 쪽만 촘촘하고 먼 상류는 성기게 만들었습니다.</div>
+  </div>
+
+  <div class="sheet" id="mesh-quality">
+    <header><h3>2-4 · 메시 품질</h3><span class="path">Mesh › Details › Quality › Mesh Metric &nbsp;/&nbsp; Fluent › General › Report Quality</span></header>
+    <figure class="shot"><img src="img/m13_skew.jpg" alt="Mesh Metrics" loading="lazy"><figcaption>Meshing: Mesh 선택 후 Mesh Metric을 켠 화면. 아래 Mesh Metrics 막대그래프에 모든 칸이 Quad4(사각형) 한 막대에 모여 있습니다. 모든 칸의 품질 값이 같다는 뜻입니다. 그래픽 창에는 오리피스 주변 격자가 보입니다.</figcaption></figure>
+    <figure class="shot"><img src="img/f20_meshquality.jpg" alt="Fluent Report Quality" loading="lazy"><figcaption>Fluent General › Report Quality 결과(콘솔 오른쪽 아래). Minimum Orthogonal Quality = 1.0, Maximum Aspect Ratio = 281.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>지표</th><th>값</th><th>기준</th><th>읽는 법</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Orthogonal Quality (최소)</td><td class="v">1.00</td><td class="num">&gt; 0.1 이면 사용 가능, 1이 최고</td><td class="w">칸 면과 중심을 잇는 선이 서로 직각인 정도. 모든 칸이 직사각형이라 최고값.</td></tr>
+        <tr><td class="k">Skewness (최대)</td><td class="v">1.3e-10</td><td class="num">&lt; 0.95, 0이 최고</td><td class="w">칸이 찌그러진 정도. 사실상 0.</td></tr>
+        <tr><td class="k">Aspect Ratio (최대)</td><td class="v">281</td><td class="num">유동 방향이면 큰 값 허용</td><td class="w">가장 긴 변 / 가장 짧은 변. 최대값은 먼 상류의 가늘고 긴 칸(28 mm × 0.1 mm)입니다. 그곳은 유동이 축방향으로 변하지 않아서 문제가 없습니다. 평균은 13.8.</td></tr>
+        <tr><td class="k">Element Quality (최소)</td><td class="v">0.007</td><td class="num">참고용</td><td class="w">Mechanical 종합 지표로, 종횡비가 크면 낮게 나옵니다. 낮은 칸은 위와 같은 먼 상류 칸이고, Fluent가 쓰는 지표(Orthogonal Quality)는 1.0입니다.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>전부 직각 사각형이라 Orthogonal Quality 1.0, Skewness 0이고, 종횡비 281은 유동 변화가 없는 먼 상류의 길쭉한 칸입니다.</div>
+  </div>
+
+  <div class="sheet" id="ns">
+    <header><h3>2-5 · Named Selection: 경계 이름 붙이기</h3><span class="path">Outline › Named Selections</span></header>
+    <p>경계(선)에 이름을 붙이면 그 이름이 Fluent의 경계 영역 이름이 됩니다. 이름에 inlet, outlet, axis가 들어가면 Fluent가 경계 종류를 자동으로 붙입니다(3-5장 inlet 화면 왼쪽 트리에서 확인: axis는 Axis, inlet은 Inlet, outlet은 Outlet 아래에 들어가 있음).</p>
+    <p>각 화면 왼쪽 Details에서 <b>Geometry</b>(선택된 변 개수), <b>Send to Solver = Yes</b>(Fluent로 이름을 넘김), <b>Length</b>(선택한 변의 길이)를 확인합니다. 예를 들어 tap-up은 변 1개, 길이 5e-4 m(0.5 mm)입니다. 그래픽 창은 전체 영역이라 선택한 변이 작게 보입니다.</p>
+    <div class="shots2">
+      <figure class="shot"><img src="img/n_inlet.jpg" alt="inlet" loading="lazy"><figcaption>inlet: 왼쪽 끝 수직선.</figcaption></figure>
+      <figure class="shot"><img src="img/n_outlet.jpg" alt="outlet" loading="lazy"><figcaption>outlet: 오른쪽 끝 수직선.</figcaption></figure>
+      <figure class="shot"><img src="img/n_axis.jpg" alt="axis" loading="lazy"><figcaption>axis: 아래쪽 y = 0 전체.</figcaption></figure>
+      <figure class="shot"><img src="img/n_wall.jpg" alt="wall" loading="lazy"><figcaption>wall: 배관 벽(y = 25 mm), 탭 구간 제외.</figcaption></figure>
+      <figure class="shot"><img src="img/n_wallorifice.jpg" alt="wall-orifice" loading="lazy"><figcaption>wall-orifice: 판의 앞면·구멍 벽·뒷면.</figcaption></figure>
+      <figure class="shot"><img src="img/n_tapup.jpg" alt="tap-up" loading="lazy"><figcaption>tap-up: 판 바로 앞 배관 벽 0.5 mm.</figcaption></figure>
+      <figure class="shot"><img src="img/n_tapdn.jpg" alt="tap-dn" loading="lazy"><figcaption>tap-dn: 판 바로 뒤 배관 벽 0.5 mm.</figcaption></figure>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>이름</th><th>위치</th><th>Fluent 경계 종류</th><th>왜 따로 이름을 붙였나</th></tr></thead>
+      <tbody>
+        <tr><td class="v">inlet</td><td>x = −1,500 mm</td><td>velocity-inlet</td><td class="w">유량(속도)을 넣는 곳.</td></tr>
+        <tr><td class="v">outlet</td><td>x = +1,025 mm</td><td>pressure-outlet</td><td class="w">압력 기준을 주는 곳.</td></tr>
+        <tr><td class="v">axis</td><td>y = 0</td><td>axis</td><td class="w">축대칭의 회전축. 2D 축대칭에서는 반드시 axis 종류여야 합니다.</td></tr>
+        <tr><td class="v">wall</td><td>y = 25 mm</td><td>wall</td><td class="w">배관 벽.</td></tr>
+        <tr><td class="v">wall-orifice</td><td>판 표면</td><td>wall</td><td class="w">판 표면. 벽 조건은 wall과 같지만 나중에 판에 걸리는 힘 등을 따로 볼 수 있게 분리.</td></tr>
+        <tr><td class="v">tap-up / tap-dn</td><td>판 앞뒤 0.5 mm 벽</td><td>wall</td><td class="w">물리적으로는 그냥 벽입니다. Δp를 이 구간의 평균 압력으로 읽기 위해 분리했습니다. 논문의 corner tapping(판에 붙은 압력 구멍)에 해당합니다.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>실험의 corner tap 위치를 판 앞뒤 0.5 mm 벽 구간(tap-up, tap-dn)으로 따로 이름 붙여, 그 구간의 평균 압력 차를 Δp로 썼습니다.</div>
+    <div class="qa">
+      <details><summary>탭 구멍(슬롯)을 실제로 그리지 않아도 되나?</summary><div>논문에 탭 슬롯의 폭과 깊이가 없어서 그릴 수 없었습니다. 대신 판에 붙은 0.5 mm 벽 구간 평균을 썼습니다. 읽는 위치를 판에서 0.5–10 mm로 옮겨도 Δp가 0.2 % 안에서만 변해서(v1 계산) 영향이 작습니다. 다만 슬롯이 없는 것은 모델의 한계로 적었습니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FLUENT SETUP ===================== -->
+<section id="launch">
+  <div class="sec-head"><h2>3 · Fluent Setup</h2><div class="where">Workbench A4 Setup › Fluent. 트리 순서는 Lecture 04 p.39–48과 같음</div></div>
+  <div class="sheet">
+    <header><h3>3-0 · Fluent 실행 옵션 (Launcher)</h3><span class="path">Setup 셀 더블클릭 시 뜨는 Fluent Launcher</span></header>
+    <figure class="shot"><img src="img/f00_main.jpg" alt="Fluent 메인 창" loading="lazy"><figcaption>Fluent 창 제목 <code>[axi, dp, pbns, lam, 4-processes]</code>가 실행 옵션과 모델을 요약합니다: 축대칭 · 배정밀도 · 압력기반 · 층류 · 4코어.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Dimension</td><td class="v">2D</td><td class="w">메시가 2D라서 자동으로 2D.</td><td class="s">형상에서 결정</td></tr>
+        <tr><td class="k">Precision</td><td class="v">Double</td><td class="w">관심 값 Δp가 80–640 Pa로 작고, 잔차를 1e-9까지 내려야 합니다. 단정밀도(유효숫자 약 7자리)는 잔차가 1e-6 근처에서 더 내려가지 않습니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Parallel</td><td class="v">4 processes</td><td class="w">학생판 최대 코어 수. 결과에는 영향이 없고 속도만 바뀝니다.</td><td class="s">학생판 한도</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="sheet" id="general">
+    <header><h3>3-1 · General</h3><span class="path">Setup › General</span></header>
+    <figure class="shot"><img src="img/f01_general.jpg" alt="General 패널" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Solver Type</td><td class="v">Pressure-Based</td><td class="w">비압축성 저속 유동용입니다. 구멍 속도 약 1 m/s, 기름 음속 약 1,400 m/s로 마하수 약 0.0007이라 밀도가 변하지 않습니다. Density-Based는 압축성 고속 유동용입니다.</td><td class="s"><span class="tag def">기본값</span> Lecture 04 p.42</td></tr>
+        <tr><td class="k">Velocity Formulation</td><td class="v">Absolute</td><td class="w">회전하는 좌표계가 없습니다(펌프 날개 같은 것 없음).</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Time</td><td class="v">Steady</td><td class="w">실험값은 일정 유량에서 잰 시간평균입니다. 시간에 따라 변하지 않는 해를 구합니다. Re 500 이상에서 반복이 진동해서, Re 921 한 점을 Transient로도 풀어 같은 값(−0.01 %)이 나오는 것을 확인했습니다.</td><td class="s"><span class="tag mine">우리 판단</span> + 비정상 확인</td></tr>
+        <tr><td class="k">2D Space</td><td class="v">Axisymmetric</td><td class="w">2D 단면을 x축 둘레로 돌린 3D로 계산합니다. Planar로 두면 무한히 긴 홈(slot) 형상이 되어 전혀 다른 문제입니다. Swirl(회전 성분)은 없으므로 Axisymmetric Swirl이 아닙니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Gravity</td><td class="v">Off</td><td class="w">수평 배관에 유체가 한 종류뿐이고 밀도가 일정합니다. 중력은 정수압만 더할 뿐 유동을 바꾸지 않습니다. 또 축대칭에서는 중력을 축방향으로만 줄 수 있어서 수평 배관의 아래 방향 중력은 표현할 수 없습니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>마하수 0.0007의 비압축 유동이라 Pressure-Based, 원형 단면이라 Axisymmetric, 실험이 시간평균이라 Steady로 두었습니다.</div>
+    <div class="qa">
+      <details><summary>Planar와 Axisymmetric의 차이를 설명하라.</summary><div>Planar는 그린 2D 단면이 종이 앞뒤로 무한히 이어진다고 보고, Axisymmetric은 x축 둘레로 360° 돌린다고 봅니다. 같은 단면이라도 Planar에서는 "두 평판 사이 틈"이 되고 Axisymmetric에서는 "원형 배관과 원형 구멍"이 됩니다. Planar에서는 구멍 면적비가 β = 0.5가 되고 Axisymmetric에서는 β² = 0.25가 되므로 Δp가 완전히 다릅니다.</div></details>
+      <details><summary>Steady로 풀었는데 Re 높은 점은 수렴을 안 했다던데?</summary><div>Re ≈ 500 이상에서는 잔차가 10⁻²–10⁻⁴에서 맴돌고 Δp가 평균 주위에서 진동했습니다(표준편차 0.005–0.65 %). 평균은 반복 2,000회 이후 변하지 않아서 마지막 1,000회 평균을 썼습니다. 이 방법이 맞는지 Re 921을 Transient(Δt 2 ms, 1,001스텝)로 풀었더니 진동 없이 한 값으로 안정됐고, 정상 계산 평균과 0.012 % 차이였습니다. 그래서 진동은 정상 해법(SIMPLE)이 한 해에 정착하지 못한 수치 현상으로 판단했습니다.</div></details>
+    </div>
+  </div>
+
+  <div class="sheet" id="models">
+    <header><h3>3-2 · Models: Viscous, Energy</h3><span class="path">Setup › Models</span></header>
+    <figure class="shot"><img src="img/f03_viscous.jpg" alt="Viscous Model 창" loading="lazy"><figcaption>Models › Viscous (Laminar). 위쪽 Task Page에 켜진 모델 목록이 보입니다. Laminar 외에는 모두 Off.</figcaption></figure>
+    <figure class="shot"><img src="img/f04_energy.jpg" alt="Energy 창" loading="lazy"><figcaption>Models › Energy: 체크 해제(Off).</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Viscous</td><td class="v">Laminar</td><td class="w">배관 Re 120–920, 구멍 안 Re 240–1,840으로 모두 2,300보다 작습니다. 난류 모델(k-ε, k-ω)은 난류가 있다고 가정하고 추가 점성(난류 점성)을 더하므로, 층류에 쓰면 Δp가 틀려집니다. 논문도 이 범위를 층류로 다룹니다.</td><td class="s"><span class="tag mine">손계산</span> Lecture 04 p.43</td></tr>
+        <tr><td class="k">Energy</td><td class="v">Off</td><td class="w">온도는 실험 조건(오일 온도)으로 고정되어 있고, 그 효과는 점도 값에 이미 들어 있습니다. 유동 중 마찰 발열은 무시할 만큼 작습니다(손실 동력 = Q·Δp ≈ 0.3 L/s × 260 Pa ≈ 0.08 W).</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">그 밖의 모델</td><td class="v">Off</td><td class="w">다상, 복사, 화학종, 입자 모두 해당 없음. 기름 한 종류만 흐릅니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>가장 큰 Re도 구멍 안에서 1,840이라 2,300보다 작아서 난류 모델 없이 Laminar로 풀었고, 온도 효과는 점도에 들어 있어 Energy는 껐습니다.</div>
+    <div class="qa">
+      <details><summary>오리피스 제트는 Re 2,300보다 낮아도 불안정해질 수 있지 않나?</summary><div>맞습니다. 판 뒤 제트의 전단층은 배관 유동보다 낮은 Re에서 흔들릴 수 있습니다. 그래서 가장 높은 Re 921을 비정상(Transient)으로 따로 풀어봤고, 시간이 지나도 진동 없이 정상 상태로 안정됐습니다. 이 Re 범위에서는 층류 정상 가정이 맞다는 근거입니다. 다만 Δt 2 ms가 아주 작은 흔들림을 누를 수 있다는 점은 한계로 적었습니다.</div></details>
+    </div>
+  </div>
+
+  <div class="sheet" id="material">
+    <header><h3>3-3 · Materials: 유압유 Hydrol L-HL 22</h3><span class="path">Setup › Materials › Fluid › hydrol-l-hl22</span></header>
+    <figure class="shot"><img src="img/f05_material.jpg" alt="Create/Edit Materials 창" loading="lazy"><figcaption>Density와 Viscosity를 상수가 아니라 <b>expression</b>으로 두고 각각 <code>rho_in</code>, <code>mu_in</code>을 넣었습니다.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값 (S3_4)</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">이름</td><td class="v">hydrol-l-hl22</td><td class="w">논문 실험 오일. air를 복사해 이름과 물성을 바꿔 만들었습니다(Fluent 데이터베이스에 없음).</td><td class="s"><span class="tag paper">논문</span></td></tr>
+        <tr><td class="k">Density</td><td class="v">rho_in = 855.6 kg/m³</td><td class="w">점마다 Table 1의 밀도. 온도에 따라 846–863 kg/m³.</td><td class="s"><span class="tag paper">논문</span> Table 1</td></tr>
+        <tr><td class="k">Viscosity</td><td class="v">mu_in = 0.017968 Pa·s</td><td class="w">Fluent는 동점도 ν가 아니라 점성계수 μ를 받습니다. μ = ρ·ν = 855.6 × 21.0×10⁻⁶ = 0.017968.</td><td class="s"><span class="tag paper">논문</span> ν [cSt]</td></tr>
+        <tr><td class="k">왜 expression으로</td><td class="v">이름 붙인 수식</td><td class="w">12점마다 물성이 다릅니다. 숫자를 직접 넣으면 점마다 이 창을 다시 열어야 하지만, 수식 이름을 넣어두면 Named Expressions에서 값 하나만 바꾸면 됩니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>논문 Table 1의 밀도와 동점도로 μ = ρν를 계산해 넣었고, 12점을 같은 케이스에서 돌리려고 물성을 수식 이름으로 연결했습니다.</div>
+  </div>
+
+  <div class="sheet" id="expr">
+    <header><h3>3-4 · Named Expressions: 입력 4개, 계산식, 출력</h3><span class="path">Setup › Named Expressions</span></header>
+    <figure class="shot"><img src="img/f12_named_expr.jpg" alt="Expression Manager" loading="lazy"><figcaption>Expression Manager에 등록된 수식 13개.</figcaption></figure>
+    <div class="shots2">
+      <figure class="shot"><img src="img/f12b_expr_uinlet.jpg" alt="u_inlet" loading="lazy"><figcaption>u_inlet: 입구 속도 분포. Used In = inlet (Velocity Magnitude).</figcaption></figure>
+      <figure class="shot"><img src="img/f12f_expr_pup.jpg" alt="p_up" loading="lazy"><figcaption>p_up: tap-up 면적평균 정압.</figcaption></figure>
+      <figure class="shot"><img src="img/f12d_expr_dptap.jpg" alt="dp_tap" loading="lazy"><figcaption>dp_tap = p_up − p_dn. Output Parameter.</figcaption></figure>
+      <figure class="shot"><img src="img/f12c_expr_ccfd.jpg" alt="C_cfd" loading="lazy"><figcaption>C_cfd: 논문 식 (1). Output Parameter.</figcaption></figure>
+    </div>
+    <div class="formula">입력 (점마다 바꿈)
+  rho_in   = 855.6 [kg/m^3]          밀도
+  mu_in    = 0.0179676 [Pa*s]        점성계수 = ρν
+  U_in     = 0.156048 [m/s]          평균 속도 = Q/(πD²/4)
+  profile  = 1                       1 = 포물선, 0 = 균일 (비교용)
+고정
+  D_pipe   = 0.05 [m]      d_ori = 0.025 [m]
+  Q_vol    = U_in*PI*D_pipe^2/4
+계산
+  u_inlet  = U_in*(profile*2*(1-(y/(D_pipe/2))^2) + (1-profile))
+  p_up     = AreaAve(StaticPressure,['tap-up'])
+  p_dn     = AreaAve(StaticPressure,['tap-dn'])
+출력
+  dp_tap   = p_up - p_dn
+  C_cfd    = Q_vol*sqrt(1-(d_ori/D_pipe)^4)/(PI*d_ori^2/4*sqrt(2*dp_tap/rho_in))
+  Re_D     = rho_in*U_in*D_pipe/mu_in</div>
+    <div class="tbl"><table>
+      <thead><tr><th>수식</th><th>읽는 법</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="v">u_inlet</td><td class="w">profile = 1이면 2U(1 − r²/R²). 축(y = 0)에서 2U, 벽(y = R)에서 0. 축대칭에서 Fluent의 y는 반지름 r입니다. 이 분포를 단면 적분하면 평균이 정확히 U라서 유량이 논문 Q와 같습니다.</td><td class="s">Lecture 04 p.86 Hagen–Poiseuille</td></tr>
+        <tr><td class="v">p_up, p_dn</td><td class="w">탭 구간 0.5 mm 벽의 면적평균 정압. 실험의 corner tap이 판 모서리의 압력을 읽는 것과 같은 위치입니다.</td><td class="s"><span class="tag paper">논문</span> corner tapping</td></tr>
+        <tr><td class="v">C_cfd</td><td class="w">C = Q·√(1−β⁴) / (A·√(2Δp/ρ)), A = πd²/4. 논문 식 (1)과 똑같은 식이라 실험 C와 바로 비교됩니다.</td><td class="s"><span class="tag paper">논문</span> 식 (1)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>입력 4개(ρ, μ, U, 입구 모양)만 바꾸면 12점을 같은 설정으로 돌릴 수 있게 했고, Δp와 C도 논문 식 그대로 Fluent 안에서 계산되게 했습니다.</div>
+  </div>
+
+  <div class="sheet" id="bc-inlet">
+    <header><h3>3-5 · Boundary Conditions: inlet</h3><span class="path">Setup › Boundary Conditions › Inlet › inlet (velocity-inlet)</span></header>
+    <figure class="shot"><img src="img/f07_bc_inlet.jpg" alt="Velocity Inlet 창" loading="lazy"><figcaption>왼쪽 트리에 경계 7개가 종류별로 보입니다(Axis, Inlet, Outlet, Wall 4개). Velocity Magnitude 칸에 수식 <code>u_inlet</code>.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">경계 종류</td><td class="v">velocity-inlet</td><td class="w">실험이 정한 것은 유량 Q입니다. 속도를 주면 유량이 정확히 고정되고, 그 결과로 생기는 Δp를 계산합니다. 실험과 같은 인과 방향입니다.</td><td class="s"><span class="tag mine">우리 판단</span> Lecture 04 p.45</td></tr>
+        <tr><td class="k">Velocity Specification</td><td class="v">Magnitude, Normal to Boundary</td><td class="w">입구가 축에 수직인 선이라 경계에 수직 = 축방향입니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Reference Frame</td><td class="v">Absolute</td><td class="w">회전 좌표계 없음.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Velocity Magnitude</td><td class="v">u_inlet (포물선)</td><td class="w">필요 입구 길이가 Re 921에서 46D인데 모델 상류는 30D입니다. 균일 속도로 넣으면 고Re 점에서 판 앞 유동이 덜 발달합니다. 실제 장치는 긴 직관 뒤에 오리피스가 있어 완전 발달 유동이 들어온다고 보고 입구부터 포물선을 넣었습니다.</td><td class="s"><span class="tag mine">손계산</span> L_h = 0.05·Re·D</td></tr>
+        <tr><td class="k">Initial Gauge Pressure</td><td class="v">0</td><td class="w">초기값 계산에만 쓰이고 결과에는 영향이 없습니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>포물선이 맞게 들어갔는지 확인.</b> CFD 결과의 상류 중심 속도가 2U와 0.03 % 차이(uc/2U = 1.0003), 상류 압력 구배가 Hagen–Poiseuille 이론값과 0.005 % 차이였습니다(S3_4). 균일 입구로 바꾼 비교 계산에서 Δp 차이는 S3_4에서 −0.006 %, S1_9에서 +0.75 %였습니다. 30D 안에서 발달이 끝나는 저Re에서는 차이가 없고, 고Re에서만 차이가 납니다. 손계산 예측과 같은 경향입니다.</div>
+    <div class="pitch"><b>발표 한 줄</b>실험이 유량을 정했으므로 속도 입구를 썼고, 고Re 점은 30D 안에서 유동이 다 발달하지 못해서 완전 발달 포물선 2U(1 − r²/R²)를 처음부터 넣었습니다.</div>
+    <div class="qa">
+      <details><summary>압력 입구(pressure-inlet)로 하면 안 되나?</summary><div>할 수는 있지만, 그러면 압력을 주고 유량이 결과로 나옵니다. 실험은 유량을 맞춰 놓고 Δp를 쟀으므로, 유량을 고정하는 속도 입구가 실험과 같은 조건입니다. 압력 입구로 하면 입구 압력을 반복해서 맞춰 논문 Q가 나오게 해야 합니다.</div></details>
+    </div>
+  </div>
+
+  <div class="sheet" id="bc-outlet">
+    <header><h3>3-6 · Boundary Conditions: outlet</h3><span class="path">Boundary Conditions › Outlet › outlet (pressure-outlet)</span></header>
+    <figure class="shot"><img src="img/f08_bc_outlet.jpg" alt="Pressure Outlet 창" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">경계 종류</td><td class="v">pressure-outlet</td><td class="w">입구에서 속도를 줬으므로 출구는 압력을 줘서 압력의 기준점을 만듭니다. 속도와 압력을 양쪽에 하나씩 주는 것이 비압축성 배관 유동의 표준 조합입니다.</td><td class="s">Lecture 04 p.45</td></tr>
+        <tr><td class="k">Gauge Pressure</td><td class="v">0 Pa</td><td class="w">비압축성 유동에서는 압력의 절대값이 아니라 차이만 의미가 있습니다. 출구를 0으로 두면 판 뒤 압력이 −72 Pa처럼 음수로 나오지만 Δp는 그대로입니다.</td><td class="s"><span class="tag mine">기준점</span></td></tr>
+        <tr><td class="k">Backflow 설정</td><td class="v">Normal to Boundary, Total Pressure</td><td class="w">출구로 거꾸로 들어오는 흐름이 있을 때만 쓰입니다. Re 806, 921은 재순환이 20D 출구에 닿아서 일부 역류가 생겼습니다. 하류를 50D로 늘려 역류가 없게 한 계산과 Δp가 0.02 % 차이라 영향이 없었습니다.</td><td class="s"><span class="tag def">기본값</span> + 50D 확인</td></tr>
+        <tr><td class="k">Prevent Reverse Flow</td><td class="v">Off</td><td class="w">켜면 역류를 강제로 막아 출구 근처 해가 왜곡될 수 있습니다. 위 50D 확인으로 끈 상태가 문제없음을 보였습니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>출구는 압력 기준점 0 Pa이고, Δp는 차이라서 기준값과 무관합니다.</div>
+  </div>
+
+  <div class="sheet" id="bc-wall">
+    <header><h3>3-7 · Boundary Conditions: wall, wall-orifice, tap-up, tap-dn</h3><span class="path">Boundary Conditions › Wall › wall (wall)</span></header>
+    <div class="shots2">
+      <figure class="shot"><img src="img/f09_bc_wall.jpg" alt="Wall 창" loading="lazy"><figcaption>wall: Stationary Wall, No Slip, 거칠기 0.</figcaption></figure>
+      <figure class="shot"><img src="img/f10_bc_tapup.jpg" alt="tap-up 창" loading="lazy"><figcaption>tap-up: 같은 벽 조건. 압력을 읽으려고 이름만 분리.</figcaption></figure>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Wall Motion</td><td class="v">Stationary Wall</td><td class="w">배관과 판은 움직이지 않습니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Shear Condition</td><td class="v">No Slip</td><td class="w">점성 유체는 벽에 붙어서 벽에서 속도가 0입니다. 배관 마찰과 구멍 벽의 경계층이 여기서 생깁니다.</td><td class="s"><span class="tag def">기본값</span> 유체역학 기본</td></tr>
+        <tr><td class="k">Roughness Height</td><td class="v">0 m</td><td class="w">매끈한 벽. 층류에서는 거칠기가 마찰에 거의 영향을 주지 않습니다(층류 마찰계수 64/Re는 거칠기와 무관).</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">4개 벽 모두</td><td class="v">같은 조건</td><td class="w">wall, wall-orifice, tap-up, tap-dn은 물리적으로 같은 벽입니다. 이름이 다른 것은 결과를 따로 읽기 위해서입니다.</td><td class="s"></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>모든 벽은 움직이지 않는 매끈한 no-slip 벽이고, 탭 구간은 압력을 읽으려고 이름만 나눴습니다.</div>
+  </div>
+
+  <div class="sheet" id="bc-axis">
+    <header><h3>3-8 · Boundary Conditions: axis</h3><span class="path">Boundary Conditions › Axis › axis (axis)</span></header>
+    <figure class="shot"><img src="img/f11_bc_axis.jpg" alt="Axis 창" loading="lazy"><figcaption>axis는 넣을 값이 없습니다. 종류가 axis라는 것 자체가 설정입니다.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">경계 종류</td><td class="v">axis</td><td class="w">축대칭의 회전축입니다. 축 위에서는 반지름 방향 속도가 0이고, 모든 값이 축에 대해 대칭입니다. wall로 두면 축에 가짜 벽이 생겨 중심 속도가 0이 되어버립니다.</td><td class="s"><span class="tag mine">축대칭 필수</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>아래 경계는 회전축이라 axis로 두었고, 축대칭 계산에서는 꼭 axis여야 합니다.</div>
+  </div>
+
+</section>
+
+<!-- ===================== SOLUTION ===================== -->
+<section id="methods">
+  <div class="sec-head"><h2>4 · Fluent Solution</h2><div class="where">Workbench A5 Solution</div></div>
+  <div class="sheet">
+    <header><h3>4-1 · Methods: 어떻게 풀 것인가</h3><span class="path">Solution › Methods</span></header>
+    <figure class="shot"><img src="img/f13_methods.jpg" alt="Solution Methods" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Pressure-Velocity Coupling</td><td class="v">SIMPLE</td><td class="w">비압축성 유동에는 압력을 직접 구하는 식이 없어서, 연속방정식을 만족하도록 압력을 고쳐가며 속도와 번갈아 풉니다. SIMPLE이 그 고전적인 방법입니다. Fluent 2026의 기본값(Coupled)은 더 빠르지만, 수업에서 배운 방식과 맞추려고 SIMPLE로 바꿨습니다. 수렴하면 두 방법의 답은 같습니다.</td><td class="s"><span class="tag mine">수업과 통일</span></td></tr>
+        <tr><td class="k">Flux Type</td><td class="v">Rhie-Chow: momentum based</td><td class="w">칸 중심에 압력과 속도를 같이 두는 격자에서 생기는 압력 진동(체커보드)을 막는 보간법.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Gradient</td><td class="v">Least Squares Cell Based</td><td class="w">칸 값으로 기울기를 계산하는 방법. 사각형 격자에서 정확합니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Pressure</td><td class="v">Second Order</td><td class="w">칸 면의 압력을 2차 정확도로 보간합니다. 판 모서리처럼 압력이 급변하는 곳에서 오차가 작습니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Momentum</td><td class="v">Second Order Upwind</td><td class="w">1차 Upwind는 수치 확산(가짜 점성)이 커서 제트와 재순환이 뭉개집니다. 2차로 올려 오차를 줄였습니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Pseudo Time Method</td><td class="v">Off</td><td class="w">정상 계산을 가상 시간 진행으로 안정화하는 옵션. SIMPLE에서는 쓰지 않습니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>압력-속도 연결은 수업과 같은 SIMPLE, 공간 차분은 수치 확산을 줄이려고 압력·운동량 모두 2차로 했습니다.</div>
+    <div class="qa">
+      <details><summary>Coupled로 했으면 Re 높은 점의 진동이 없어지지 않았을까?</summary><div>가능성이 있습니다. Coupled는 압력과 속도를 한 번에 풀어 정상 해에 더 잘 정착하는 편입니다. 우리는 수업 방식(SIMPLE)을 유지하고, 대신 Transient 계산으로 진동이 수치 현상이라는 것을 확인했습니다. 두 방법 모두 수렴한 해는 같은 방정식의 해라서 값은 같아야 합니다.</div></details>
+    </div>
+  </div>
+
+  <div class="sheet" id="controls">
+    <header><h3>4-2 · Controls: 이완계수</h3><span class="path">Solution › Controls</span></header>
+    <figure class="shot"><img src="img/f14_controls.jpg" alt="Solution Controls" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Pressure</td><td class="v">0.3</td><td class="w">반복마다 새로 계산한 압력 보정의 30 %만 반영합니다. 한 번에 다 바꾸면 값이 튀어서 발산할 수 있습니다.</td><td class="s"><span class="tag def">SIMPLE 기본값</span></td></tr>
+        <tr><td class="k">Momentum</td><td class="v">0.7</td><td class="w">속도는 70 %만 반영. 0.3 / 0.7은 SIMPLE의 표준 조합입니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Density, Body Forces</td><td class="v">1</td><td class="w">밀도가 일정하고 중력이 없어서 의미 없음.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>이완계수는 답을 바꾸지 않습니다.</b> 반복이 답에 다가가는 속도와 안정성만 바꿉니다. 수렴한 뒤의 값은 이완계수와 무관합니다.</div>
+  </div>
+
+  <div class="sheet" id="report">
+    <header><h3>4-3 · Report Definitions: Δp를 반복마다 기록</h3><span class="path">Solution › Report Definitions › pup (pdn도 같음)</span></header>
+    <figure class="shot"><img src="img/f16_report_pup.jpg" alt="Surface Report Definition" loading="lazy"><figcaption>pup: Surfaces 목록에서 tap-up만 선택, Area-Weighted Average, Static Pressure. Report File(tapfile)과 Report Plot(tapplot)에 매 반복 기록.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Report Type</td><td class="v">Area-Weighted Average</td><td class="w">탭 구간 벽면의 평균 압력. 축대칭에서는 면적(원둘레 × 길이)으로 가중합니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Field Variable</td><td class="v">Pressure › Static Pressure</td><td class="w">실험 차압계가 재는 것은 정압입니다(벽 구멍에서는 속도가 0이라 정압만 전달).</td><td class="s"><span class="tag paper">논문</span> 측정 방식</td></tr>
+        <tr><td class="k">Surfaces</td><td class="v">tap-up (pdn은 tap-dn)</td><td class="w">corner tap 위치.</td><td class="s"></td></tr>
+        <tr><td class="k">Report File / Plot</td><td class="v">tapfile, tapplot</td><td class="w">반복마다 p_up, p_dn을 파일에 남겨서 Δp가 멈췄는지(수렴) 그래프로 확인합니다. 잔차만 보면 관심 값이 정말 멈췄는지 알 수 없습니다.</td><td class="s">수렴 판정 보조</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pitch"><b>발표 한 줄</b>잔차만 믿지 않고, 관심 값인 탭 압력을 매 반복 기록해서 Δp 자체가 더 변하지 않는 것을 확인했습니다.</div>
+  </div>
+
+  <div class="sheet" id="residual">
+    <header><h3>4-4 · Residual Monitors: 수렴 기준</h3><span class="path">Solution › Monitors › Residual</span></header>
+    <figure class="shot"><img src="img/f15_residual.jpg" alt="Residual Monitors" loading="lazy"><figcaption>continuity, x-velocity, y-velocity 세 식 모두 Absolute Criteria 1e-09.</figcaption></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">풀리는 식</td><td class="v">continuity, x-, y-velocity</td><td class="w">층류 + 에너지 Off라서 질량 보존 1개와 운동량 2개(축방향, 반지름 방향)만 풉니다. 난류나 에너지 식이 없습니다.</td><td class="s">모델에서 결정</td></tr>
+        <tr><td class="k">Absolute Criteria</td><td class="v">1e-9 (기본 1e-3)</td><td class="w">기본값 1e-3에서 멈추면 Δp가 아직 변하고 있었습니다. Δp가 수백 Pa라서 소수점 아래까지 멈추려면 잔차가 훨씬 작아야 합니다. 1e-9로 두고 Δp 기록이 반복당 10⁻¹⁰ Pa 아래로 변할 때까지 풀었습니다. 저Re 점은 약 3,000회에서 이 기준에 도달했습니다.</td><td class="s"><span class="tag mine">우리 판단</span> + Δp 기록</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="shot"><img src="img/fig6_convergence.png" alt="수렴 기록" loading="lazy"><figcaption>반복에 따른 Δp(왼쪽)와 반복당 변화량(오른쪽). Re 122, 372는 10⁻¹⁰ 아래로 떨어지고, Re 920은 작은 진동이 일정한 폭으로 남습니다.</figcaption></figure>
+    <div class="pitch"><b>발표 한 줄</b>잔차 기준을 기본 1e-3 대신 1e-9로 엄격하게 두고, Δp 자체가 더 변하지 않을 때를 수렴으로 봤습니다.</div>
+  </div>
+
+  <div class="sheet" id="init">
+    <header><h3>4-5 · Initialization: 시작값</h3><span class="path">Solution › Initialization</span></header>
+    <figure class="shot"><img src="img/f17_init.jpg" alt="Solution Initialization" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Method</td><td class="v">Standard Initialization</td><td class="w">모든 칸을 같은 값으로 시작합니다. 반복의 출발점일 뿐이고, 1e-9까지 수렴한 결과는 시작값과 무관합니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">Initial Values</td><td class="v">압력 0, 축방향 속도 0, 반지름 속도 0</td><td class="w">정지 상태에서 출발. 입구 조건이 반복마다 유동을 채웁니다.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><b>기존 보고서 정정.</b> 이전 결과 보고서의 Fluent 설정 표에는 Initialization이 "Hybrid"라고 적혀 있지만, 실제 케이스 파일과 설정 로그(<code>fl_setup.log: init type standard</code>)를 확인하니 Standard 초기화였습니다. 발표 자료에는 Standard로 쓰세요. 수렴한 결과에는 영향이 없습니다.</div>
+    <div class="qa">
+      <details><summary>Hybrid와 Standard의 차이는?</summary><div>Standard는 사용자가 준 값(여기서는 0)을 모든 칸에 똑같이 넣습니다. Hybrid는 경계조건을 보고 라플라스 방정식을 풀어 그럴듯한 속도·압력 분포를 먼저 만듭니다. Hybrid가 수렴을 조금 빨리 시작할 수 있지만, 끝까지 수렴하면 같은 답입니다.</div></details>
+    </div>
+  </div>
+
+  <div class="sheet" id="run">
+    <header><h3>4-6 · Run Calculation</h3><span class="path">Solution › Run Calculation</span></header>
+    <figure class="shot"><img src="img/f18_run.jpg" alt="Run Calculation" loading="lazy"></figure>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>값</th><th>이유</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Number of Iterations</td><td class="v">12,000 (상한)</td><td class="w">반복 횟수의 상한입니다. 잔차가 1e-9에 닿으면 그 전에 멈춥니다. 저Re 8점은 약 3,000–3,500회에서 수렴해서 멈췄고, Re 500 이상 진동 점은 7,000회(S1_4는 12,000회)까지 돌린 뒤 마지막 1,000회 평균을 썼습니다.</td><td class="s"><span class="tag mine">우리 판단</span></td></tr>
+        <tr><td class="k">Reporting Interval</td><td class="v">1</td><td class="w">매 반복 잔차와 탭 압력을 기록.</td><td class="s"><span class="tag def">기본값</span></td></tr>
+        <tr><td class="k">계산 시간</td><td class="v">점당 약 6–21분</td><td class="w">4코어, 66,800칸 기준.</td><td class="s">results.csv</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<section id="trust">
+  <div class="sec-head"><h2>5 · 결과를 믿는 근거 (Verification)</h2><div class="where">Lecture 04 p.63: Verification = 식을 맞게 풀었나 / Validation = 맞는 식인가</div></div>
+  <p>우리가 정한 설정(<span class="tag mine">우리 판단</span>)이 답을 흔들지 않는지 다섯 가지로 확인했습니다. 실험과 비교(Validation)하기 전에 해야 하는 단계입니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>확인</th><th>무엇을 바꿨나</th><th>Δp 변화</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td class="k">격자 독립성 (Re 372)</td><td>가장 작은 칸 0.2 / 0.1 / 0.05 mm</td><td class="num">255.44 / 254.88 / 255.09 Pa → ±0.11 %</td><td>0.1 mm 충분</td></tr>
+      <tr><td class="k">격자 독립성 (Re 921)</td><td>같음</td><td class="num">589.67 / 580.04 / 575.45 Pa → ±1.2 %</td><td>고Re는 격자 불확도 1.2 %</td></tr>
+      <tr><td class="k">출구 길이</td><td>하류 20D → 50D (Re 921)</td><td class="num">580.04 → 579.94 Pa (−0.02 %)</td><td>20D 충분</td></tr>
+      <tr><td class="k">입구 조건</td><td>포물선 → 균일</td><td class="num">Re 372: −0.006 %, Re 921: +0.75 %</td><td>손계산 예측과 같은 경향</td></tr>
+      <tr><td class="k">정상 가정</td><td>Steady → Transient Δt 2 ms, 2 s (Re 921)</td><td class="num">580.04 → 579.97 Pa (−0.012 %)</td><td>정상 평균값이 맞음</td></tr>
+      <tr><td class="k">손계산 대조</td><td>상류 중심 속도, 압력 구배</td><td class="num">uc/2U = 1.0003, dp/dx 비 0.99995</td><td>입구·벽 조건 정상</td></tr>
+    </tbody>
+  </table></div>
+  <div class="shots2">
+    <figure class="shot"><img src="img/fig7_grid.png" alt="격자 독립성" loading="lazy"><figcaption>칸 크기에 따른 Δp.</figcaption></figure>
+    <figure class="shot"><img src="img/fig7_transient.png" alt="비정상 계산" loading="lazy"><figcaption>Re 921 비정상 계산: Δp가 한 값으로 안정되고, 정상 계산 평균(점선)과 겹칩니다.</figcaption></figure>
+  </div>
+  <div class="note"><b>Validation 결과(참고).</b> 이렇게 확인한 설정으로 12점을 계산하니 CFD의 C가 실험보다 모든 점에서 +0.6 ~ +2.1 % 높았고(평균 +1.3 %), 10/12점이 ±2 % 안이었습니다. 평평한 구간 C ≈ 0.81로 논문 0.8036과 1 % 안팎에서 맞았습니다.</div>
+</section>
+
+<section id="prof">
+  <div class="sec-head"><h2>6 · 예상 질문 모음</h2><div class="where">위 각 창의 Q를 포함해, 발표에서 나올 만한 질문</div></div>
+  <div class="qa">
+    <details><summary>왜 이 논문을 CFD로 검증할 수 있다고 봤나? 논문에 CFD가 없는데.</summary><div>논문이 형상(Fig. 1a), 오일 물성(Table 1), 유량과 Δp(Table 1)를 모두 줍니다. CFD에 필요한 입력(형상, 물성, 경계조건)이 다 있고, 비교할 출력(Δp, C)도 있습니다. 직관 길이와 탭 슬롯 치수만 없어서 가정했고, 직관 길이는 민감도 계산으로 영향이 작음을 보였습니다.</div></details>
+    <details><summary>설정 중 논문에서 온 것과 직접 정한 것을 구분하라.</summary><div>논문: 치수(D, d, L), 밀도, 점도, 유량, Δp·C의 정의(corner tap, 식 (1)). 직접 정한 것: 2D 축대칭, 층류·정상 모델, 직관 길이 30D/20D, 포물선 입구, 메시(0.1 mm, mapped), SIMPLE·2차 차분, 잔차 1e-9, 탭 구간 0.5 mm. 직접 정한 것은 모두 손계산이나 민감도 계산(5장)으로 뒷받침했습니다.</div></details>
+    <details><summary>CFD가 실험보다 C를 항상 높게(Δp를 낮게) 주는 이유는?</summary><div>격자와 출구 길이 탓은 아닙니다(5장). 후보는 세 가지입니다. ① 차이가 가장 큰 점은 차압이 80–90 Pa로 작은 저Re 점이고, 논문 데이터 자체도 같은 Re에서 계열끼리 1.3 % 흩어져 있어 센서 영점 오프셋 같은 실험 쪽 원인일 수 있습니다. ② 판 앞뒤 탭 슬롯을 모델에 넣지 않았습니다. ③ 논문이 점도를 어떻게 정했는지 쓰지 않아 점도 1 % 차이가 저Re의 C를 바꿀 수 있습니다.</div></details>
+    <details><summary>왜 3D로 안 풀었나? 3D가 더 정확하지 않나?</summary><div>형상과 유입이 축대칭이고 회전이 없으면, 정상 층류 해는 축대칭이어야 합니다. 3D로 풀어도 같은 답에 수백 배 계산량이 듭니다. 3D가 필요한 경우는 비대칭 불안정(소용돌이가 한쪽으로 쏠림)이 생길 때인데, Re 921 비정상 계산에서 정상 상태로 안정되어 이 범위에서는 필요 없다고 봤습니다.</div></details>
+    <details><summary>잔차 1e-9는 너무 과하지 않나?</summary><div>계산 시간은 늘지만 결과의 확실성이 올라갑니다. 기본 1e-3에서 멈춘 값과 비교하면 Δp가 아직 움직이고 있었습니다. 실험과의 차이가 1 % 수준이라, 수렴 오차는 그보다 훨씬 작아야 비교가 의미 있습니다.</div></details>
+    <details><summary>메시 독립성을 Re 372와 921 두 점에서만 한 이유는?</summary><div>격자 오차는 유동이 가장 복잡한 고Re에서 가장 크고, 대표 점(S3_4, Workbench로 푼 점)에서 기준을 잡았습니다. Re 372에서 ±0.11 %, Re 921에서 ±1.2 %라서 중간 Re는 그 사이로 봤습니다. 고Re의 1.2 %는 결과 해석에 포함했습니다.</div></details>
+    <details><summary>탭 압력을 벽 0.5 mm 구간 평균으로 읽은 근거는?</summary><div>실험의 corner tap은 판에 바로 붙은 벽 구멍입니다. 같은 위치의 벽 정압을 읽은 것입니다. 구간 길이를 0.5–10 mm로 바꿔도 Δp가 0.2 % 안에서만 변했습니다.</div></details>
+    <details><summary>왜 S4 계열은 점도를 점마다 바꿨나?</summary><div>논문 Table 1의 S4 계열은 같은 온도(25.11 °C)라고 되어 있지만, Q와 Re로 동점도를 역산하면 36 → 30 cSt로 변합니다. 측정 중 오일이 데워진 것으로 보입니다. 같은 점도로 두면 Re가 최대 10 % 틀려지므로, 점마다 Re에서 역산한 점도를 썼습니다.</div></details>
+    <details><summary>Workbench Design Point로 안 돌리고 Fluent에서 직접 바꾼 이유는?</summary><div>계획은 Design Point였지만 학생판에서 Fluent 입력 파라미터가 Workbench로 넘어오지 않았습니다(출력만 넘어옴). 그래서 Workbench에서 만든 같은 케이스를 Fluent에서 열고 입력 수식 4개만 바꿨습니다. S3_4를 다시 풀면 Workbench 결과와 254.879 Pa로 같아서 설정이 같다는 것을 확인했습니다.</div></details>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sec-head"><h2>7 · 가정과 한계</h2></div>
+  <ul class="tight">
+    <li>직관 길이(상류 30D, 하류 20D)는 논문 개략도에서 읽은 가정입니다. 하류는 50D로 확인했습니다.</li>
+    <li>탭 슬롯, 모서리 미세 라운드, 표면 거칠기는 모델에 없습니다.</li>
+    <li>Re ≈ 500 이상은 정상 계산의 평균값이고, Re 921 한 점만 비정상 계산으로 확인했습니다. Δt 2 ms는 아주 작은 흔들림을 누를 수 있습니다.</li>
+    <li>물성은 계열의 일정 온도 값입니다(S4는 점마다 역산 점도). 온도 분포는 풀지 않았습니다.</li>
+    <li>Re 921의 격자 불확도는 ±1.2 %로, Re 372(±0.11 %)보다 큽니다.</li>
+  </ul>
+</section>
+
+<section id="terms">
+  <div class="sec-head"><h2>8 · 용어</h2></div>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td class="k">Re (레이놀즈 수)</td><td class="w">UD/ν. 관성력 / 점성력. 배관에서 2,300 아래면 층류.</td></tr>
+      <tr><td class="k">β (직경비)</td><td class="w">d/D = 0.5. 구멍 지름 / 배관 지름.</td></tr>
+      <tr><td class="k">C (유량계수)</td><td class="w">실제 유량 / 이론 유량. 논문 식 (1). 차압으로 유량을 재는 유량계의 보정값.</td></tr>
+      <tr><td class="k">corner tapping</td><td class="w">판 바로 앞뒤 모서리에서 압력을 재는 방식.</td></tr>
+      <tr><td class="k">입구 길이</td><td class="w">균일하게 들어온 유동이 포물선으로 다 발달하는 데 필요한 거리. 층류에서 약 0.05·Re·D.</td></tr>
+      <tr><td class="k">mapped mesh</td><td class="w">사각형 면에 바둑판처럼 정렬된 사각형 격자.</td></tr>
+      <tr><td class="k">Bias</td><td class="w">한 변 안에서 칸 크기를 등비수열로 키우는 것. Factor = 가장 큰 칸 / 가장 작은 칸.</td></tr>
+      <tr><td class="k">Orthogonal Quality</td><td class="w">Fluent의 격자 품질 지표. 0–1, 1이 최고.</td></tr>
+      <tr><td class="k">잔차 (residual)</td><td class="w">현재 값을 식에 넣었을 때 남는 불균형. 작을수록 식이 잘 풀린 것.</td></tr>
+      <tr><td class="k">SIMPLE</td><td class="w">압력 보정으로 속도와 압력을 번갈아 맞추는 반복 해법.</td></tr>
+      <tr><td class="k">이완계수</td><td class="w">반복마다 새 값을 얼마나 반영할지(0–1). 안정성을 위한 것.</td></tr>
+      <tr><td class="k">Verification / Validation</td><td class="w">식을 맞게 풀었나(격자, 수렴) / 맞는 식을 골랐나(실험 비교).</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--muted);font-size:14px">파일: 케이스 <code>C:\cfdwork\ied_v2\05_solve\S3_4.cas.h5</code> · 설정 스크립트 <code>scripts\fl_setup.py</code> · 메시 스크립트 <code>scripts\wb_mesh.py</code> · 이 매뉴얼의 원본 스크린샷 <code>manual\shots</code></p>
+</section>
+</main>
+</div>
+
+<div id="lb" hidden><img alt=""></div>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), im = lb.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.tagName === 'IMG' && t.closest('.shot')) { im.src = t.src; im.alt = t.alt; lb.hidden = false; }
+    else if (!lb.hidden && (t === lb || t === im)) { lb.hidden = true; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+})();
+</script>

@@ -1,0 +1,32 @@
+# encoding: utf-8
+# Workbench 2026 R1 journal (ied_v2) - build the project:
+#   system "Orifice (medium)"  : Fluid Flow (Fluent), 2D, geometry orifice_2d.scdocx, mesh LEVEL 1.0 (+ pictures)
+# Run: RunWB2.exe -B -R C:\cfdwork\ied_v2\scripts\wb_build.wbjn
+LOG = r"C:\cfdwork\ied_v2\logs\wb_build.log"
+PROJ = "C:/cfdwork/ied_v2/wb/ied_v2.wbpj"
+MESHPY = open(r"C:\cfdwork\ied_v2\scripts\wb_mesh.py").read()
+f = open(LOG, "w")
+try:
+    sys1 = GetTemplate(TemplateName="Fluid Flow").CreateSystem()
+    sys1.DisplayText = "Orifice (medium mesh)"
+    Save(FilePath=PROJ, Overwrite=True)
+    geo = sys1.GetContainer(ComponentName="Geometry")
+    geo.GetGeometryProperties().GeometryImportAnalysisType = "AnalysisType_2D"
+    geo.SetFile(FilePath="C:/cfdwork/ied_v2/02_geometry/orifice_2d.scdocx")
+    sys1.GetComponent(Name="Geometry").Update(AllDependencies=True)
+    f.write("geometry ok\n")
+    m = sys1.GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=False)
+    m.SendCommand(Language="Python", Command='LEVEL = 1.0\nTAG = "medium"\nSHOTS = True\n' + MESHPY)
+    m.Exit()
+    sys1.GetComponent(Name="Mesh").Update(AllDependencies=True)
+    f.write("mesh ok\n")
+    Save(Overwrite=True)
+    f.write("saved\n")
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+    try:
+        Save(Overwrite=True)
+    except Exception:
+        pass
+f.close()

@@ -1,0 +1,63 @@
+# encoding: utf-8
+# GUI tour of the Meshing editor for screenshots. Writes a marker to the log, then waits so the window can be captured.
+import time
+LOG = r"C:\cfdwork\ied_v2\logs\wb_gui_tour.log"
+f = open(LOG, "w")
+
+
+def mark(m):
+    f.write(m + "\n")
+    f.flush()
+
+
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    m = GetAllSystems()[0].GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=True)
+    time.sleep(20)
+    steps = [
+        ("mesh_overview", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+ExtAPI.DataModel.Tree.Activate([mesh])
+cam = ExtAPI.Graphics.Camera
+cam.SetSpecificViewOrientation(ViewOrientationType.Front)
+cam.FocalPoint = Point([0.03, 0.0125, 0.0], "m")
+cam.SceneWidth = Quantity(0.16, "m")
+cam.SceneHeight = Quantity(0.08, "m")
+"""),
+        ("mesh_sizing_bore", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+sz = [c for c in mesh.Children if "bore" in c.Name][0]
+ExtAPI.DataModel.Tree.Activate([sz])
+cam = ExtAPI.Graphics.Camera
+cam.FocalPoint = Point([0.0125, 0.0125, 0.0], "m")
+cam.SceneWidth = Quantity(0.07, "m")
+cam.SceneHeight = Quantity(0.035, "m")
+"""),
+        ("mesh_sizing_upstream", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+sz = [c for c in mesh.Children if "upstream" in c.Name][0]
+ExtAPI.DataModel.Tree.Activate([sz])
+ExtAPI.Graphics.Camera.SetFit()
+"""),
+        ("mesh_named_selection", """
+ns = [n for n in ExtAPI.DataModel.Project.Model.NamedSelections.Children if n.Name == "tap-up"][0]
+ExtAPI.DataModel.Tree.Activate([ns])
+cam = ExtAPI.Graphics.Camera
+cam.SetSpecificViewOrientation(ViewOrientationType.Front)
+cam.FocalPoint = Point([0.0, 0.022, 0.0], "m")
+cam.SceneWidth = Quantity(0.012, "m")
+cam.SceneHeight = Quantity(0.006, "m")
+"""),
+    ]
+    for name, cmd in steps:
+        try:
+            m.SendCommand(Language="Python", Command=cmd)
+            mark("step " + name)
+        except Exception as ex:
+            mark("step %s failed %s" % (name, ex))
+        time.sleep(45)
+    mark("tour done")
+except Exception as ex:
+    mark("ERROR %s" % ex)
+f.close()

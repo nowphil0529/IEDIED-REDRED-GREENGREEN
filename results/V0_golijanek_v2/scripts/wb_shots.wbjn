@@ -1,0 +1,15 @@
+# encoding: utf-8
+# Open the ied_v2 project and export mesh pictures from the first system's Mesh cell.
+LOG = r"C:\cfdwork\ied_v2\logs\wb_shots.log"
+f = open(LOG, "w")
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    sys1 = GetAllSystems()[0]
+    m = sys1.GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=False)
+    m.SendCommand(Language="Python", Command='TAG = "medium"\n' + open(r"C:\cfdwork\ied_v2\scripts\wb_mesh_shots.py").read())
+    m.Exit()
+    f.write("done\n")
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+f.close()

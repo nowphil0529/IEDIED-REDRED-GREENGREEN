@@ -1,0 +1,5 @@
+/file/start-transcript "C:/cfdwork/ied_v2/logs/run_cases.trn"
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_run_cases.py"
+
+/exit yes
+

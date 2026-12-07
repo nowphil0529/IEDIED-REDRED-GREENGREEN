@@ -1,0 +1,92 @@
+﻿# encoding: utf-8
+# GUI tour of the Meshing editor for the setup manual. Writes "step NAME" to the log, then waits so the watcher can capture.
+import time
+LOG = r"C:\cfdwork\ied_v2\logs\wb_manual_tour.log"
+f = open(LOG, "w")
+
+
+def mark(m):
+    f.write(m + "\n")
+    f.flush()
+
+
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    mark("project open")
+    time.sleep(8)
+    mark("step w01_project")
+    time.sleep(14)
+    m = GetAllSystems()[0].GetContainer(ComponentName="Mesh")
+    m.Edit(Interactive=True)
+    time.sleep(25)
+    mark("layout")
+    time.sleep(40)
+    CAM_ORI = """
+cam = ExtAPI.Graphics.Camera
+cam.SetSpecificViewOrientation(ViewOrientationType.Front)
+cam.FocalPoint = Point([0.0125, 0.0125, 0.0], "m")
+cam.SceneWidth = Quantity(0.07, "m")
+cam.SceneHeight = Quantity(0.035, "m")
+"""
+    steps = [
+        ("m01_geometry", """
+g = ExtAPI.DataModel.Project.Model.Geometry
+ExtAPI.DataModel.Tree.Activate([g])
+ExtAPI.Graphics.Camera.SetFit()
+"""),
+        ("m02_body", """
+b = ExtAPI.DataModel.Project.Model.Geometry.Children[0]
+b = b.Children[0] if b.Children else b
+ExtAPI.DataModel.Tree.Activate([b])
+""" + CAM_ORI),
+        ("m03_mesh", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+ExtAPI.DataModel.Tree.Activate([mesh])
+""" + CAM_ORI),
+        ("m04_facemeshing", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+c = [c for c in mesh.Children if "Face Meshing" in c.Name][0]
+ExtAPI.DataModel.Tree.Activate([c])
+""" + CAM_ORI),
+    ]
+    for key, label in [("m05_sz_upstream", "upstream"), ("m06_sz_tapup", "tap strip up"), ("m07_sz_bore", "bore"),
+                       ("m08_sz_tapdn", "tap strip down"), ("m09_sz_downstream", "downstream"),
+                       ("m10_sz_core", "radial core"), ("m11_sz_annulus", "radial annulus")]:
+        steps.append((key, """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+c = [c for c in mesh.Children if c.Name.startswith("%s")][0]
+ExtAPI.DataModel.Tree.Activate([c])
+""" % label + CAM_ORI))
+    steps.append(("m12_quality", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+mesh.MeshMetric = MeshMetricType.OrthogonalQuality
+ExtAPI.DataModel.Tree.Activate([mesh])
+""" + CAM_ORI))
+    steps.append(("m13_skew", """
+mesh = ExtAPI.DataModel.Project.Model.Mesh
+mesh.MeshMetric = MeshMetricType.Skewness
+ExtAPI.DataModel.Tree.Activate([mesh])
+"""))
+    for ns_name in ["inlet", "outlet", "axis", "wall", "wall-orifice", "tap-up", "tap-dn"]:
+        steps.append(("n_" + ns_name.replace("-", ""), """
+ns = [n for n in ExtAPI.DataModel.Project.Model.NamedSelections.Children if n.Name == "%s"][0]
+ExtAPI.DataModel.Tree.Activate([ns])
+ExtAPI.Graphics.Camera.SetFit()
+""" % ns_name))
+    for name, cmd in steps:
+        try:
+            m.SendCommand(Language="Python", Command=cmd)
+            mark("step " + name)
+        except Exception as ex:
+            mark("step %s failed %s" % (name, ex))
+        time.sleep(26)
+    try:
+        m.SendCommand(Language="Python", Command="ExtAPI.DataModel.Project.Model.Mesh.MeshMetric = MeshMetricType.None")
+    except Exception:
+        pass
+    mark("tour done")
+    m.Exit()
+except Exception as ex:
+    mark("ERROR %s" % ex)
+f.close()
+

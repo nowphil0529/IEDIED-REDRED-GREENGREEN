@@ -1,0 +1,10 @@
+/file/start-transcript "C:/cfdwork/ied_v2/logs/phase2.trn"
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_post_export.py"
+
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_make_base.py"
+
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_run_cases.py"
+
+/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_transient.py"
+
+/exit yes

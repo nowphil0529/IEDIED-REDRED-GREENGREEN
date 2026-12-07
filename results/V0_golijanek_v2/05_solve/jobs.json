@@ -1,0 +1,52 @@
+[
+ {
+  "id": "S1_9_medium_long50D",
+  "rho": 846.2,
+  "mu": 0.01131369,
+  "U": 0.2461427,
+  "profile": 1,
+  "base": "C:/cfdwork/ied_v2/05_solve/base_medium_long50D.cas.h5",
+  "mesh": "medium_long50D",
+  "iters": 7000
+ },
+ {
+  "id": "S3_4_coarse",
+  "rho": 855.6,
+  "mu": 0.0179676,
+  "U": 0.1560482,
+  "profile": 1,
+  "base": "C:/cfdwork/ied_v2/05_solve/base_coarse.cas.h5",
+  "mesh": "coarse",
+  "iters": 7000
+ },
+ {
+  "id": "S1_9_coarse",
+  "rho": 846.2,
+  "mu": 0.01131369,
+  "U": 0.2461427,
+  "profile": 1,
+  "base": "C:/cfdwork/ied_v2/05_solve/base_coarse.cas.h5",
+  "mesh": "coarse",
+  "iters": 7000
+ },
+ {
+  "id": "S3_4_fine",
+  "rho": 855.6,
+  "mu": 0.0179676,
+  "U": 0.1560482,
+  "profile": 1,
+  "base": "C:/cfdwork/ied_v2/05_solve/base_fine.cas.h5",
+  "mesh": "fine",
+  "iters": 7000
+ },
+ {
+  "id": "S1_9_fine",
+  "rho": 846.2,
+  "mu": 0.01131369,
+  "U": 0.2461427,
+  "profile": 1,
+  "base": "C:/cfdwork/ied_v2/05_solve/base_fine.cas.h5",
+  "mesh": "fine",
+  "iters": 7000
+ }
+]

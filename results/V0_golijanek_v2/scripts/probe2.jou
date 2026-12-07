@@ -1,0 +1,18 @@
+/file/start-transcript "C:/cfdwork/ied_v2/logs/probe2.trn"
+/file/read-case "C:/cfdwork/ied_v2/03_mesh/orifice_medium.msh"
+/define/named-expressions/add "u_in"
+xyz
+definition
+"0.156 [m/s]"
+xyz
+q
+/define/named-expressions/list
+/solve/report-definitions/add "p_up"
+xyz
+q
+q
+/define/parameters/list
+/define/parameters/
+xyz
+/file/stop-transcript
+/exit yes

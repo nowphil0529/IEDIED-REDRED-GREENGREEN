@@ -1,0 +1,17 @@
+﻿MODE = "mesh"
+# encoding: utf-8
+# GUI mode: open the ied_v2 project and the Mesh cell (Ansys Meshing window) for screenshots.
+f = open(r"C:\cfdwork\ied_v2\logs\wb_gui_open.log", "w")
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    f.write("project open\n")
+    f.flush()
+    if MODE == "mesh":
+        m = GetAllSystems()[0].GetContainer(ComponentName="Mesh")
+        m.Edit(Interactive=True)
+        f.write("mesh editor open\n")
+except Exception as ex:
+    f.write("ERROR %s\n" % ex)
+f.write("ready\n")
+f.close()
+

@@ -1,0 +1,49 @@
+# encoding: utf-8
+# Workbench 2026 R1 journal (ied_v2) - Fluent Setup cell via the Python settings script, then solve DP0.
+LOG = r"C:\cfdwork\ied_v2\logs\wb_setup.log"
+f = open(LOG, "w")
+
+
+def w(m):
+    f.write(str(m) + "\n")
+    f.flush()
+
+
+try:
+    Open(FilePath="C:/cfdwork/ied_v2/wb/ied_v2.wbpj")
+    sys1 = GetAllSystems()[0]
+    setup1 = sys1.GetContainer(ComponentName="Setup")
+    fls = setup1.GetFluentLauncherSettings()
+    for k, v in (("Precision", "Double"), ("RunParallel", True), ("NumberOfProcessors", 4), ("DisplayMesh", False),
+                 ("EnvPath", {"TEMP": "C:\\cfdwork\\tmp", "TMP": "C:\\cfdwork\\tmp", "HOME": "C:\\cfdwork\\home"})):
+        try:
+            fls.SetEntityProperties(Properties=Set(**{k: v}))
+        except Exception as ex:
+            w("launcher %s failed: %s" % (k, ex))
+    setup1.Edit()
+    import time
+    for attempt in range(20):
+        try:
+            setup1.SendCommand(Command="/report/system/proc-stats")
+            break
+        except Exception as ex:
+            w("fluent not ready %d: %s" % (attempt, ex))
+            time.sleep(15)
+    setup1.SendCommand(Command='/file/read-journal "C:/cfdwork/ied_v2/scripts/fl_setup.py"\n')
+    w("setup journal sent")
+    setup1.Exit()
+    Save(Overwrite=True)
+    for p in Parameters.GetAllParameters():
+        w("param %s  %s  usage=%s  value=%s" % (p.Name, p.DisplayText, p.Usage, p.Value))
+    sys1.GetComponent(Name="Solution").Update(AllDependencies=True)
+    w("DP0 solved")
+    Save(Overwrite=True)
+    for p in Parameters.GetAllParameters():
+        w("after %s  %s  value=%s" % (p.Name, p.DisplayText, p.Value))
+except Exception as ex:
+    w("ERROR %s" % ex)
+    try:
+        Save(Overwrite=True)
+    except Exception:
+        pass
+f.close()
