@@ -1,0 +1,15 @@
+{
+    "name":  "KBG0503",
+    "github":  "KBG0503",
+    "machine_id":  "DESKTOP-TB70GFK-91ae2998",
+    "computer":  "DESKTOP-TB70GFK",
+    "ansys":  [
+                  "2025 R2"
+              ],
+    "cores":  10,
+    "ram_gb":  16,
+    "registered":  "2026-12-07T16:53:27Z",
+    "last_seen":  "2026-12-07T16:53:27Z",
+    "state":  "installed",
+    "job":  null
+}
