@@ -13,7 +13,7 @@
 
 | 방법 | 누가 ANSYS를 돌리나 | 결과가 쌓이는 곳 |
 |---|---|---|
-| 대기열 (queue, 권장) | 작업자 노트북들이 자동으로 ([WORKER_GUIDE.md](../WORKER_GUIDE.md)) | `results/<작업 id>/` (작업자가 자동 커밋) |
+| 대기열 (queue, 기본) | 작업자 노트북들이 자동으로 ([WORKER_GUIDE.md](../WORKER_GUIDE.md)). 분배는 4.1절 | `results/<작업 id>/` (작업자가 자동 커밋) |
 | 직접 | 자리를 잡은 사람이 자기 노트북에서 같은 스크립트를 손으로 실행 (0.4절) | `results/<작업 id>/` (본인이 커밋) |
 
 두 방법 모두 **같은 스크립트**(Workbench 경로, 2절)로 돌린다. 그래서 어느 노트북에서 돌려도 결과 형식이 같다.
@@ -135,7 +135,13 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | Setup | `fl_wp1_setup.py` | 축대칭·층류, 재료 oil, Coupled, 2차. Named Expression: dp_tap, Cd, F_damp, Re_D (출력 파라미터) |
 | Solution | `fl_wp1_solve.py` | 50회씩 반복, Δp_tap 변화 ≤ 1e-5이면 멈춤 (최소 300, 최대 5,000회). 결과·CSV·Case & Data 저장 |
 
-결과 폴더 `results/<id>/`에 남는 것: `result.json`, `summary.csv`, `notes.md`, `iterations.csv`(Δp 수렴), `residuals.csv`, `axis.csv`·`walls.csv`·`outlet.csv`(분포), 로그. 40 °C 작업(D09, D18, D27)은 메시 그림(`img/`)도 남긴다.
+결과 폴더 `results/<id>/`에 남는 것:
+- 수치: `result.json`, `summary.csv`, `notes.md`
+- 수렴: `iterations.csv`(50회마다 Δp), `dp_history.out`(매 반복 Δp·Cd), `residuals.csv`(매 반복 잔차)
+- 분포: `axis.csv`, `walls.csv`, `outlet.csv` (절점 x, r, 압력, 속도)
+- Fluent 그림(`img/`): 속도(색 범위 0~26 m/s 고정, 모든 케이스 같음), 압력, 유선(stream function)을 오리피스·모서리 확대·하류 시점으로. 축 대칭으로 거울상
+- 메시 그림(`img/mesh_*.png`): 40 °C 작업(D09, D18, D27)만
+- 로그: `wb.log`, `sc_geometry.log`, `wb_mesh.log`, `fl_setup.log`, `fl_solve.log`
 
 ---
 
@@ -181,12 +187,25 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D27 | 라운드 | 40 | `D27_round_T40` | D09 | [ ] |
 | S01 | 27개 모으기: F(T)·Cd(T) 곡선 3개, 극대·극소 위치, 지표 후보 → **팀이 지표 결정** (해석 없음, 맥북) | - | - | D01~D27 | [ ] |
 
-### 4.1 나눠 잡는 예 (5명)
+### 4.1 노트북 분배 (12/8 결정)
 
-형상이나 온도로 묶어 잡으면 확인이 쉽다. 예: A = D01~D06, B = D07, D08, D10~D13, C = D14~D18 + D19, D = D20~D24, E = D25~D27 + 재계산 대기.
-라운드·챔퍼는 첫 1개(D10, D19)를 먼저 돌려 메시가 되는지 본 뒤 나머지를 넣는다.
+한 형상의 온도 9점(= F(T) 곡선 하나)은 **같은 ANSYS 버전**으로 계산한다. 버전 차이가 온도 효과처럼 보이지 않게 하려는 것이다.
+작업 파일의 `needs.ansys_versions`로 정해져 있어서, 대기열에 넣으면 그 버전 노트북만 가져간다.
 
----
+| 형상 | 작업 | ANSYS | 가져가는 노트북 |
+|---|---|---|---|
+| 샤프 | D01~D09 | 2026 R1 | nowphil0529, nowphil0529-2, sungpil2da, seongbina02-jpg 중 비어 있는 것 |
+| 챔퍼 | D10~D18 | 2026 R1 | 위와 같음 |
+| 라운드 | D19~D27 | 2025 R2 | KBG0503, yuun28848-hub 중 비어 있는 것 |
+
+- 노트북 한 대를 콕 집어 정하지는 않는다. 같은 버전 노트북 중 먼저 비는 쪽이 가져가므로, 한 대가 실패하거나 꺼져도 다른 노트북이 이어받는다.
+- 실패하면 2번까지 다시 시도한다(`max_retries` 2). 계속 실패하면 원인을 확인하고, 라운드가 2025 R2에서만 실패하면 9점 모두 2026 R1로 옮긴다.
+- 대기열에 넣는 것은 맥북(관리자)이 한다. 팀원은 작업자를 켜 두기만 하면 된다.
+
+### 4.2 진행 현황 보기
+
+맥북에서 `python3 scripts/tools/ied_status.py` → 작업마다 상태(대기/계산중/완료/실패), 노트북, **단계**(1/4 형상 → 2/4 메시 → 3/4 설정 → 4/4 계산, 반복 수와 Δp), 경과 시간, 끝난 작업의 Cd와 F를 보여 준다.
+단계는 각 작업이 `progress` 브랜치에 3분마다 올린다(`run_wp1_job.ps1`).
 
 ## 5. 하지 않는 것 (12/8 결정)
 

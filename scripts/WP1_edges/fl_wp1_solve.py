@@ -76,6 +76,76 @@ def residuals_from_transcript():
     return len(out)
 
 
+U_MAX_PIC = 26.0     # m/s, fixed velocity colour range for every case (orifice mean 12.4 m/s, laminar peak ~2x)
+VIEWS = {            # name: (x centre, r centre, field width) [m]; 2D view from +z
+    "orifice": (0.004, 0.003, 0.022),       # bore end, orifice, jet start
+    "edge": (0.0004, 0.0013, 0.0022),       # inlet edge zoom (separation)
+    "downstream": (0.02, 0.009, 0.045),     # jet and recirculation in the downstream chamber
+}
+
+
+def pictures():
+    """Fluent contour pictures (PNG) in <case>/img: velocity with a fixed range (same for all cases),
+    pressure (auto range), stream-function lines (streamlines of the axisymmetric flow). Mirrored about the axis."""
+    img = os.path.join(CASE, "img")
+    if not os.path.exists(img):
+        os.makedirs(img)
+    tui = s.execute_tui
+    for c in ("/display/set/picture/driver png", "/display/set/picture/use-window-resolution? no",
+              "/display/set/picture/x-resolution 1600", "/display/set/picture/y-resolution 900",
+              "/display/set/picture/color-mode color", "/display/set/lights/lights-on? no",
+              "/display/set/contours/node-values? yes"):
+        try:
+            tui(c)
+        except Exception as ex:
+            log("picture option %s: %r" % (c, ex))
+    try:
+        tui("/display/set/mirror-zones axis ()")
+    except Exception as ex:
+        log("mirror about axis: %r" % ex)
+    saved = []
+
+    def view(name):
+        x, r, wdt = VIEWS[name]
+        tui("/display/views/camera/target %g %g 0" % (x, r))
+        tui("/display/views/camera/position %g %g 1" % (x, r))
+        tui("/display/views/camera/up-vector 0 1 0")
+        tui("/display/views/camera/field %g %g" % (wdt, wdt * 9.0 / 16.0))
+
+    def save(fname):
+        p = os.path.join(img, fname)
+        if os.path.exists(p):
+            os.remove(p)
+        tui('/display/save-picture "%s"' % p.replace("\\", "/"))
+        if os.path.exists(p):
+            saved.append(fname)
+        else:
+            log("picture not written: %s" % fname)
+
+    jobs = []
+    # velocity, fixed range
+    jobs.append(("velocity", ["/display/set/contours/filled-contours? yes", "/display/set/contours/auto-range? no",
+                              "/display/contour velocity-magnitude 0 %g" % U_MAX_PIC], ("orifice", "edge", "downstream")))
+    # pressure, auto range (absolute level differs a lot between temperatures)
+    jobs.append(("pressure", ["/display/set/contours/filled-contours? yes", "/display/set/contours/auto-range? yes",
+                              "/display/contour pressure , ,"], ("orifice", "edge")))
+    # streamlines = stream-function contour lines
+    jobs.append(("streamlines", ["/display/set/contours/filled-contours? no", "/display/set/contours/auto-range? yes",
+                                 "/display/set/contours/n-contour 60", "/display/contour stream-function , ,"],
+                 ("edge", "downstream")))
+    for name, cmds, views in jobs:
+        try:
+            for c in cmds:
+                tui(c)
+            for v in views:
+                view(v)
+                save("%s_%s.png" % (name, v))
+        except Exception as ex:
+            log("picture %s failed: %r" % (name, ex))
+    log("pictures: %s" % saved)
+    return saved
+
+
 res = None
 try:
     if not os.path.exists(os.path.join(CASE, "setup_ok.txt")):
@@ -146,6 +216,11 @@ try:
         res["u_out_min"], res["outlet_reverse_flow"] = None, None
         log("u_out_min from outlet.csv failed: %r" % ex)
     s.file.write_case_data(file_name=os.path.join(CASE, "wp1.cas.h5").replace("\\", "/"))
+    try:
+        res["pictures"] = pictures()
+    except Exception as ex:
+        res["pictures"] = []
+        log("pictures failed: %r" % ex)
     res["minutes_fluent"] = (time.time() - t_start) / 60.0
     log("result: " + json.dumps(res))
 except Exception as e:

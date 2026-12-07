@@ -18,6 +18,8 @@ Q = 39.1e-6
 D_BORE = 0.004
 EDGES = ("sharp", "chamfer", "round")
 TEMPS = range(0, 41, 5)
+# one F(T) curve = one ANSYS version (docs/해석계획/ANSYS_해석계획.md 4절): sharp, chamfer -> 2026 R1, round -> 2025 R2
+VERSION = {"sharp": "2026 R1", "chamfer": "2026 R1", "round": "2025 R2"}
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "jobs_src", "WP1_edges")
 
 
@@ -45,7 +47,8 @@ def job(edge, T):
             "processors": 2, "max_iterations": 5000, "keep_images": T == 40,
             "note": "WP1 %s 입구, %d °C (ν %.2f mm²/s, Re_D %.0f), 유량 39.1 mL/s 고정" % (edge, T, nu, re)
         },
-        "needs": {"ansys": True, "ram_gb": 6, "est_minutes": 30, "timeout_minutes": 150},
+        "needs": {"ansys": True, "ansys_versions": [VERSION[edge]], "ram_gb": 6, "est_minutes": 30,
+                  "timeout_minutes": 150},
         "outputs": ["result.json", "summary.csv", "notes.md", "iterations.csv", "residuals.csv", "axis.csv", "walls.csv"],
         "checks": [
             {"key": "status", "equals": "Done"},
@@ -54,7 +57,7 @@ def job(edge, T):
             {"key": "Cd", "min": 0.3, "max": 1.2}
         ],
         "summary_keys": ["edge", "T_C", "Cd", "F_N", "Re_D", "minutes"],
-        "max_retries": 1
+        "max_retries": 2
     }
 
 

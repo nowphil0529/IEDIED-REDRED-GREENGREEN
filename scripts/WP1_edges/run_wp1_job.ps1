@@ -19,6 +19,57 @@ $status = 'Failed'; $notes = @(); $r = $null; $mi = $null
 $level = if ($pr.level) { $pr.level } else { 1.0 }
 $case = Join-Path $WorkDir 'case'
 
+# ---- progress: one small file per job on the "progress" branch (read on the MacBook by scripts/tools/ied_status.py).
+# Separate clone, so it never touches the worker's repo / queue clones. Failures are only logged.
+$script:Prog = @{ Dir = Join-Path (Get-WorkerHome) 'progress'; Last = ''; LastPush = [datetime]::MinValue; Ok = $true }
+function Send-Progress([string]$Stage, [string]$Detail, [switch]$Force) {
+    if (-not $script:Prog.Ok) { return }
+    $txt = "$Stage|$Detail"
+    if ($txt -eq $script:Prog.Last) { return }
+    $stageChanged = $Stage -ne ($script:Prog.Last -split '\|')[0]
+    if (-not $Force -and -not $stageChanged -and ((Get-Date) - $script:Prog.LastPush).TotalMinutes -lt 3) { return }
+    try {
+        $d = $script:Prog.Dir
+        if (-not (Test-Path (Join-Path $d '.git'))) {
+            $url = (& git -C "$PSScriptRoot\..\.." remote get-url origin 2>$null)
+            if (Test-Path $d) { Remove-Item -Recurse -Force $d }
+            New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null
+            $c = Invoke-Git (Split-Path $d) @('clone', '-q', '--depth', '1', '--single-branch', '-b', 'progress', $url, $d)
+            if ($c.Code -ne 0) { $script:Prog.Ok = $false; Write-Log "progress clone failed: $($c.Out)"; return }
+        }
+        Invoke-Git $d @('pull', '-q', '--rebase', 'origin', 'progress') | Out-Null
+        $wcfg = Read-JsonFile (Get-WorkerPaths).Config
+        $who = if ($wcfg -and $wcfg.name) { $wcfg.name } else { "$env:USERNAME (direct)" }
+        Write-JsonFile (Join-Path $d "jobs\$($job.id).json") ([pscustomobject][ordered]@{
+            id = $job.id; worker = $who; computer = $env:COMPUTERNAME; ansys = $env:CAE_ANSYS_NAME; stage = $Stage; detail = $Detail
+            started = $script:JobStart.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); updated = (Get-NowIso) })
+        Invoke-Git $d @('add', '-A') | Out-Null
+        Invoke-Git $d @('commit', '-q', '-m', "Progress $($job.id): $Stage $Detail") | Out-Null
+        for ($i = 1; $i -le 4; $i++) {
+            if ((Invoke-Git $d @('push', '-q', 'origin', 'HEAD:progress')).Code -eq 0) { break }
+            Start-Sleep (2 * $i)
+            Invoke-Git $d @('pull', '-q', '--rebase', 'origin', 'progress') | Out-Null
+        }
+        $script:Prog.Last = $txt; $script:Prog.LastPush = Get-Date
+    } catch { Write-Log "progress failed: $_" }
+}
+
+# stage of the running Workbench job, from the files it writes
+function Get-Stage {
+    $wbl = if (Test-Path "$case\wb.log") { Get-Content "$case\wb.log" -Raw } else { '' }
+    if (Test-Path "$case\solve_done.txt") { return @('post', 'saving results') }
+    if ($wbl -match 'setup journal done') {
+        if (Test-Path "$case\iterations.csv") { return @('solve', 'done iterating') }
+        $sl = if (Test-Path "$case\fl_solve.log") { @(Get-Content "$case\fl_solve.log" -Tail 1) } else { @() }
+        if ($sl.Count -and $sl[0] -match 'it (\d+): dp_tap ([-\d.]+) Pa') { return @('solve', ('iteration {0}, dp_tap {1:F0} Pa' -f $Matches[1], [double]$Matches[2])) }
+        return @('solve', 'starting Fluent')
+    }
+    if ($wbl -match 'mesh ok') { return @('setup', 'Fluent setup') }
+    if ($wbl -match 'geometry ok') { return @('mesh', 'Meshing') }
+    if ($wbl -match 'ERROR') { return @('error', 'see wb.log') }
+    return @('geometry', 'SpaceClaim')
+}
+
 try {
     $wb = Join-Path $env:CAE_ANSYS_ROOT 'Framework\bin\Win64\RunWB2.exe'
     if (-not (Test-Path $wb)) { throw "RunWB2.exe not found: $wb" }
@@ -30,9 +81,16 @@ try {
     $limit = [int]$job.needs.timeout_minutes - 10
     if ($limit -lt 20) { $limit = 20 }
     Write-Log "RunWB2 ($env:CAE_ANSYS_NAME): edge $($pr.edge), T $($pr.T_C) C, limit $limit min"
-    $t0 = Get-Date
+    $t0 = Get-Date; $script:JobStart = $t0
+    Send-Progress 'start' "RunWB2 $env:CAE_ANSYS_NAME" -Force
     $p = Start-Process -FilePath $wb -ArgumentList '-B', '-R', "`"$PSScriptRoot\wp1_wb.wbjn`"" -WorkingDirectory $case -PassThru
-    if (-not $p.WaitForExit($limit * 60 * 1000)) { $notes += "시간 초과 ($limit 분): Workbench 강제 종료"; Write-Log 'timeout' }
+    while (-not $p.WaitForExit(30000)) {
+        $st = Get-Stage
+        Send-Progress $st[0] $st[1]
+        if (((Get-Date) - $t0).TotalMinutes -gt $limit) {
+            $notes += "시간 초과 ($limit 분): Workbench 강제 종료"; Write-Log 'timeout'; break
+        }
+    }
     Stop-AnsysProcesses -Since $t0 | Out-Null
     Write-Log ("Workbench finished in {0:N1} min" -f ((Get-Date) - $t0).TotalMinutes)
 
@@ -40,7 +98,7 @@ try {
                    'residuals.csv', 'axis.csv', 'walls.csv', 'outlet.csv', 'dp_history.out', 'result_fluent.json') {
         if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force }
     }
-    if ($pr.keep_images -and (Test-Path "$case\img")) { Copy-Item "$case\img" (Join-Path $OutDir 'img') -Recurse -Force }
+    if (Test-Path "$case\img") { Copy-Item "$case\img" (Join-Path $OutDir 'img') -Recurse -Force }   # Fluent pictures (+ mesh pictures if keep_images)
     $mi = Read-JsonFile "$case\mesh_info.json"
     $r = Read-JsonFile "$case\result_fluent.json"
     if (-not $mi) { throw 'no mesh (see wb.log, sc_geometry.log, wb_mesh.log)' }
@@ -76,4 +134,6 @@ if ($r -and $r.ok) { $md += ('- 결과: Δp_tap {0:F0} Pa, Cd {1:F4}, F {2:F2} N
                             [double]$r.dp_back_Pa, (([double]$r.dp_back_Pa / [double]$r.dp_tap_Pa - 1) * 100), [double]$r.dp_ch_Pa, [double]$r.mass_imbalance_pct) }
 foreach ($n in $notes) { $md += "- $n" }
 Write-Utf8File (Join-Path $OutDir 'notes.md') (($md -join "`r`n") + "`r`n")
+$fin = if ($r -and $r.ok) { 'Cd {0:F4}, F {1:F1} N, {2}' -f [double]$r.Cd, [double]$r.F_N, $r.state } else { ($notes -join '; ') }
+if ($script:JobStart) { Send-Progress "finished-$status" $fin -Force }
 if ($status -ne 'Done') { exit 1 }
