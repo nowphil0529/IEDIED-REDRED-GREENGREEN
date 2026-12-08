@@ -1,0 +1,37 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "chamfer",
+    "T_C":  30,
+    "cells":  113372,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D16_chamfer_T30\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  591.2520054527033,
+    "dp_tap_Pa":  88872.98878521982,
+    "Cd":  0.8710359422605389,
+    "C":  0.8433769245807882,
+    "F_N":  100.94853857800281,
+    "fluent_Cd":  0.8710359422605389,
+    "fluent_F_N":  100.9485385780028,
+    "p_back_Pa":  -11.90140033240398,
+    "dp_back_Pa":  88855.31608798457,
+    "dp_ch_Pa":  111856.74014005528,
+    "F_ch_N":  127.05518967666254,
+    "u_out_min":  -0.1048860331,
+    "mass_imbalance_pct":  1.9135474185663458E-05,
+    "continuity":  3.6705E-06,
+    "Re_ori":  1182.5040109054066,
+    "state":  "converged",
+    "dp_spread_last500_pct":  2.092356734033684,
+    "iterations":  1300,
+    "minutes":  41.230468803333338,
+    "minutes_fluent":  36.94819969733556,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
