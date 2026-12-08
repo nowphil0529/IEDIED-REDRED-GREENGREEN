@@ -1,0 +1,112 @@
+2026-12-08 22:00:25  solve start: C:\cfdwork\v252check\work_D02_sharp_T05_v252\case, edge sharp, T 5 C, rho 886.234, mu 0.0552784, Q 3.91e-05
+2026-12-08 22:00:27  iterate(iter_count=50) ran 1 iteration(s) (0 -> 1); transcript tail:
+2026-12-08 22:00:27    |      1  1.0000e+00  1.0329e-02  2.2281e-07  0:00:00    0
+2026-12-08 22:00:27    | Registering ReportDefFiles, ()
+2026-12-08 22:00:27    | 
+2026-12-08 22:00:27    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:00:27    | 
+2026-12-08 22:00:27    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-233042 ...
+2026-12-08 22:00:27    | Done.
+2026-12-08 22:00:27    | 
+2026-12-08 22:00:27    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:00:27    | 	x-coord
+2026-12-08 22:00:27    | 	y-coord
+2026-12-08 22:00:27    | 	pressure
+2026-12-08 22:00:27    | 	x-velocity
+2026-12-08 22:00:27    | 	y-velocity
+2026-12-08 22:00:27    | Done.
+2026-12-08 22:00:54    /solve/iterate 49 ran 49 more (now 50)
+2026-12-08 22:00:54  it 50: dp_tap 118581.150 Pa, p_back -71.304, mass imbalance -0.03764 %, continuity 2.175e-02
+2026-12-08 22:00:56  iterate(iter_count=50) ran 1 iteration(s) (50 -> 51); transcript tail:
+2026-12-08 22:00:56    |     51  1.6586e-02  8.7266e-06  4.6477e-07  0:00:00    0
+2026-12-08 22:00:56    | Registering ReportDefFiles, ()
+2026-12-08 22:00:56    | 
+2026-12-08 22:00:56    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:00:56    | 
+2026-12-08 22:00:56    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-233044 ...
+2026-12-08 22:00:56    | Done.
+2026-12-08 22:00:56    | 
+2026-12-08 22:00:56    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:00:56    | 	x-coord
+2026-12-08 22:00:56    | 	y-coord
+2026-12-08 22:00:56    | 	pressure
+2026-12-08 22:00:56    | 	x-velocity
+2026-12-08 22:00:56    | 	y-velocity
+2026-12-08 22:00:56    | Done.
+2026-12-08 22:01:25    /solve/iterate 49 ran 49 more (now 100)
+2026-12-08 22:01:25  it 100: dp_tap 118581.095 Pa, p_back -92.541, mass imbalance -0.02247 %, continuity 3.712e-03
+2026-12-08 22:01:26  iterate(iter_count=50) ran 1 iteration(s) (100 -> 101); transcript tail:
+2026-12-08 22:01:26    |    101  2.5745e-03  1.6261e-06  7.4889e-08  0:00:00    0
+2026-12-08 22:01:26    | Registering ReportDefFiles, ()
+2026-12-08 22:01:26    | 
+2026-12-08 22:01:26    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:01:26    | 
+2026-12-08 22:01:26    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-233046 ...
+2026-12-08 22:01:26    | Done.
+2026-12-08 22:01:26    | 
+2026-12-08 22:01:26    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:01:26    | 	x-coord
+2026-12-08 22:01:26    | 	y-coord
+2026-12-08 22:01:26    | 	pressure
+2026-12-08 22:01:26    | 	x-velocity
+2026-12-08 22:01:26    | 	y-velocity
+2026-12-08 22:01:26    | Done.
+2026-12-08 22:01:54    /solve/iterate 49 ran 49 more (now 150)
+2026-12-08 22:01:54  it 150: dp_tap 118581.249 Pa, p_back -96.568, mass imbalance -0.00340 %, continuity 8.532e-04
+2026-12-08 22:01:55  iterate(iter_count=50) ran 1 iteration(s) (150 -> 151); transcript tail:
+2026-12-08 22:01:55    |    151  7.5325e-04  3.0670e-07  1.3970e-08  0:00:00    0
+2026-12-08 22:01:55    | Registering ReportDefFiles, ()
+2026-12-08 22:01:55    | 
+2026-12-08 22:01:55    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:01:55    | 
+2026-12-08 22:01:55    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-233048 ...
+2026-12-08 22:01:55    | Done.
+2026-12-08 22:01:55    | 
+2026-12-08 22:01:55    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:01:55    | 	x-coord
+2026-12-08 22:01:55    | 	y-coord
+2026-12-08 22:01:55    | 	pressure
+2026-12-08 22:01:55    | 	x-velocity
+2026-12-08 22:01:55    | 	y-velocity
+2026-12-08 22:01:55    | Done.
+2026-12-08 22:02:24    /solve/iterate 49 ran 49 more (now 200)
+2026-12-08 22:02:24  it 200: dp_tap 118581.269 Pa, p_back -97.296, mass imbalance -0.00030 %, continuity 1.331e-04
+2026-12-08 22:02:25  iterate(iter_count=50) ran 1 iteration(s) (200 -> 201); transcript tail:
+2026-12-08 22:02:25    |    201  1.0517e-04  6.0250e-08  2.7812e-09  0:00:00    0
+2026-12-08 22:02:25    | Registering ReportDefFiles, ()
+2026-12-08 22:02:25    | 
+2026-12-08 22:02:25    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:02:25    | 
+2026-12-08 22:02:25    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-2330410 ...
+2026-12-08 22:02:25    | Done.
+2026-12-08 22:02:25    | 
+2026-12-08 22:02:25    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:02:25    | 	x-coord
+2026-12-08 22:02:25    | 	y-coord
+2026-12-08 22:02:25    | 	pressure
+2026-12-08 22:02:25    | 	x-velocity
+2026-12-08 22:02:25    | 	y-velocity
+2026-12-08 22:02:25    | Done.
+2026-12-08 22:02:53    /solve/iterate 49 ran 49 more (now 250)
+2026-12-08 22:02:53  it 250: dp_tap 118581.273 Pa, p_back -97.444, mass imbalance -0.00032 %, continuity 1.699e-05
+2026-12-08 22:02:55  iterate(iter_count=50) ran 1 iteration(s) (250 -> 251); transcript tail:
+2026-12-08 22:02:55    |    251  1.8546e-05  1.1667e-08  5.0611e-10  0:00:00    0
+2026-12-08 22:02:55    | Registering ReportDefFiles, ()
+2026-12-08 22:02:55    | 
+2026-12-08 22:02:55    | Writing "| gzip -2cf > SolutionMonitor.gz"...
+2026-12-08 22:02:55    | 
+2026-12-08 22:02:55    | Writing temporary file C:\\cfdwork\\tmp\\flntgz-2330412 ...
+2026-12-08 22:02:55    | Done.
+2026-12-08 22:02:55    | 
+2026-12-08 22:02:55    | Writing data to C:\\cfdwork\\v252check\\work_D02_sharp_T05_v252\\case\\wb\\wp1_files\\dp0\\FFF\\Fluent\\FFF.ip ...
+2026-12-08 22:02:55    | 	x-coord
+2026-12-08 22:02:55    | 	y-coord
+2026-12-08 22:02:55    | 	pressure
+2026-12-08 22:02:55    | 	x-velocity
+2026-12-08 22:02:55    | 	y-velocity
+2026-12-08 22:02:55    | Done.
+2026-12-08 22:03:23    /solve/iterate 49 ran 49 more (now 300)
+2026-12-08 22:03:23  it 300: dp_tap 118581.272 Pa, p_back -97.473, mass imbalance -0.00002 %, continuity 4.424e-06
+2026-12-08 22:03:29  pictures: ['velocity_orifice.png', 'velocity_edge.png', 'velocity_downstream.png', 'pressure_orifice.png', 'pressure_edge.png', 'streamlines_edge.png', 'streamlines_downstream.png']
+2026-12-08 22:03:29  result: {"ok": true, "converged": true, "state": "converged", "iterations": 300, "solver": "workbench-fluent", "edge": "sharp", "T_C": 5, "rho": 886.234, "mu": 0.0552784, "Q": 3.91e-05, "Re_D": 199.5353412469109, "Re_ori": 399.0706824938218, "dp_tap_Pa": 118581.2724679076, "dp_spread_last500_pct": 0.000150221880204075, "Cd": 0.7608131974181881, "C": 0.7366542107938646, "F_N": 134.693412722787, "p_up_Pa": 118415.7912193777, "p_dn_Pa": -165.4812485299013, "p_back_Pa": -97.47304203934814, "dp_back_Pa": 118513.26426141705, "dp_ch_Pa": 169210.18281225488, "F_ch_N": 192.20148777369118, "mass_imbalance_pct": -1.872081966729823e-05, "continuity": 4.4242e-06, "fluent_Cd": 0.7608131974181879, "fluent_F_N": 134.693412722787, "exports": {"axis.csv": true, "walls.csv": true, "outlet.csv": true}, "u_out_min": -0.2200659029, "outlet_reverse_flow": true, "pictures": ["velocity_orifice.png", "velocity_edge.png", "velocity_downstream.png", "pressure_orifice.png", "pressure_edge.png", "streamlines_edge.png", "streamlines_downstream.png"], "minutes_fluent": 3.0628902594248455}
+2026-12-08 22:03:29  residuals.csv: 311 rows

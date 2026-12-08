@@ -1,0 +1,37 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "T_C":  40,
+    "cells":  102156,
+    "ansys":  "2025 R2",
+    "wbpj":  "C:\\cfdwork\\v252check\\work\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  829.9518304127944,
+    "dp_tap_Pa":  94825.84244328119,
+    "Cd":  0.8401963460911259,
+    "C":  0.8135166139888135,
+    "F_N":  107.71023170168397,
+    "fluent_Cd":  0.8401963460911259,
+    "fluent_F_N":  107.710231701684,
+    "p_back_Pa":  -5.793271557208217,
+    "dp_back_Pa":  94815.75089257525,
+    "dp_ch_Pa":  113569.37942957228,
+    "F_ch_N":  129.00053252774893,
+    "u_out_min":  -0.08235882427,
+    "mass_imbalance_pct":  -1.7691465219132671E-05,
+    "continuity":  7.5309E-05,
+    "Re_ori":  1659.9036608255888,
+    "state":  "converged",
+    "dp_spread_last500_pct":  0.004018152004002282,
+    "iterations":  450,
+    "minutes":  5.4678799333333332,
+    "minutes_fluent":  2.3091145912806192,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
