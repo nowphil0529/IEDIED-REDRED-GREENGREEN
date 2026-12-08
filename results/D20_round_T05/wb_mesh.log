@@ -1,0 +1,33 @@
+faces 39 edges 98
+sizing ANN1  n=  24 o_ooo_ooooo_ooo_o  bias=   2.062 edges=6
+sizing ANN1  n=  24 o_ooo_ooooo_ooo_o  bias=   2.472 edges=1
+sizing ANN2  n=  38 o_ooo_ooooo_ooo_o  bias=   3.398 edges=7
+sizing B1    n=  55 o_o_ooo_ooooo      bias=  19.760 edges=1
+sizing B1    n=  55 ooooo_ooo_o_o      bias=  19.760 edges=3
+sizing B2    n= 263 NoBias             bias=   1.000 edges=4
+sizing B3    n=  78 o_o_ooo_ooooo      bias=  50.317 edges=3
+sizing B3    n=  78 ooooo_ooo_o_o      bias=  50.317 edges=1
+sizing CH1   n=  39 o_o_ooo_ooooo      bias=  25.399 edges=2
+sizing CH1   n=  39 ooooo_ooo_o_o      bias=  25.399 edges=1
+sizing CH2   n=  24 NoBias             bias=   1.000 edges=3
+sizing CORE  n=  48 o_o_ooo_ooooo      bias=   6.344 edges=1
+sizing CORE  n=  48 ooooo_ooo_o_o      bias=   5.344 edges=5
+sizing CORE  n=  48 ooooo_ooo_o_o      bias=   6.344 edges=6
+sizing D1    n=  96 o_o_ooo_ooooo      bias= 124.796 edges=1
+sizing D1    n=  96 ooooo_ooo_o_o      bias= 124.796 edges=5
+sizing D2    n=  80 NoBias             bias=   1.000 edges=6
+sizing D3    n=  69 o_o_ooo_ooooo      bias=   2.014 edges=1
+sizing D3    n=  69 ooooo_ooo_o_o      bias=   2.014 edges=5
+sizing DA    n=  48 o_ooo_ooooo_ooo_o  bias=   5.303 edges=4
+sizing DC1   n=  57 o_o_ooo_ooooo      bias=  62.963 edges=3
+sizing DC1   n=  57 ooooo_ooo_o_o      bias=  62.963 edges=1
+sizing DC2   n=  22 NoBias             bias=   1.000 edges=4
+sizing DT    n=   5 NoBias             bias=   1.000 edges=4
+sizing ENT   n=  24 o_ooo_ooooo_ooo_o  bias=   2.062 edges=1
+sizing ENT   n=  24 o_ooo_ooooo_ooo_o  bias=   2.472 edges=1
+sizing HOLE  n=  60 o_ooo_ooooo_ooo_o  bias=   7.749 edges=2
+sizing S     n=  20 NoBias             bias=   1.000 edges=4
+sizing U1    n=  10 NoBias             bias=   1.000 edges=6
+sizing U2    n= 119 o_o_ooo_ooooo      bias=  49.842 edges=5
+sizing U2    n= 119 ooooo_ooo_o_o      bias=  49.842 edges=1
+mesh {'cells': 116209, 'ElementQuality': {'min': '0.0079434016455068989', 'max': '0.99999999999524647', 'avg': '0.30777378978040409'}, 'AspectRatio': {'min': '1', 'max': '251.78', 'avg': '25.763302760543482'}, 'edge': 'round', 'level': 1.0, 'Skewness': {'min': '1.3057293693790966E-10', 'max': '0.50323974683350614', 'avg': '0.0027556948725327764'}, 'nodes': 117389}
