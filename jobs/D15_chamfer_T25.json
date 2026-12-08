@@ -3,8 +3,8 @@
     "worker":  "uirim9-star",
     "computer":  "DESKTOP-4MKQMT0",
     "ansys":  "2025 R2",
-    "stage":  "start",
-    "detail":  "RunWB2 2025 R2",
+    "stage":  "mesh",
+    "detail":  "Meshing",
     "started":  "2026-12-08T15:32:33Z",
-    "updated":  "2026-12-08T15:32:33Z"
+    "updated":  "2026-12-08T15:33:06Z"
 }
