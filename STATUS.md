@@ -4,13 +4,14 @@ Updated 2026-12-08 23:26 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 14 | 3 | 9 | 3 | 0 |
+| 13 | 4 | 9 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
 | D04_sharp_T15 | sungpil2da | 2026 R1 | 12-08 23:13 | 12-08 23:23 |
+| D06_sharp_T25 | nowphil0529-2 | 2026 R1 | 12-08 23:26 | 12-08 23:26 |
 | D14_chamfer_T20 | seongbina02-jpg | 2026 R1 | 12-08 22:44 | 12-08 23:25 |
 | D19_round_T00 | nowphil0529 | 2026 R1 | 12-08 23:07 | 12-08 23:22 |
 
@@ -19,7 +20,7 @@ Updated 2026-12-08 23:26 by nowphil0529-2 (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | idle |  | 12-08 23:26 |
+| nowphil0529-2 | 2026 R1 | running | D06_sharp_T25 | 12-08 23:26 |
 | nowphil0529 | 2026 R1 | running | D19_round_T00 | 12-08 23:22 |
 | seongbina02-jpg | 2026 R1 | running | D14_chamfer_T20 | 12-08 23:25 |
 | sungpil2da | 2026 R1 | running | D04_sharp_T15 | 12-08 23:23 |
