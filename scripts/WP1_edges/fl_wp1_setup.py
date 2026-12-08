@@ -183,10 +183,19 @@ step("report definitions (dp plot / file)", reports, required=False)
 
 def init():
     I = M.initialization
+    # Only set a key that exists: assigning a missing key prints a Fluent error, and Workbench then raises
+    # "Generic Command" for the whole journal (D09 direct run, 2026-12-08). 2026 R1 axisymmetric: "x-velocity".
     try:
-        I.defaults["axial-velocity"] = U_IN
+        keys = list(I.defaults.keys())
     except Exception as ex:
-        LOG.write("    default axial velocity not set: %s\n" % ex)
+        keys = []
+        LOG.write("    defaults keys not readable: %s\n" % ex)
+    key = next((k for k in ("x-velocity", "axial-velocity") if k in keys), None)
+    if key:
+        I.defaults[key] = U_IN
+        LOG.write("    initial %s = %g m/s\n" % (key, U_IN))
+    else:
+        LOG.write("    no axial velocity default among %s, initial velocity 0\n" % keys)
     I.standard_initialize()
 
 

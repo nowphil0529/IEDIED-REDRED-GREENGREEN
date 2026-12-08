@@ -42,7 +42,12 @@ def wait_fluent(cell, label):
 
 def journal(cell, name):
     path = os.path.join(SCR, name).replace("\\", "/")
-    cell.SendCommand(Command='/file/read-journal "%s"\n' % path)
+    # One Fluent error line inside the journal makes SendCommand raise "Generic Command" even when the journal ran
+    # to the end (D09, 2026-12-08). Log it and go on: setup_ok.txt / solve_done.txt decide success.
+    try:
+        cell.SendCommand(Command='/file/read-journal "%s"\n' % path)
+    except Exception as ex:
+        w("%s: SendCommand raised %s (continuing, marker files decide)" % (name, ex))
 
 
 try:
