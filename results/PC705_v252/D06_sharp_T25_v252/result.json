@@ -1,0 +1,38 @@
+{
+    "status":  "Unconverged",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "T_C":  25,
+    "cells":  102156,
+    "ansys":  "2025 R2",
+    "wbpj":  "C:\\cfdwork\\v252check\\work_D06_sharp_T25_v252\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "수렴하지 않음(oscillating), 마지막 500회 dp 변동 0.62 %. 비정상 계산 필요",
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  490.22358325603557,
+    "dp_tap_Pa":  99198.20438048182,
+    "Cd":  0.8259444552656342,
+    "C":  0.7997172800340395,
+    "F_N":  112.6766849933718,
+    "fluent_Cd":  0.8252192558777215,
+    "fluent_F_N":  112.8748116535624,
+    "p_back_Pa":  -16.581865322524656,
+    "dp_back_Pa":  99177.00240274715,
+    "dp_ch_Pa":  125188.10421912155,
+    "F_ch_N":  142.19794271589458,
+    "u_out_min":  -0.119988756,
+    "mass_imbalance_pct":  0.06375846495369704,
+    "continuity":  0.0169529,
+    "Re_ori":  980.4471665120711,
+    "state":  "oscillating",
+    "dp_spread_last500_pct":  0.6163530528205073,
+    "iterations":  5000,
+    "minutes":  32.161731180000004,
+    "minutes_fluent":  29.561976047356925,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}

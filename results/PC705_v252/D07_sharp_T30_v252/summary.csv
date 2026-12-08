@@ -1,0 +1,2 @@
+edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes
+sharp,30,102156,591.25,96922.00,0.83408,0.80760,110.091,96905.86,119850.10,converged,400,4.61
