@@ -66,11 +66,14 @@
                        "D09_sharp_T40"
                    ],
     "added":  "2026-12-07T17:45:47Z",
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "3bc7794f1511",
-                  "started":  "2026-12-08T12:35:13Z",
-                  "heartbeat":  "2026-12-08T13:41:25Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T12:35:13Z",
+                         "ended":  "2026-12-08T13:44:22Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
