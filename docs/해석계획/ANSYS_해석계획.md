@@ -169,7 +169,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D08 | 샤프 | 35 | `D08_sharp_T35` | D09 | [x] nowphil0529 12-08 a581ba7 |
 | D10 | 챔퍼 | 0 | `D10_chamfer_T00` | D09 | [ ] |
 | D11 | 챔퍼 | 5 | `D11_chamfer_T05` | D09 | [ ] |
-| D12 | 챔퍼 | 10 | `D12_chamfer_T10` | D09 | [ ] |
+| D12 | 챔퍼 | 10 | `D12_chamfer_T10` | D09 | [x] uirim9-star 12-09 c2d7ccf |
 | D13 | 챔퍼 | 15 | `D13_chamfer_T15` | D09 | [ ] |
 | D14 | 챔퍼 | 20 | `D14_chamfer_T20` | D09 | [x] seongbina02-jpg 12-08 f49c15c |
 | D15 | 챔퍼 | 25 | `D15_chamfer_T25` | D09 | [ ] |
