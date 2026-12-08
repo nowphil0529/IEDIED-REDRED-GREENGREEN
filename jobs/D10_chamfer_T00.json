@@ -3,8 +3,8 @@
     "worker":  "sungpil2da",
     "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "start",
-    "detail":  "RunWB2 2026 R1",
+    "stage":  "geometry",
+    "detail":  "SpaceClaim",
     "started":  "2026-12-08T16:50:52Z",
-    "updated":  "2026-12-08T16:50:53Z"
+    "updated":  "2026-12-08T16:51:27Z"
 }
