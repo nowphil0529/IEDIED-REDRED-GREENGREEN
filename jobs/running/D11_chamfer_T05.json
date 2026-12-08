@@ -83,5 +83,12 @@
                          "result":  "abandoned",
                          "error":  "no heartbeat for 31 min"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "sungpil2da",
+                  "ansys":  "2026 R1",
+                  "token":  "71a3bab30759",
+                  "started":  "2026-12-08T17:55:06Z",
+                  "heartbeat":  "2026-12-08T17:55:06Z"
+              }
 }
