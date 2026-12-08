@@ -37,6 +37,11 @@ function Send-Progress([string]$Stage, [string]$Detail, [switch]$Force) {
             $c = Invoke-Git (Split-Path $d) @('clone', '-q', '--depth', '1', '--single-branch', '-b', 'progress', $url, $d)
             if ($c.Code -ne 0) { $script:Prog.Ok = $false; Write-Log "progress clone failed: $($c.Out)"; return }
         }
+        # the fresh clone has no author: without a global git identity the commit fails and nothing is reported
+        $rp = (Get-WorkerPaths).Repo
+        foreach ($k in 'user.name', 'user.email') {
+            if (-not (& git -C $d config $k 2>$null)) { $v = (& git -C $rp config $k 2>$null); if ($v) { & git -C $d config $k $v } }
+        }
         Invoke-Git $d @('pull', '-q', '--rebase', 'origin', 'progress') | Out-Null
         $wcfg = Read-JsonFile (Get-WorkerPaths).Config
         $who = if ($wcfg -and $wcfg.name) { $wcfg.name } else { "$env:USERNAME (direct)" }
@@ -44,7 +49,8 @@ function Send-Progress([string]$Stage, [string]$Detail, [switch]$Force) {
             id = $job.id; worker = $who; computer = $env:COMPUTERNAME; ansys = $env:CAE_ANSYS_NAME; stage = $Stage; detail = $Detail
             started = $script:JobStart.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); updated = (Get-NowIso) })
         Invoke-Git $d @('add', '-A') | Out-Null
-        Invoke-Git $d @('commit', '-q', '-m', "Progress $($job.id): $Stage $Detail") | Out-Null
+        $cm = Invoke-Git $d @('commit', '-q', '-m', "Progress $($job.id): $Stage $Detail")
+        if ($cm.Code -ne 0) { Write-Log "progress commit failed: $($cm.Out)" }
         for ($i = 1; $i -le 4; $i++) {
             if ((Invoke-Git $d @('push', '-q', 'origin', 'HEAD:progress')).Code -eq 0) { break }
             Start-Sleep (2 * $i)
