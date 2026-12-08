@@ -3,6 +3,7 @@
 # max_iterations), then writes in <case>: result.json, iterations.csv, residuals.csv (from the transcript),
 # axis.csv / walls.csv / outlet.csv (node values), wp1.cas.h5 / wp1.dat.h5, fl_solve.log, solve_done.txt.
 # Same convergence rule and result keys as wp1_fluent.py (PyFluent version).
+import io
 import json
 import math
 import os
@@ -10,7 +11,7 @@ import re
 import time
 
 CASE = open(r"C:\cfdwork\tmp\wp1_case.txt").read().strip()
-P = json.load(open(os.path.join(CASE, "params.json")))
+P = json.load(io.open(os.path.join(CASE, "params.json"), encoding="utf-8"))
 RHO, MU, Q = float(P["rho"]), float(P["mu"]), float(P["Q"])
 CHUNK, MIN_IT, MAX_IT, TOL = 50, 300, int(P.get("max_iterations", 5000)), 1e-5
 RC, RB, RO = 0.020, 0.002, 0.001

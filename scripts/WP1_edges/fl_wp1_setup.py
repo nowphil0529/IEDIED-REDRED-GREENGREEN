@@ -4,13 +4,14 @@
 # Writes <case>\fl_setup.log. Any failed step is logged with "ERR" and makes the setup fail (setup_ok.txt missing).
 # Lessons from the first PyFluent run (2025 R2): in an axisymmetric case the velocity fields are axial-velocity /
 # radial-velocity (x-velocity does not exist).
+import io
 import json
 import math
 import os
 
 CASE = open(r"C:\cfdwork\tmp\wp1_case.txt").read().strip()
 LOG = open(os.path.join(CASE, "fl_setup.log"), "w")
-P = json.load(open(os.path.join(CASE, "params.json")))
+P = json.load(io.open(os.path.join(CASE, "params.json"), encoding="utf-8"))
 RHO, MU, Q = float(P["rho"]), float(P["mu"]), float(P["Q"])
 RC, RB, RO = 0.020, 0.002, 0.001
 U_IN = Q / (math.pi * RC ** 2)
