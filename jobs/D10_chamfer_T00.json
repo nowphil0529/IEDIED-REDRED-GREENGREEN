@@ -1,10 +1,10 @@
 {
     "id":  "D10_chamfer_T00",
-    "worker":  "nowphil0529",
-    "computer":  "LAPTOP-IOQEC19P",
+    "worker":  "sungpil2da",
+    "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
-    "started":  "2026-12-08T12:59:49Z",
-    "updated":  "2026-12-08T13:03:00Z"
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-08T14:29:42Z",
+    "updated":  "2026-12-08T14:29:43Z"
 }
