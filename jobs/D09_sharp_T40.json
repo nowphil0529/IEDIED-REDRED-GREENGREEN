@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "setup",
-    "detail":  "Fluent setup",
+    "stage":  "finished-Failed",
+    "detail":  "실패: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)",
     "started":  "2026-12-08T09:31:59Z",
-    "updated":  "2026-12-08T09:36:40Z"
+    "updated":  "2026-12-08T09:37:56Z"
 }
