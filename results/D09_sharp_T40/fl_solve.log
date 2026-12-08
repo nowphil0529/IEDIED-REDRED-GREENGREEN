@@ -1,0 +1,35 @@
+2026-12-08 18:43:23  solve start: C:\cfdwork\wp1\D09_sharp_T40\case, edge sharp, T 40 C, rho 864.3, mu 0.012961, Q 3.91e-05
+2026-12-08 18:43:26  it 50: dp_tap 74.887 Pa, p_back -11.982, mass imbalance 99.15883 %
+2026-12-08 18:43:29  it 100: dp_tap 2619.942 Pa, p_back 10.145, mass imbalance -8.58778 %
+2026-12-08 18:43:31  it 150: dp_tap 8082.615 Pa, p_back -97.532, mass imbalance 81.84082 %
+2026-12-08 18:43:33  it 200: dp_tap 11280.025 Pa, p_back -115.616, mass imbalance 135.13843 %
+2026-12-08 18:43:35  it 250: dp_tap 12511.290 Pa, p_back -114.710, mass imbalance 75.63516 %
+2026-12-08 18:43:39  it 300: dp_tap 10597.522 Pa, p_back -68.569, mass imbalance 42.48410 %
+2026-12-08 18:43:42  it 350: dp_tap 31489.085 Pa, p_back -48.079, mass imbalance 4.62584 %
+2026-12-08 18:43:44  it 400: dp_tap 39573.116 Pa, p_back -152.478, mass imbalance 48.78164 %
+2026-12-08 18:43:46  it 450: dp_tap 38243.655 Pa, p_back -129.183, mass imbalance 29.79571 %
+2026-12-08 18:43:48  it 500: dp_tap 39947.739 Pa, p_back -154.905, mass imbalance 37.57486 %
+2026-12-08 18:43:50  it 550: dp_tap 39999.775 Pa, p_back -157.377, mass imbalance 34.72794 %
+2026-12-08 18:43:52  it 600: dp_tap 40455.983 Pa, p_back -165.929, mass imbalance 35.96267 %
+2026-12-08 18:43:54  it 650: dp_tap 40638.859 Pa, p_back -168.745, mass imbalance 35.13005 %
+2026-12-08 18:43:56  it 700: dp_tap 40774.690 Pa, p_back -167.031, mass imbalance 35.19369 %
+2026-12-08 18:43:58  it 750: dp_tap 40810.359 Pa, p_back -166.783, mass imbalance 34.94099 %
+2026-12-08 18:44:00  it 800: dp_tap 40727.500 Pa, p_back -169.819, mass imbalance 35.05024 %
+2026-12-08 18:44:02  it 850: dp_tap 40996.566 Pa, p_back -173.074, mass imbalance 35.16444 %
+2026-12-08 18:44:04  it 900: dp_tap 41009.277 Pa, p_back -176.395, mass imbalance 35.20348 %
+2026-12-08 18:44:07  it 950: dp_tap 41193.186 Pa, p_back -178.844, mass imbalance 35.08948 %
+2026-12-08 18:44:09  it 1000: dp_tap 41360.625 Pa, p_back -180.990, mass imbalance 34.77492 %
+2026-12-08 18:44:11  it 1050: dp_tap 41346.899 Pa, p_back -183.190, mass imbalance 34.80089 %
+2026-12-08 18:44:13  it 1100: dp_tap 41284.117 Pa, p_back -183.989, mass imbalance 34.51261 %
+2026-12-08 18:44:15  it 1150: dp_tap 41346.090 Pa, p_back -185.151, mass imbalance 34.56972 %
+2026-12-08 18:44:17  it 1200: dp_tap 41286.533 Pa, p_back -185.902, mass imbalance 34.55907 %
+2026-12-08 18:44:19  it 1250: dp_tap 41285.652 Pa, p_back -186.476, mass imbalance 34.45016 %
+2026-12-08 18:44:21  it 1300: dp_tap 41377.668 Pa, p_back -187.394, mass imbalance 34.51392 %
+2026-12-08 18:44:23  it 1350: dp_tap 41533.896 Pa, p_back -188.206, mass imbalance 34.53972 %
+2026-12-08 18:44:25  it 1400: dp_tap 41655.190 Pa, p_back -188.990, mass imbalance 34.48826 %
+2026-12-08 18:44:27  it 1450: dp_tap 41832.070 Pa, p_back -189.796, mass imbalance 34.54142 %
+2026-12-08 18:44:29  it 1500: dp_tap 41936.386 Pa, p_back -190.362, mass imbalance 34.41427 %
+2026-12-08 18:44:31  it 1550: dp_tap 41936.521 Pa, p_back -190.917, mass imbalance 34.32823 %
+2026-12-08 18:44:44  pictures: ['velocity_orifice.png', 'velocity_edge.png', 'velocity_downstream.png', 'pressure_orifice.png', 'pressure_edge.png', 'streamlines_edge.png', 'streamlines_downstream.png']
+2026-12-08 18:44:44  result: {"ok": true, "converged": true, "state": "converged", "iterations": 1550, "solver": "workbench-fluent", "edge": "sharp", "T_C": 40, "rho": 864.3, "mu": 0.012961, "Q": 3.91e-05, "Re_D": 829.9518304127944, "Re_d": 1659.9036608255888, "dp_tap_Pa": 41936.52081145627, "dp_spread_last500_pct": 1.5702641140351234, "Cd": 1.263420573900101, "C": 1.223301710492727, "F_N": 47.63461369790862, "p_up_Pa": 41738.42674614234, "p_dn_Pa": -198.0940653139328, "p_back_Pa": -190.9169300123476, "dp_back_Pa": 41929.34367615468, "dp_ch_Pa": 52294.36026099084, "F_ch_N": 59.39981670894983, "mass_imbalance_pct": 34.328233302036445, "fluent_Cd": 1.263420573900101, "fluent_F_N": 47.63461369790862, "exports": {"axis.csv": true, "walls.csv": true, "outlet.csv": true}, "u_out_min": -0.0002598962303, "outlet_reverse_flow": true, "pictures": ["velocity_orifice.png", "velocity_edge.png", "velocity_downstream.png", "pressure_orifice.png", "pressure_edge.png", "streamlines_edge.png", "streamlines_downstream.png"], "minutes_fluent": 1.355800779660543}
+2026-12-08 18:44:44  residuals.csv: 61 rows

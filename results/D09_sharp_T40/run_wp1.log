@@ -1,0 +1,4 @@
+﻿2026-12-08 18:39:37  Mechanical language: lang=en-us
+2026-12-08 18:39:37  RunWB2 (2026 R1): edge sharp, T 40 C, limit 140 min
+2026-12-08 18:45:15  Workbench finished in 5.6 min
+2026-12-08 18:45:15  FAILED: JSON 문자열에서 변환된 사전에 중복된 키 'Re_D' 및 'Re_d'이(가) 포함되어 있기 때문에 이 문자열을 변환할 수 없습니다.
