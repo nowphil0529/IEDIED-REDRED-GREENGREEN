@@ -9,7 +9,7 @@
     "cores":  8,
     "ram_gb":  32,
     "registered":  "2026-12-08T15:26:57Z",
-    "last_seen":  "2026-12-08T15:57:58Z",
-    "state":  "running",
-    "job":  "D15_chamfer_T25"
+    "last_seen":  "2026-12-08T15:58:04Z",
+    "state":  "idle",
+    "job":  ""
 }
