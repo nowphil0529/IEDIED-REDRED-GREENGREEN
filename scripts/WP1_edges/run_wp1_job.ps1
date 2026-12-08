@@ -104,7 +104,8 @@ try {
     Write-Log ("Workbench finished in {0:N1} min" -f ((Get-Date) - $t0).TotalMinutes)
 
     foreach ($f in 'wb.log', 'sc_geometry.log', 'wb_mesh.log', 'mesh_info.json', 'fl_setup.log', 'fl_solve.log', 'iterations.csv',
-                   'residuals.csv', 'axis.csv', 'walls.csv', 'outlet.csv', 'dp_history.out', 'result_fluent.json') {
+                   'residuals.csv', 'axis.csv', 'walls.csv', 'outlet.csv', 'dp_history.out', 'result_fluent.json',
+                   'fluent_transcript.trn') {
         if (Test-Path "$case\$f") { Copy-Item "$case\$f" $OutDir -Force }
     }
     if (Test-Path "$case\img") { Copy-Item "$case\img" (Join-Path $OutDir 'img') -Recurse -Force }   # Fluent pictures (+ mesh pictures if keep_images)
@@ -114,7 +115,9 @@ try {
     if (-not $r) { throw 'no Fluent result (see wb.log, fl_setup.log, fl_solve.log)' }
     if (-not $r.ok) { throw "Fluent run failed: $($r.error)" }
     $r | Add-Member -NotePropertyName minutes -NotePropertyValue ((Get-Date) - $t0).TotalMinutes -Force
+    $imbOk = ($null -ne $r.mass_imbalance_pct) -and ([math]::Abs([double]$r.mass_imbalance_pct) -le 0.1)   # mass must balance
     if ($r.converged) { $status = 'Done' }
+    elseif (-not $imbOk) { $status = 'Unconverged'; $notes += ('수렴하지 않음({0}): 질량 불균형 {1:F2} % (기준 0.1 %), 결과 사용 불가' -f $r.state, [double]$r.mass_imbalance_pct) }
     elseif ($r.dp_spread_last500_pct -lt 0.5) { $status = 'Done'; $notes += ('수렴 기준 미달({0}), 마지막 500회 dp 변동 {1:F3} % → 평균값 사용' -f $r.state, [double]$r.dp_spread_last500_pct) }
     else { $status = 'Unconverged'; $notes += ('수렴하지 않음({0}), 마지막 500회 dp 변동 {1:F2} %. 비정상 계산 필요' -f $r.state, [double]$r.dp_spread_last500_pct) }
     if ($r.outlet_reverse_flow) { $notes += '출구에 역류 있음 (u_out_min < 0)' }
@@ -124,7 +127,7 @@ $res = [ordered]@{ status = $status; route = 'workbench'; edge = $pr.edge; T_C =
                    wbpj = "$case\wb\wp1.wbpj"; notes = $notes }
 if ($r -and $r.ok) {
     foreach ($k in 'Re_D', 'dp_tap_Pa', 'Cd', 'C', 'F_N', 'fluent_Cd', 'fluent_F_N', 'p_back_Pa', 'dp_back_Pa', 'dp_ch_Pa', 'F_ch_N', 'u_out_min',
-                   'mass_imbalance_pct', 'state', 'dp_spread_last500_pct', 'iterations', 'minutes', 'minutes_fluent', 'exports') { $res[$k] = $r.$k }
+                   'mass_imbalance_pct', 'continuity', 'Re_ori', 'state', 'dp_spread_last500_pct', 'iterations', 'minutes', 'minutes_fluent', 'exports') { $res[$k] = $r.$k }
     Write-Utf8File (Join-Path $OutDir 'summary.csv') ("edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes`r`n" +
         ('{0},{1},{2},{3:F2},{4:F2},{5:F5},{6:F5},{7:F3},{8:F2},{9:F2},{10},{11},{12:F2}' -f $pr.edge, $pr.T_C, $mi.cells, [double]$r.Re_D,
          [double]$r.dp_tap_Pa, [double]$r.Cd, [double]$r.C, [double]$r.F_N, [double]$r.dp_back_Pa, [double]$r.dp_ch_Pa, $r.state, $r.iterations,

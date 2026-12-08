@@ -172,7 +172,7 @@ try:
     cd = Q / (A_O * math.sqrt(2.0 * dp / RHO))
     res = dict(ok=True, converged=converged, state=state, iterations=it, processors=NPROC, ansys_code=CODE,
                pyfluent=pf.__version__, edge=PR.get("edge"), T_C=PR.get("T_C"), rho=RHO, mu=MU, Q=Q,
-               Re_D=re_d, Re_d=2 * re_d, dp_tap_Pa=dp, dp_spread_last500_pct=spread,
+               Re_D=re_d, Re_ori=2 * re_d, dp_tap_Pa=dp, dp_spread_last500_pct=spread,
                Cd=cd, C=cd * math.sqrt(1 - BETA ** 4), F_N=dp * A_ANN,
                p_up_Pa=pick["pup"], p_dn_Pa=pick["pdn"], p_back_Pa=pick["pback"], dp_back_Pa=pick["pup"] - pick["pback"],
                dp_ch_Pa=pick["pp1"] - pick["pp2"], F_ch_N=(pick["pp1"] - pick["pp2"]) * A_ANN,
