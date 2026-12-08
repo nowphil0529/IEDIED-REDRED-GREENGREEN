@@ -1,0 +1,96 @@
+{
+    "id": "D09_sharp_T40",
+    "group": "D09",
+    "priority": 1,
+    "script": "scripts/WP1_edges/run_wp1_job.ps1",
+    "params": {
+        "edge": "sharp",
+        "T_C": 40,
+        "rho": 864.3,
+        "mu": 0.012961,
+        "Q": 3.91e-05,
+        "level": 1.0,
+        "processors": 2,
+        "max_iterations": 5000,
+        "keep_images": true,
+        "note": "WP1 sharp 입구, 40 °C (ν 15.00 mm²/s, Re_D 830), 유량 39.1 mL/s 고정 (Workbench 경로 시험)"
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 6,
+        "est_minutes": 30,
+        "timeout_minutes": 150
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md",
+        "iterations.csv",
+        "residuals.csv",
+        "axis.csv",
+        "walls.csv"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "mass_imbalance_pct",
+            "min": -0.1,
+            "max": 0.1
+        },
+        {
+            "key": "dp_tap_Pa",
+            "min": 1000
+        },
+        {
+            "key": "Cd",
+            "min": 0.3,
+            "max": 1.2
+        }
+    ],
+    "summary_keys": [
+        "edge",
+        "T_C",
+        "Cd",
+        "F_N",
+        "Re_D",
+        "minutes"
+    ],
+    "max_retries": 2,
+    "added": "2026-12-07T17:39:51Z",
+    "attempts": [
+        {
+            "worker": "sungpil2da",
+            "ansys": "2026 R1",
+            "started": "2026-12-07T17:40:20Z",
+            "ended": "2026-12-07T17:48:27Z",
+            "result": "failed",
+            "error": "script exit code 1"
+        },
+        {
+            "worker": "nowphil0529-2",
+            "ansys": "2026 R1",
+            "started": "2026-12-07T17:48:33Z",
+            "ended": "2026-12-07T17:50:10Z",
+            "result": "failed",
+            "error": "script exit code 1"
+        },
+        {
+            "worker": "nowphil0529-2",
+            "ansys": "2026 R1",
+            "started": "2026-12-08T10:15:12Z",
+            "ended": "2026-12-08T11:16:28Z",
+            "result": "passed",
+            "error": "direct run on JAEPHIL, results/D09_sharp_T40 (main b6595ed): Cd 0.8407, F 107.6 N, mass imbalance 0.056 %"
+        }
+    ],
+    "approved": {
+        "by": "nowphil0529",
+        "at": "2026-12-08T12:05:00Z"
+    }
+}
