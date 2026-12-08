@@ -82,13 +82,14 @@
                          "ended":  "2026-12-08T15:38:57Z",
                          "result":  "stopped",
                          "error":  "stopped from the MacBook: slow convergence path (80+ min in Fluent), rerun"
+                     },
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T15:43:48Z",
+                         "ended":  "2026-12-08T15:52:46Z",
+                         "result":  "passed",
+                         "error":  ""
                      }
-                 ],
-    "claim":  {
-                  "worker":  "nowphil0529",
-                  "ansys":  "2026 R1",
-                  "token":  "147a9bc42c9c",
-                  "started":  "2026-12-08T15:43:48Z",
-                  "heartbeat":  "2026-12-08T15:48:54Z"
-              }
+                 ]
 }
