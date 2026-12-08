@@ -1,5 +1,6 @@
 {
     "id":  "D09_sharp_T40",
+<<<<<<< HEAD
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
@@ -7,4 +8,13 @@
     "detail":  "starting Fluent",
     "started":  "2026-12-08T10:54:33Z",
     "updated":  "2026-12-08T10:57:44Z"
+=======
+    "worker":  "sungpil2da",
+    "computer":  "CHOI",
+    "ansys":  "2026 R1",
+    "stage":  "finished-Failed",
+    "detail":  "실패: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)",
+    "started":  "2026-12-07T17:40:26Z",
+    "updated":  "2026-12-07T17:48:07Z"
+>>>>>>> 65f6894 (Progress D04_sharp_T15: start RunWB2 2026 R1)
 }
