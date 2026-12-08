@@ -1,0 +1,14 @@
+edge chamfer
+sketched 85 sides (0 arcs), expected faces 33
+bodies 1 faces 33 (expected 33)
+axis: 11 edges
+face-back: 3 edges
+inlet: 4 edges
+outlet: 5 edges
+plane_p1: 4 edges
+plane_p2: 5 edges
+tap-dn: 1 edges
+tap-up: 1 edges
+wall: 10 edges
+wall-orifice: 3 edges
+saved C:\cfdwork\test_d18\work\D18_chamfer_T40\case\wp1_geom.scdocx
