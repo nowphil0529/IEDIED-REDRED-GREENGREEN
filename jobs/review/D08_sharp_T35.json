@@ -66,11 +66,14 @@
                        "D09_sharp_T40"
                    ],
     "added":  "2026-12-07T17:45:47Z",
-    "claim":  {
-                  "worker":  "nowphil0529",
-                  "ansys":  "2026 R1",
-                  "token":  "b535d6f85ff9",
-                  "started":  "2026-12-08T12:47:43Z",
-                  "heartbeat":  "2026-12-08T12:57:50Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T12:47:43Z",
+                         "ended":  "2026-12-08T12:59:42Z",
+                         "result":  "passed",
+                         "error":  ""
+                     }
+                 ]
 }
