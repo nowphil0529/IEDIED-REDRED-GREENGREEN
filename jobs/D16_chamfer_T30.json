@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
+    "stage":  "post",
+    "detail":  "saving results",
     "started":  "2026-12-08T15:52:52Z",
-    "updated":  "2026-12-08T15:56:04Z"
+    "updated":  "2026-12-08T16:33:39Z"
 }
