@@ -3,8 +3,8 @@
     "worker":  "uirim9-star",
     "computer":  "DESKTOP-4MKQMT0",
     "ansys":  "2025 R2",
-    "stage":  "setup",
-    "detail":  "Fluent setup",
+    "stage":  "solve",
+    "detail":  "starting Fluent",
     "started":  "2026-12-08T15:27:05Z",
-    "updated":  "2026-12-08T15:28:42Z"
+    "updated":  "2026-12-08T15:29:14Z"
 }
