@@ -82,13 +82,14 @@
                          "ended":  "2026-12-08T17:54:41Z",
                          "result":  "abandoned",
                          "error":  "no heartbeat for 31 min"
+                     },
+                     {
+                         "worker":  "sungpil2da",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T17:55:06Z",
+                         "ended":  "2026-12-08T18:04:23Z",
+                         "result":  "passed",
+                         "error":  ""
                      }
-                 ],
-    "claim":  {
-                  "worker":  "sungpil2da",
-                  "ansys":  "2026 R1",
-                  "token":  "71a3bab30759",
-                  "started":  "2026-12-08T17:55:06Z",
-                  "heartbeat":  "2026-12-08T18:00:13Z"
-              }
+                 ]
 }
