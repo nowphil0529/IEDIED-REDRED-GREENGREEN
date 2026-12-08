@@ -3,8 +3,8 @@
     "worker":  "uirim9-star",
     "computer":  "DESKTOP-4MKQMT0",
     "ansys":  "2025 R2",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
+    "stage":  "finished-Done",
+    "detail":  "Cd 0.7843, F 126.8 N, converged",
     "started":  "2026-12-08T16:29:38Z",
-    "updated":  "2026-12-08T16:31:46Z"
+    "updated":  "2026-12-08T16:36:49Z"
 }
