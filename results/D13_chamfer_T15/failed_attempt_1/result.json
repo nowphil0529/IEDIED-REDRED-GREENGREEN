@@ -1,0 +1,38 @@
+{
+    "status":  "Unconverged",
+    "route":  "workbench",
+    "edge":  "chamfer",
+    "T_C":  15,
+    "cells":  113372,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D13_chamfer_T15\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "수렴하지 않음(oscillating): 질량 불균형 -9.57 % (기준 0.1 %), 결과 사용 불가",
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  323.2095048105397,
+    "dp_tap_Pa":  117925.74061479054,
+    "Cd":  0.7602368498887045,
+    "C":  0.7360961646980352,
+    "F_N":  133.94881097744204,
+    "fluent_Cd":  0.7707492425974005,
+    "fluent_F_N":  130.3198234837094,
+    "p_back_Pa":  -50.79301670429992,
+    "dp_back_Pa":  117887.68824694681,
+    "dp_ch_Pa":  158480.84982712145,
+    "F_ch_N":  180.01431482529912,
+    "u_out_min":  -0.1654302723,
+    "mass_imbalance_pct":  -9.569125681352372,
+    "continuity":  0.06047542,
+    "Re_ori":  646.4190096210795,
+    "state":  "oscillating",
+    "dp_spread_last500_pct":  22.973581928446773,
+    "iterations":  5000,
+    "minutes":  67.814598448333328,
+    "minutes_fluent":  62.43467682997386,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
