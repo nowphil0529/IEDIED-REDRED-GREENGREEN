@@ -1,0 +1,37 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "round",
+    "T_C":  0,
+    "cells":  116209,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D19_round_T00\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  152.27929040983378,
+    "dp_tap_Pa":  119628.29913172926,
+    "Cd":  0.7588030713489087,
+    "C":  0.7347079145963404,
+    "F_N":  135.88270333863917,
+    "fluent_Cd":  0.7588030713489086,
+    "fluent_F_N":  135.8827033386392,
+    "p_back_Pa":  -168.4960148509714,
+    "dp_back_Pa":  119527.58719350806,
+    "dp_ch_Pa":  183300.55547152512,
+    "F_ch_N":  208.20637910698832,
+    "u_out_min":  -0.2493587331,
+    "mass_imbalance_pct":  -3.1906874034534959E-06,
+    "continuity":  4.3873E-07,
+    "Re_ori":  304.55858081966755,
+    "state":  "converged",
+    "dp_spread_last500_pct":  0.0002843378302230605,
+    "iterations":  300,
+    "minutes":  8.5429897866666664,
+    "minutes_fluent":  4.241397039095561,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}

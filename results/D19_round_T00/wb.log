@@ -1,0 +1,16 @@
+2026-12-09 00:44:11  start: case C:\cfdwork\ied-worker\work\D19_round_T00\case, edge round, level 1.0, 2 processes, ANSYS code 261
+2026-12-09 00:44:37  spaceclaim script done, scdocx exists: True
+2026-12-09 00:44:38  geometry ok
+2026-12-09 00:44:38  mesh: opening Meshing
+2026-12-09 00:45:08  mesh: Meshing open, sending the mesh script
+2026-12-09 00:45:28  mesh: script returned, wb_mesh.log exists: True
+2026-12-09 00:45:48  mesh ok, mesh_info.json exists: True
+2026-12-09 00:46:35  fl_wp1_setup.py: SendCommand raised Generic Command
+ (continuing, marker files decide)
+2026-12-09 00:46:54  setup journal done, setup_ok: True
+2026-12-09 00:51:55  solve journal done, solve_done: True
+2026-12-09 00:52:11  parameter P1 dp_tap = 119628.3 [Pa]
+2026-12-09 00:52:11  parameter P2 Cd = 0.75880307
+2026-12-09 00:52:11  parameter P3 F_damp = 135.8827 [N]
+2026-12-09 00:52:11  parameter P4 Re_D = 152.27929
+2026-12-09 00:52:11  saved project C:/cfdwork/ied-worker/work/D19_round_T00/case/wb/wp1.wbpj
