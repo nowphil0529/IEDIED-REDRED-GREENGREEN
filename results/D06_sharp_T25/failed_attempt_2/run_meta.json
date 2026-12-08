@@ -1,0 +1,30 @@
+{
+    "job":  "D06_sharp_T25",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "293dbd2",
+    "started":  "2026-12-08T14:26:38Z",
+    "ended":  "2026-12-08T15:31:26Z",
+    "minutes":  64.75,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "edge":  "sharp",
+                   "T_C":  25,
+                   "rho":  873.739,
+                   "mu":  0.0221827,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 sharp 입구, 25 °C (ν 25.39 mm²/s, Re_D 490), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D06_sharp_T25"
+}

@@ -1,0 +1,2 @@
+edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes
+sharp,25,102156,490.22,99146.09,0.82616,0.79993,112.617,99127.54,125233.98,oscillating,5000,64.17
