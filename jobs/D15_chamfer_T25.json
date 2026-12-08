@@ -3,8 +3,8 @@
     "worker":  "uirim9-star",
     "computer":  "DESKTOP-4MKQMT0",
     "ansys":  "2025 R2",
-    "stage":  "post",
-    "detail":  "saving results",
+    "stage":  "finished-Done",
+    "detail":  "Cd 0.8585, F 104.3 N, converged",
     "started":  "2026-12-08T15:32:33Z",
-    "updated":  "2026-12-08T15:57:45Z"
+    "updated":  "2026-12-08T15:57:53Z"
 }
