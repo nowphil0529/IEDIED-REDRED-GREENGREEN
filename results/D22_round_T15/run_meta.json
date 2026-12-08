@@ -1,0 +1,53 @@
+{
+    "job":  "D22_round_T15",
+    "worker":  "uirim9-star",
+    "github":  "uirim9-star",
+    "computer":  "DESKTOP-4MKQMT0",
+    "ansys":  "2025 R2",
+    "main_commit":  "8ce5211",
+    "started":  "2026-12-08T16:37:06Z",
+    "ended":  "2026-12-08T16:46:28Z",
+    "minutes":  9.31,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "round",
+                   "T_C":  15,
+                   "rho":  880.0,
+                   "mu":  0.0338864,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 round 입구, 15 °C (ν 38.51 mm²/s, Re_D 323), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -0.0013089335607301314,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  99912.86772552558,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.8259286109615779,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D22_round_T15"
+}
