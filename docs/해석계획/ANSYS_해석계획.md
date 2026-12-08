@@ -159,9 +159,9 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | 작업ID | 형상 | T (°C) | 작업 id | 선행 | 상태 |
 |---|---|---|---|---|---|
 | D09 | 샤프 | 40 | `D09_sharp_T40` (시험은 `wp1_sharp_T40`으로 돌림) | - | [x] nowphil0529 12-08 b6595ed |
-| D01 | 샤프 | 0 | `D01_sharp_T00` | D09 | [ ] |
-| D02 | 샤프 | 5 | `D02_sharp_T05` | D09 | [ ] |
-| D03 | 샤프 | 10 | `D03_sharp_T10` | D09 | [ ] |
+| D01 | 샤프 | 0 | `D01_sharp_T00` | D09 | [x] seongbina02-jpg 12-08 05e74c5 |
+| D02 | 샤프 | 5 | `D02_sharp_T05` | D09 | [x] sungpil2da 12-08 6f42c93 |
+| D03 | 샤프 | 10 | `D03_sharp_T10` | D09 | [x] seongbina02-jpg 12-08 316de61 |
 | D04 | 샤프 | 15 | `D04_sharp_T15` | D09 | [ ] |
 | D05 | 샤프 | 20 | `D05_sharp_T20` | D09 | [ ] |
 | D06 | 샤프 | 25 | `D06_sharp_T25` | D09 | [ ] |
