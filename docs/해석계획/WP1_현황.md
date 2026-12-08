@@ -2,14 +2,19 @@
 
 결과가 올라올 때와 30분마다 갱신한다. 기준 표는 [ANSYS_해석계획.md](ANSYS_해석계획.md) 4절, 지난 보고는 [WP1_보고기록.md](WP1_보고기록.md).
 
-## 결과 보고 12-09 00:58 — D15 완료
+## 보고 12-09 01:18
 
-- **D15 챔퍼 25 °C** (uirim9-star, 2025 R2, 25분): 3,700회에 수렴(질량 불균형 0.005 %). **Cd 0.859, F 104.3 N.** 챔퍼 20 °C(108.2 N)와 40 °C(95.7 N) 사이다. 맥북 결정(00:26)에 따라 2025 R2로 계산한 첫 챔퍼 결과다(챔퍼 10 °C D12도 2025 R2).
-- **챔퍼 지금까지:** 10 °C 118.7 · 20 °C 108.2 · 25 °C 104.3 · 40 °C 95.7 N.
-- **현황:** 완료 15 · 계산 중 5 (D10 sungpil2da 89분, D11 seongbina02-jpg 76분, D13 nowphil0529-2, D16 nowphil0529, D17 uirim9-star) · 대기 6 · 보류 1 (D06).
-- **확인할 것:** D10·D11(저온 챔퍼)이 75~90분째다. D19처럼 진동 중이면 멈추고 다시 돌리는 편이 빠를 수 있다(해당 노트북 또는 맥북에서 결정).
+- **전체 27개:** 완료 15 · 계산 중 5 · 대기 6 · 보류 1 (D06). 지난 보고 이후 새 결과 없음.
+- **노트북별**
+  - sungpil2da: D10 챔퍼 0 °C, **108분** (제한 150분)
+  - seongbina02-jpg: D11 챔퍼 5 °C, **96분**
+  - nowphil0529-2 (JAEPHIL): D13 챔퍼 15 °C, 46분
+  - nowphil0529 (LAPTOP-IOQEC19P): D16 챔퍼 30 °C, 25분, 750회째 질량 불균형 −0.9 %로 진동 중
+  - uirim9-star (2025 R2): D17 챔퍼 35 °C, 20분
+  - yuun28848-hub, KBG0503: 꺼짐
+- **문제점:** 챔퍼가 대부분 진동하며 오래 걸린다. D10은 이대로면 01:50쯤 시간 제한으로 실패할 수 있다. D19·D04처럼 처음부터 다시 돌리면 바로 수렴하는 경우가 있어서, 1시간 넘게 진동하는 작업은 멈추고 다시 넣는 것을 권한다.
 
-## 작업 (12-09 00:59)
+## 작업 (12-09 01:18)
 
 | 작업 | 상태 | 노트북 | 단계 | 내용 | 경과 | Cd | F (N) |
 |---|---|---|---|---|---|---|---|
@@ -22,14 +27,14 @@
 | D07_sharp_T30 | 완료(검토 대기) |  |  |  |  | 0.8341 | 110.1 |
 | D08_sharp_T35 | 완료(검토 대기) | nowphil0529 |  |  |  | 0.8393 | 108.3 |
 | D09_sharp_T40 | 완료 |  |  |  |  | 0.8407 | 107.6 |
-| D10_chamfer_T00 | 계산중 | sungpil2da | 4/4 계산 | starting Fluent (85분 전) | 89분 |  |  |
-| D11_chamfer_T05 | 계산중 | seongbina02-jpg | 시작 전 보고 없음 |  | 76분 |  |  |
+| D10_chamfer_T00 | 계산중 | sungpil2da | 4/4 계산 | starting Fluent (105분 전) | 109분 |  |  |
+| D11_chamfer_T05 | 계산중 | seongbina02-jpg | 시작 전 보고 없음 |  | 96분 |  |  |
 | D12_chamfer_T10 | 완료(검토 대기) | uirim9-star |  |  |  | 0.8090 | 118.7 |
-| D13_chamfer_T15 | 계산중 | nowphil0529-2 | 시작 전 보고 없음 |  | 27분 |  |  |
+| D13_chamfer_T15 | 계산중 | nowphil0529-2 | 시작 전 보고 없음 |  | 47분 |  |  |
 | D14_chamfer_T20 | 완료(검토 대기) |  |  |  |  | 0.8442 | 108.2 |
 | D15_chamfer_T25 | 완료(검토 대기) | uirim9-star |  |  |  | 0.8585 | 104.3 |
-| D16_chamfer_T30 | 계산중 | nowphil0529 | 4/4 계산 | starting Fluent (3분 전) | 6분 |  |  |
-| D17_chamfer_T35 | 계산중 | uirim9-star | 2/4 메시 | Meshing (0분 전) | 1분 |  |  |
+| D16_chamfer_T30 | 계산중 | nowphil0529 | 4/4 계산 | starting Fluent (22분 전) | 26분 |  |  |
+| D17_chamfer_T35 | 계산중 | uirim9-star | 4/4 계산 | starting Fluent (18분 전) | 20분 |  |  |
 | D18_chamfer_T40 | 완료 |  |  |  |  | 0.8915 | 95.7 |
 | D19_round_T00 | 완료(검토 대기) | nowphil0529 |  |  |  | 0.7588 | 135.9 |
 | D20_round_T05 | 대기 |  |  |  |  |  |  |
@@ -47,10 +52,10 @@
 
 | 노트북 | ANSYS | 상태 | 작업 | 마지막 신호 |
 |---|---|---|---|---|
-| KBG0503 | 2025 R2 | idle |  | 12.1시간 전 |
-| nowphil0529-2 | 2026 R1 | running | D13_chamfer_T15 | 2분 전 |
-| nowphil0529 | 2026 R1 | running | D16_chamfer_T30 | 1분 전 |
-| seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 0분 전 |
-| sungpil2da | 2026 R1 | running | D10_chamfer_T00 | 3분 전 |
-| uirim9-star | 2025 R2 | running | D17_chamfer_T35 | 1분 전 |
-| yuun28848-hub | 2025 R2 | running | D19_round_T00 | 3.7시간 전 |
+| KBG0503 | 2025 R2 | idle |  | 12.5시간 전 |
+| nowphil0529-2 | 2026 R1 | running | D13_chamfer_T15 | 1분 전 |
+| nowphil0529 | 2026 R1 | running | D16_chamfer_T30 | 0분 전 |
+| seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 5분 전 |
+| sungpil2da | 2026 R1 | running | D10_chamfer_T00 | 2분 전 |
+| uirim9-star | 2025 R2 | running | D17_chamfer_T35 | 0분 전 |
+| yuun28848-hub | 2025 R2 | running | D19_round_T00 | 4.0시간 전 |
