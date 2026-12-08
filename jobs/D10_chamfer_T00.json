@@ -3,8 +3,8 @@
     "worker":  "sungpil2da",
     "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "post",
-    "detail":  "saving results",
+    "stage":  "finished-Done",
+    "detail":  "Cd 0.7626, F 134.5 N, converged",
     "started":  "2026-12-08T16:50:52Z",
-    "updated":  "2026-12-08T17:01:16Z"
+    "updated":  "2026-12-08T17:01:42Z"
 }
