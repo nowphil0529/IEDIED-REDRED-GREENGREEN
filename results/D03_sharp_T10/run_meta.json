@@ -1,0 +1,53 @@
+{
+    "job":  "D03_sharp_T10",
+    "worker":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "main_commit":  "05e74c5",
+    "started":  "2026-12-08T12:20:25Z",
+    "ended":  "2026-12-08T12:35:02Z",
+    "minutes":  14.53,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "sharp",
+                   "T_C":  10,
+                   "rho":  883.121,
+                   "mu":  0.0428904,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 sharp 입구, 10 °C (ν 48.57 mm²/s, Re_D 256), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -0.00013029516380041968,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  111978.54231722653,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.7815460780335752,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D03_sharp_T10"
+}
