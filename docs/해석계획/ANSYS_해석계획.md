@@ -183,7 +183,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D23 | 라운드 | 20 | `D23_round_T20` | D09 | [x] nowphil0529-2 12-08 293dbd2 |
 | D24 | 라운드 | 25 | `D24_round_T25` | D09 | [x] nowphil0529 12-09 39d826c |
 | D25 | 라운드 | 30 | `D25_round_T30` | D09 | [x] uirim9-star 12-09 0d469e8 |
-| D26 | 라운드 | 35 | `D26_round_T35` | D09 | [ ] |
+| D26 | 라운드 | 35 | `D26_round_T35` | D09 | [x] nowphil0529-2 12-09 0f59b17 |
 | D27 | 라운드 | 40 | `D27_round_T40` | D09 | [x] seongbina02-jpg 12-08 cd9f9a1 |
 | M00 | 샤프 격자 확인(GCI): 격자 수준 0.7·1.4 × 0 °C·40 °C, 2025 R2 (수준 1.0은 D01·D09 결과 사용) | 0, 40 | `D01_sharp_T00_L07_v252` 외 3개 → `results/PC705_v252/GCI/` | D01, D09 | [x] PC705 12-09 ed52282 |
 | S01 | 27개 모으기: F(T)·Cd(T) 곡선 3개, 극대·극소 위치, 지표 후보 → **팀이 지표 결정** (해석 없음, 맥북) | - | - | D01~D27 | [ ] |
