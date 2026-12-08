@@ -18,7 +18,7 @@
     "needs":  {
                   "ansys":  true,
                   "ansys_versions":  [
-                                         "2025 R2"
+                                         "2026 R1"
                                      ],
                   "ram_gb":  6,
                   "est_minutes":  30,
@@ -69,7 +69,7 @@
     "attempts":  [
                      {
                          "worker":  "yuun28848-hub",
-                         "ansys":  "2025 R2",
+                         "ansys":  "2026 R1",
                          "started":  "2026-12-08T12:19:35Z",
                          "ended":  "2026-12-08T12:59:45Z",
                          "result":  "abandoned",

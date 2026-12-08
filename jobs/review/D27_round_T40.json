@@ -18,7 +18,7 @@
     "needs": {
         "ansys": true,
         "ansys_versions": [
-            "2025 R2"
+            "2026 R1"
         ],
         "ram_gb": 6,
         "est_minutes": 30,
@@ -65,5 +65,15 @@
     "depends_on": [
         "D09_sharp_T40"
     ],
-    "added": "2026-12-07T17:45:47Z"
+    "added": "2026-12-07T17:45:47Z",
+    "attempts": [
+        {
+            "worker": "seongbina02-jpg",
+            "ansys": "2026 R1",
+            "started": "2026-12-08T11:49:24Z",
+            "ended": "2026-12-08T11:59:51Z",
+            "result": "passed",
+            "error": "direct run on LAPTOP-HOQ2L9QL, results/D27_round_T40 (main cd9f9a1): Cd 0.8928, F 95.4 N, 500 iterations converged, mass imbalance 0.0000 %"
+        }
+    ]
 }
