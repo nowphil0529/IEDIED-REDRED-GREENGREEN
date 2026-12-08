@@ -175,7 +175,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D15 | 챔퍼 | 25 | `D15_chamfer_T25` | D09 | [ ] |
 | D16 | 챔퍼 | 30 | `D16_chamfer_T30` | D09 | [ ] |
 | D17 | 챔퍼 | 35 | `D17_chamfer_T35` | D09 | [ ] |
-| D18 | 챔퍼 | 40 | `D18_chamfer_T40` | D09 | [ ] |
+| D18 | 챔퍼 | 40 | `D18_chamfer_T40` | D09 | [x] sungpil2da 12-08 bba460b |
 | D19 | 라운드 | 0 | `D19_round_T00` | D09 | [ ] |
 | D20 | 라운드 | 5 | `D20_round_T05` | D09 | [ ] |
 | D21 | 라운드 | 10 | `D21_round_T10` | D09 | [ ] |
