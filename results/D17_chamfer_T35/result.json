@@ -1,0 +1,38 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "chamfer",
+    "T_C":  35,
+    "cells":  113372,
+    "ansys":  "2025 R2",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D17_chamfer_T35\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "수렴 기준 미달(slow), 마지막 500회 dp 변동 0.021 % → 평균값 사용",
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  704.4208165613029,
+    "dp_tap_Pa":  86343.3845899292,
+    "Cd":  0.8821045838350272,
+    "C":  0.8540940907015712,
+    "F_N":  98.07522633560144,
+    "fluent_Cd":  0.8820626344334143,
+    "fluent_F_N":  98.08455513999543,
+    "p_back_Pa":  -8.657097459023683,
+    "dp_back_Pa":  86329.14050608185,
+    "dp_ch_Pa":  106997.02833927066,
+    "F_ch_N":  121.53516822914406,
+    "u_out_min":  -0.09236355845,
+    "mass_imbalance_pct":  0.015695024753576238,
+    "continuity":  1.5124799999999998E-05,
+    "Re_ori":  1408.8416331226058,
+    "state":  "slow",
+    "dp_spread_last500_pct":  0.021310351010152558,
+    "iterations":  5000,
+    "minutes":  31.107572698333335,
+    "minutes_fluent":  28.48813893397649,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
