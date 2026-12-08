@@ -184,7 +184,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D24 | 라운드 | 25 | `D24_round_T25` | D09 | [ ] |
 | D25 | 라운드 | 30 | `D25_round_T30` | D09 | [ ] |
 | D26 | 라운드 | 35 | `D26_round_T35` | D09 | [ ] |
-| D27 | 라운드 | 40 | `D27_round_T40` | D09 | [x] LAPTOP-HOQ2L9QL 12-08 cd9f9a1 |
+| D27 | 라운드 | 40 | `D27_round_T40` | D09 | [x] seongbina02-jpg 12-08 cd9f9a1 |
 | S01 | 27개 모으기: F(T)·Cd(T) 곡선 3개, 극대·극소 위치, 지표 후보 → **팀이 지표 결정** (해석 없음, 맥북) | - | - | D01~D27 | [ ] |
 
 ### 4.1 노트북 분배 (12/8 결정)
