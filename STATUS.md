@@ -4,12 +4,13 @@ Updated 2026-12-09 02:03 by seongbina02-jpg (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 2 | 0 | 24 | 3 | 0 |
+| 1 | 1 | 24 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
+| D11_chamfer_T05 | seongbina02-jpg | 2026 R1 | 12-09 02:03 | 12-09 02:03 |
 
 ## Workers
 
@@ -18,7 +19,7 @@ Updated 2026-12-09 02:03 by seongbina02-jpg (times are local).
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
 | nowphil0529-2 | 2026 R1 | idle |  | 12-09 02:00 |
 | nowphil0529 | 2026 R1 | idle |  | 12-09 01:59 |
-| seongbina02-jpg | 2026 R1 | idle |  | 12-09 02:03 |
+| seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 12-09 02:03 |
 | sungpil2da | 2026 R1 | idle |  | 12-09 02:02 |
 | uirim9-star | 2025 R2 | idle |  | 12-09 01:54 |
 | yuun28848-hub | 2025 R2 | running (no signal) | D19_round_T00 | 12-08 21:19 |
