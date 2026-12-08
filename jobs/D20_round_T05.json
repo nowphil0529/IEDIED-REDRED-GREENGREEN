@@ -3,8 +3,8 @@
     "worker":  "uirim9-star",
     "computer":  "DESKTOP-4MKQMT0",
     "ansys":  "2025 R2",
-    "stage":  "mesh",
-    "detail":  "Meshing",
+    "stage":  "setup",
+    "detail":  "Fluent setup",
     "started":  "2026-12-08T16:29:38Z",
-    "updated":  "2026-12-08T16:30:11Z"
+    "updated":  "2026-12-08T16:31:13Z"
 }
