@@ -1,0 +1,53 @@
+{
+    "job":  "D25_round_T30",
+    "worker":  "uirim9-star",
+    "github":  "uirim9-star",
+    "computer":  "DESKTOP-4MKQMT0",
+    "ansys":  "2025 R2",
+    "main_commit":  "7d570a4",
+    "started":  "2026-12-08T16:46:35Z",
+    "ended":  "2026-12-08T16:53:56Z",
+    "minutes":  7.3,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "round",
+                   "T_C":  30,
+                   "rho":  870.599,
+                   "mu":  0.0183262,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 round 입구, 30 °C (ν 21.05 mm²/s, Re_D 591), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  0.0011702581045581885,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  88857.80840469319,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.8711103425445718,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D25_round_T30"
+}
