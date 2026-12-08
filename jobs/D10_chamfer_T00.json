@@ -3,8 +3,8 @@
     "worker":  "sungpil2da",
     "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "mesh",
-    "detail":  "Meshing",
+    "stage":  "setup",
+    "detail":  "Fluent setup",
     "started":  "2026-12-08T16:50:52Z",
-    "updated":  "2026-12-08T16:52:02Z"
+    "updated":  "2026-12-08T16:53:36Z"
 }
