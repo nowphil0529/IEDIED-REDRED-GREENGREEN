@@ -74,13 +74,14 @@
                          "ended":  "2026-12-08T17:03:35Z",
                          "result":  "failed",
                          "error":  "script exit code 1"
+                     },
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T17:03:40Z",
+                         "ended":  "2026-12-08T17:54:41Z",
+                         "result":  "abandoned",
+                         "error":  "no heartbeat for 31 min"
                      }
-                 ],
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "d1d9f784d0d5",
-                  "started":  "2026-12-08T17:03:40Z",
-                  "heartbeat":  "2026-12-08T17:24:03Z"
-              }
+                 ]
 }
