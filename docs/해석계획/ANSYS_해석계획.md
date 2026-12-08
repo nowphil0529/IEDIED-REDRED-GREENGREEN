@@ -166,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D05 | 샤프 | 20 | `D05_sharp_T20` | D09 | [x] nowphil0529 12-08 5310b38 |
 | D06 | 샤프 | 25 | `D06_sharp_T25` | D09 | [ ] |
 | D07 | 샤프 | 30 | `D07_sharp_T30` | D09 | [ ] |
-| D08 | 샤프 | 35 | `D08_sharp_T35` | D09 | [ ] |
+| D08 | 샤프 | 35 | `D08_sharp_T35` | D09 | [x] nowphil0529 12-08 a581ba7 |
 | D10 | 챔퍼 | 0 | `D10_chamfer_T00` | D09 | [ ] |
 | D11 | 챔퍼 | 5 | `D11_chamfer_T05` | D09 | [ ] |
 | D12 | 챔퍼 | 10 | `D12_chamfer_T10` | D09 | [ ] |
