@@ -18,7 +18,7 @@ Updated 2026-12-08 23:03 by nowphil0529-2 (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | idle |  | 12-08 23:03 |
+| nowphil0529-2 | 2026 R1 | stopped |  | 12-08 23:03 |
 | nowphil0529 | 2026 R1 | stopped |  | 12-08 23:03 |
 | seongbina02-jpg | 2026 R1 | running | D14_chamfer_T20 | 12-08 22:59 |
 | sungpil2da | 2026 R1 | running | D04_sharp_T15 | 12-08 23:02 |
