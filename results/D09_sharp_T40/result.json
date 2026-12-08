@@ -1,0 +1,38 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "T_C":  40,
+    "cells":  102156,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\wp1\\D09_sharp_T40\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "수렴 기준 미달(oscillating), 마지막 500회 dp 변동 0.065 % → 평균값 사용",
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  829.9518304127944,
+    "dp_tap_Pa":  94717.37855166926,
+    "Cd":  0.8406772762672535,
+    "C":  0.8139822726295212,
+    "F_N":  107.58703036125006,
+    "fluent_Cd":  0.8405523562290753,
+    "fluent_F_N":  107.6190111760739,
+    "p_back_Pa":  -6.215713285976001,
+    "dp_back_Pa":  94707.26992363654,
+    "dp_ch_Pa":  113444.97727155364,
+    "F_ch_N":  128.85922732107608,
+    "u_out_min":  -0.08171953292,
+    "mass_imbalance_pct":  0.05643608549523603,
+    "continuity":  8.586109999999999E-05,
+    "Re_ori":  1659.9036608255888,
+    "state":  "oscillating",
+    "dp_spread_last500_pct":  0.06488336334561329,
+    "iterations":  5000,
+    "minutes":  60.647228845,
+    "minutes_fluent":  55.12662994861603,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
