@@ -1,7 +1,7 @@
 {
     "id": "D10_chamfer_T00",
     "group": "D10",
-    "priority": 2,
+    "priority": 1,
     "script": "scripts/WP1_edges/run_wp1_job.ps1",
     "params": {
         "edge": "chamfer",

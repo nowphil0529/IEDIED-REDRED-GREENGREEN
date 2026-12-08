@@ -1,7 +1,7 @@
 {
     "id": "D23_round_T20",
     "group": "D23",
-    "priority": 2,
+    "priority": 1,
     "script": "scripts/WP1_edges/run_wp1_job.ps1",
     "params": {
         "edge": "round",
