@@ -1,10 +1,10 @@
 {
     "id":  "D19_round_T00",
-    "worker":  "yuun28848-hub",
-    "computer":  "DESKTOP-P0QCH88",
-    "ansys":  "2025 R2",
-    "stage":  "geometry",
-    "detail":  "SpaceClaim",
-    "started":  "2026-12-08T12:19:45Z",
-    "updated":  "2026-12-08T12:20:23Z"
+    "worker":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-08T14:07:41Z",
+    "updated":  "2026-12-08T14:07:42Z"
 }
