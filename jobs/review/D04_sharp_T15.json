@@ -74,13 +74,14 @@
                          "ended":  "2026-12-08T14:13:16Z",
                          "result":  "failed",
                          "error":  "script exit code 1"
+                     },
+                     {
+                         "worker":  "sungpil2da",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T14:13:21Z",
+                         "ended":  "2026-12-08T14:29:32Z",
+                         "result":  "passed",
+                         "error":  ""
                      }
-                 ],
-    "claim":  {
-                  "worker":  "sungpil2da",
-                  "ansys":  "2026 R1",
-                  "token":  "6b9065bcf423",
-                  "started":  "2026-12-08T14:13:21Z",
-                  "heartbeat":  "2026-12-08T14:28:37Z"
-              }
+                 ]
 }
