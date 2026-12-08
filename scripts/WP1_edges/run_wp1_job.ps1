@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force $OutDir | Out-Null
 $script:LogFile = Join-Path $OutDir 'run_wp1.log'
 New-Item -ItemType Directory -Force C:\cfdwork\tmp, C:\cfdwork\home | Out-Null
 if (Test-NonAsciiPath $env:TEMP) { $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp' }
-if (Test-NonAsciiPath $env:USERPROFILE) { $env:USERPROFILE = 'C:\cfdwork\home' }     # Fluent with a Korean user name
+if (-not $env:WP1_KEEP_PROFILE -and (Test-NonAsciiPath $env:USERPROFILE)) { $env:USERPROFILE = 'C:\cfdwork\home' }     # Fluent with a Korean user name
 $status = 'Failed'; $notes = @(); $r = $null; $mi = $null
 $level = if ($pr.level) { $pr.level } else { 1.0 }
 $case = Join-Path $WorkDir 'case'
