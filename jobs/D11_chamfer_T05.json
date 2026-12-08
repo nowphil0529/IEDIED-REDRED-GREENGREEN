@@ -3,8 +3,8 @@
     "worker":  "sungpil2da",
     "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
+    "stage":  "post",
+    "detail":  "saving results",
     "started":  "2026-12-08T17:55:12Z",
-    "updated":  "2026-12-08T17:59:01Z"
+    "updated":  "2026-12-08T18:03:35Z"
 }
