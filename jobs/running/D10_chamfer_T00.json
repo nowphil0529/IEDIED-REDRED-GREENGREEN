@@ -72,5 +72,12 @@
                          "result":  "failed",
                          "error":  "script exit code 1"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "sungpil2da",
+                  "ansys":  "2026 R1",
+                  "token":  "76f5656aab3a",
+                  "started":  "2026-12-08T16:50:47Z",
+                  "heartbeat":  "2026-12-08T16:50:47Z"
+              }
 }
