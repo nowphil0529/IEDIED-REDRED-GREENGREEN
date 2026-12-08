@@ -1,6 +1,6 @@
 # Queue status
 
-Updated 2026-12-08 16:24 by seongbina02-jpg (times are local).
+Updated 2026-12-08 16:44 by sungpil2da (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
@@ -16,11 +16,11 @@ Updated 2026-12-08 16:24 by seongbina02-jpg (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | idle |  | 12-08 16:20 |
-| nowphil0529 | 2026 R1 | idle |  | 12-08 16:18 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-08 16:36 |
+| nowphil0529 | 2026 R1 | idle |  | 12-08 16:34 |
 | seongbina02-jpg | 2026 R1 | idle |  | 12-08 16:24 |
-| sungpil2da | 2026 R1 | idle |  | 12-08 16:12 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-08 16:15 |
+| sungpil2da | 2026 R1 | stopped |  | 12-08 16:44 |
+| yuun28848-hub | 2025 R2 | idle |  | 12-08 16:31 |
 
 ## Paused groups (2 failures in a row)
 
