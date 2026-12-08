@@ -28,4 +28,4 @@ sizing S     n=   5 NoBias             bias=   1.000 edges=3
 sizing U1    n=  10 NoBias             bias=   1.000 edges=5
 sizing U2    n= 119 o_o_ooo_ooooo      bias=  49.842 edges=4
 sizing U2    n= 119 ooooo_ooo_o_o      bias=  49.842 edges=1
-mesh {'cells': 113372, 'ElementQuality': {'min': '0.0079430837451403575', 'max': '0.99999999999524647', 'avg': '0.31588053600256022'}, 'AspectRatio': {'min': '1', 'max': '251.79', 'avg': '26.818488828811859'}, 'edge': 'chamfer', 'level': 1.0, 'Skewness': {'min': '1.3057293693790966E-10', 'max': '0.50710308485383615', 'avg': '0.0063479929486788865'}, 'nodes': 114532}
+mesh {'cells': 113372, 'ElementQuality': {'min': '0.0079430837451403575', 'max': '0.99999999999524647', 'avg': '0.31588053600255461'}, 'AspectRatio': {'min': '1', 'max': '251.79', 'avg': '26.818488828810811'}, 'edge': 'chamfer', 'level': 1.0, 'Skewness': {'min': '1.3057293693790966E-10', 'max': '0.50710308485383615', 'avg': '0.006347992948679773'}, 'nodes': 114532}

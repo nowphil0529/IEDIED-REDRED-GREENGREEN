@@ -1,0 +1,53 @@
+{
+    "job":  "D10_chamfer_T00",
+    "worker":  "sungpil2da",
+    "github":  "sungpil2da",
+    "computer":  "CHOI",
+    "ansys":  "2026 R1",
+    "main_commit":  "20922f3",
+    "started":  "2026-12-08T16:50:47Z",
+    "ended":  "2026-12-08T17:01:49Z",
+    "minutes":  10.97,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "chamfer",
+                   "T_C":  0,
+                   "rho":  889.341,
+                   "mu":  0.0726866,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 chamfer 입구, 0 °C (ν 81.73 mm²/s, Re_D 152), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -3.4752531925933505E-05,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  118425.17762116528,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.762647799820191,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D10_chamfer_T00"
+}
