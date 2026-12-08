@@ -67,11 +67,14 @@
                        "D09_sharp_T40"
                    ],
     "added":  "2026-12-07T17:45:47Z",
-    "claim":  {
-                  "worker":  "uirim9-star",
-                  "ansys":  "2025 R2",
-                  "token":  "99f6ab4c97f1",
-                  "started":  "2026-12-08T16:46:35Z",
-                  "heartbeat":  "2026-12-08T16:51:39Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "uirim9-star",
+                         "ansys":  "2025 R2",
+                         "started":  "2026-12-08T16:46:35Z",
+                         "ended":  "2026-12-08T16:54:01Z",
+                         "result":  "passed",
+                         "error":  ""
+                     }
+                 ]
 }
