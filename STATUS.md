@@ -4,7 +4,7 @@ Updated 2026-12-09 01:51 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 2 | 4 | 20 | 3 | 0 |
+| 1 | 5 | 20 | 3 | 0 |
 
 ## Running
 
@@ -14,13 +14,14 @@ Updated 2026-12-09 01:51 by nowphil0529-2 (times are local).
 | D11_chamfer_T05 | seongbina02-jpg | 2026 R1 | 12-08 23:42 | 12-09 01:49 |
 | D24_round_T25 | nowphil0529 | 2026 R1 | 12-09 01:41 | 12-09 01:46 |
 | D25_round_T30 | uirim9-star | 2025 R2 | 12-09 01:46 | 12-09 01:51 |
+| D26_round_T35 | nowphil0529-2 | 2026 R1 | 12-09 01:51 | 12-09 01:51 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | idle |  | 12-09 01:51 |
+| nowphil0529-2 | 2026 R1 | running | D26_round_T35 | 12-09 01:51 |
 | nowphil0529 | 2026 R1 | running | D24_round_T25 | 12-09 01:46 |
 | seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 12-09 01:49 |
 | sungpil2da | 2026 R1 | running | D10_chamfer_T00 | 12-09 01:50 |
