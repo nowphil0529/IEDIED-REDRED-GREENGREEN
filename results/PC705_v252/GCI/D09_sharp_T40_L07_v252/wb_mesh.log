@@ -1,0 +1,32 @@
+faces 32 edges 82
+sizing B1    n=  38 o_o_ooo_ooooo      bias=  19.967 edges=1
+sizing B1    n=  38 ooooo_ooo_o_o      bias=  19.967 edges=2
+sizing B2    n= 184 NoBias             bias=   1.000 edges=3
+sizing B3    n=  55 o_o_ooo_ooooo      bias=  49.478 edges=2
+sizing B3    n=  55 ooooo_ooo_o_o      bias=  49.478 edges=1
+sizing CH1   n=  27 o_o_ooo_ooooo      bias=  25.469 edges=2
+sizing CH1   n=  27 ooooo_ooo_o_o      bias=  25.469 edges=1
+sizing CH2   n=  17 NoBias             bias=   1.000 edges=3
+sizing CORE  n=  30 o_o_ooo_ooooo      bias=   6.335 edges=1
+sizing CORE  n=  30 ooooo_ooo_o_o      bias=   6.335 edges=10
+sizing D1    n=  67 o_o_ooo_ooooo      bias= 124.230 edges=1
+sizing D1    n=  67 ooooo_ooo_o_o      bias= 124.230 edges=5
+sizing D2    n=  56 NoBias             bias=   1.000 edges=6
+sizing D3    n=  48 o_o_ooo_ooooo      bias=   2.036 edges=1
+sizing D3    n=  48 ooooo_ooo_o_o      bias=   2.036 edges=5
+sizing DA    n=  34 o_ooo_ooooo_ooo_o  bias=   5.173 edges=11
+sizing DC1   n=  40 o_o_ooo_ooooo      bias=  62.069 edges=3
+sizing DC1   n=  40 ooooo_ooo_o_o      bias=  62.069 edges=1
+sizing DC2   n=  15 NoBias             bias=   1.000 edges=4
+sizing DT    n=   4 NoBias             bias=   1.000 edges=4
+sizing HOLE  n=  48 o_ooo_ooooo_ooo_o  bias=   8.807 edges=2
+sizing S     n=   4 NoBias             bias=   1.000 edges=3
+sizing U1    n=   7 NoBias             bias=   1.000 edges=5
+sizing U2    n=  83 o_o_ooo_ooooo      bias=  49.828 edges=4
+sizing U2    n=  83 ooooo_ooo_o_o      bias=  49.828 edges=1
+mesh {'cells': 50177, 'ElementQuality': {'min': '0.00687657629504049', 'max': '0.99999999999754674', 'avg': '0.31939755128775377'}, 'AspectRatio': {'min': '1', 'max': '290.84000000000003', 'avg': '25.422814620243663'}, 'edge': 'sharp', 'level': 0.69999999999999996, 'Skewness': {'min': '1.3057293693790966E-10', 'max': '1.3615346750228395E-10', 'avg': '1.3069471502700419E-10'}, 'nodes': 50969}
+image mesh_full
+image mesh_orifice
+image mesh_edge
+image mesh_tap_dn
+image mesh_step
