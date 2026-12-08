@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "done iterating",
+    "stage":  "post",
+    "detail":  "saving results",
     "started":  "2026-12-08T12:33:58Z",
-    "updated":  "2026-12-08T12:46:14Z"
+    "updated":  "2026-12-08T12:46:46Z"
 }
