@@ -180,7 +180,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D20 | 라운드 | 5 | `D20_round_T05` | D09 | [ ] |
 | D21 | 라운드 | 10 | `D21_round_T10` | D09 | [ ] |
 | D22 | 라운드 | 15 | `D22_round_T15` | D09 | [ ] |
-| D23 | 라운드 | 20 | `D23_round_T20` | D09 | [ ] |
+| D23 | 라운드 | 20 | `D23_round_T20` | D09 | [x] nowphil0529-2 12-08 293dbd2 |
 | D24 | 라운드 | 25 | `D24_round_T25` | D09 | [ ] |
 | D25 | 라운드 | 30 | `D25_round_T30` | D09 | [ ] |
 | D26 | 라운드 | 35 | `D26_round_T35` | D09 | [ ] |
