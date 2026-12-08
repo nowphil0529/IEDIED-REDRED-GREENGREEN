@@ -1,0 +1,77 @@
+{
+    "id":  "D16_chamfer_T30",
+    "group":  "D16",
+    "priority":  2,
+    "script":  "scripts/WP1_edges/run_wp1_job.ps1",
+    "params":  {
+                   "edge":  "chamfer",
+                   "T_C":  30,
+                   "rho":  870.599,
+                   "mu":  0.0183262,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 chamfer 입구, 30 °C (ν 21.05 mm²/s, Re_D 591), 유량 39.1 mL/s 고정"
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1",
+                                         "2025 R2"
+                                     ],
+                  "ram_gb":  6,
+                  "est_minutes":  30,
+                  "timeout_minutes":  150
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md",
+                    "iterations.csv",
+                    "residuals.csv",
+                    "axis.csv",
+                    "walls.csv"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "min":  -0.1,
+                       "max":  0.1
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "min":  1000
+                   },
+                   {
+                       "key":  "Cd",
+                       "min":  0.3,
+                       "max":  1.2
+                   }
+               ],
+    "summary_keys":  [
+                         "edge",
+                         "T_C",
+                         "Cd",
+                         "F_N",
+                         "Re_D",
+                         "minutes"
+                     ],
+    "max_retries":  2,
+    "depends_on":  [
+                       "D09_sharp_T40"
+                   ],
+    "added":  "2026-12-07T17:45:47Z",
+    "claim":  {
+                  "worker":  "nowphil0529",
+                  "ansys":  "2026 R1",
+                  "token":  "76c7368c05bc",
+                  "started":  "2026-12-08T15:52:49Z",
+                  "heartbeat":  "2026-12-08T15:52:49Z"
+              }
+}
