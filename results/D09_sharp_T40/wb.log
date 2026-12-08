@@ -1,0 +1,17 @@
+2026-12-08 18:33:05  start: case C:\cfdwork\wp1\D09_sharp_T40\case, edge sharp, level 1.0, 2 processes, ANSYS code 261
+2026-12-08 18:33:56  spaceclaim script done, scdocx exists: True
+2026-12-08 18:33:57  geometry ok
+2026-12-08 18:33:57  mesh: opening Meshing
+2026-12-08 18:35:09  mesh: Meshing open, sending the mesh script
+2026-12-08 18:35:43  mesh: script returned, wb_mesh.log exists: True
+2026-12-08 18:36:16  mesh ok, mesh_info.json exists: True
+2026-12-08 18:37:35  ERROR Generic Command
+
+Traceback (most recent call last):
+  File "C:\cfdwork\IEDIED-REDRED-GREENGREEN\scripts\WP1_edges\wp1_wb.wbjn", line 107, in <module>
+    journal(setup1, "fl_wp1_setup.py")
+  File "C:\cfdwork\IEDIED-REDRED-GREENGREEN\scripts\WP1_edges\wp1_wb.wbjn", line 45, in journal
+    cell.SendCommand(Command='/file/read-journal "%s"\n' % path)
+Exception: Generic Command
+
+
