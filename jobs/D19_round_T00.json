@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "mesh",
-    "detail":  "Meshing",
+    "stage":  "setup",
+    "detail":  "Fluent setup",
     "started":  "2026-12-08T15:43:53Z",
-    "updated":  "2026-12-08T15:45:00Z"
+    "updated":  "2026-12-08T15:46:02Z"
 }
