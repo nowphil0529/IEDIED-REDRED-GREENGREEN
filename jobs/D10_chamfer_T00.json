@@ -3,8 +3,8 @@
     "worker":  "sungpil2da",
     "computer":  "CHOI",
     "ansys":  "2026 R1",
-    "stage":  "finished-Failed",
-    "detail":  "시간 초과 (140 분): Workbench 강제 종료; 실패: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)",
-    "started":  "2026-12-08T14:29:42Z",
-    "updated":  "2026-12-08T16:50:18Z"
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-08T16:50:52Z",
+    "updated":  "2026-12-08T16:50:53Z"
 }
