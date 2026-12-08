@@ -18,8 +18,8 @@ Q = 39.1e-6
 D_BORE = 0.004
 EDGES = ("sharp", "chamfer", "round")
 TEMPS = range(0, 41, 5)
-# one F(T) curve = one ANSYS version (docs/해석계획/ANSYS_해석계획.md 4절): sharp, chamfer -> 2026 R1, round -> 2025 R2
-VERSION = {"sharp": "2026 R1", "chamfer": "2026 R1", "round": "2025 R2"}
+# one F(T) curve = one ANSYS version (docs/해석계획/ANSYS_해석계획.md 4절): all three shapes -> 2026 R1 (round moved from 2025 R2 on 12/8)
+VERSION = {"sharp": "2026 R1", "chamfer": "2026 R1", "round": "2026 R1"}
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "jobs_src", "WP1_edges")
 
 

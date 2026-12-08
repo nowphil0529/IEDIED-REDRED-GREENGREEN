@@ -18,7 +18,7 @@
     "needs": {
         "ansys": true,
         "ansys_versions": [
-            "2025 R2"
+            "2026 R1"
         ],
         "ram_gb": 6,
         "est_minutes": 30,
