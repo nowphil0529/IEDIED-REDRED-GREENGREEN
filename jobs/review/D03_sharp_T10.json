@@ -66,11 +66,14 @@
                        "D09_sharp_T40"
                    ],
     "added":  "2026-12-07T17:45:47Z",
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "564f338ee787",
-                  "started":  "2026-12-08T12:20:25Z",
-                  "heartbeat":  "2026-12-08T12:30:43Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-08T12:20:25Z",
+                         "ended":  "2026-12-08T12:35:09Z",
+                         "result":  "passed",
+                         "error":  ""
+                     }
+                 ]
 }
