@@ -1,0 +1,53 @@
+{
+    "job":  "D23_round_T20",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "949c2e1",
+    "started":  "2026-12-08T14:11:16Z",
+    "ended":  "2026-12-08T14:26:31Z",
+    "minutes":  15.19,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "round",
+                   "T_C":  20,
+                   "rho":  876.873,
+                   "mu":  0.0272145,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 round 입구, 20 °C (ν 31.04 mm²/s, Re_D 401), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -0.0005032521358252791,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  95569.22194365413,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.8429876470653194,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D23_round_T20"
+}
