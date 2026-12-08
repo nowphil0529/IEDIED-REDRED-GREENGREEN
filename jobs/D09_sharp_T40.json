@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "finished-Failed",
-    "detail":  "실패: JSON 문자열에서 변환된 사전에 중복된 키 \u0027Re_D\u0027 및 \u0027Re_d\u0027이(가) 포함되어 있기 때문에 이 문자열을 변환할 수 없습니다.",
-    "started":  "2026-12-08T09:39:37Z",
-    "updated":  "2026-12-08T09:45:16Z"
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-08T10:54:33Z",
+    "updated":  "2026-12-08T10:54:33Z"
 }
