@@ -1,19 +1,18 @@
 # Queue status
 
-Updated 2026-12-09 01:29 by uirim9-star (times are local).
+Updated 2026-12-09 01:34 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 6 | 5 | 15 | 3 | 0 |
+| 6 | 4 | 16 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| D10_chamfer_T00 | sungpil2da | 2026 R1 | 12-08 23:29 | 12-09 01:26 |
-| D11_chamfer_T05 | seongbina02-jpg | 2026 R1 | 12-08 23:42 | 12-09 01:29 |
-| D13_chamfer_T15 | nowphil0529-2 | 2026 R1 | 12-09 00:31 | 12-09 01:27 |
-| D16_chamfer_T30 | nowphil0529 | 2026 R1 | 12-09 00:52 | 12-09 01:28 |
+| D10_chamfer_T00 | sungpil2da | 2026 R1 | 12-08 23:29 | 12-09 01:31 |
+| D11_chamfer_T05 | seongbina02-jpg | 2026 R1 | 12-08 23:42 | 12-09 01:34 |
+| D13_chamfer_T15 | nowphil0529-2 | 2026 R1 | 12-09 00:31 | 12-09 01:32 |
 | D20_round_T05 | uirim9-star | 2025 R2 | 12-09 01:29 | 12-09 01:29 |
 
 ## Workers
@@ -21,10 +20,10 @@ Updated 2026-12-09 01:29 by uirim9-star (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | running | D13_chamfer_T15 | 12-09 01:27 |
-| nowphil0529 | 2026 R1 | running | D16_chamfer_T30 | 12-09 01:28 |
-| seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 12-09 01:29 |
-| sungpil2da | 2026 R1 | running | D10_chamfer_T00 | 12-09 01:26 |
+| nowphil0529-2 | 2026 R1 | running | D13_chamfer_T15 | 12-09 01:32 |
+| nowphil0529 | 2026 R1 | idle |  | 12-09 01:34 |
+| seongbina02-jpg | 2026 R1 | running | D11_chamfer_T05 | 12-09 01:34 |
+| sungpil2da | 2026 R1 | running | D10_chamfer_T00 | 12-09 01:31 |
 | uirim9-star | 2025 R2 | running | D20_round_T05 | 12-09 01:29 |
 | yuun28848-hub | 2025 R2 | running (no signal) | D19_round_T00 | 12-08 21:19 |
 
