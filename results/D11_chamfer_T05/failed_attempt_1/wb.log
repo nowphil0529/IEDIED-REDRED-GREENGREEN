@@ -1,0 +1,10 @@
+2026-12-08 23:43:08  start: case C:\cfdwork\ied-worker\work\D11_chamfer_T05\case, edge chamfer, level 1.0, 2 processes, ANSYS code 261
+2026-12-08 23:43:47  spaceclaim script done, scdocx exists: True
+2026-12-08 23:43:48  geometry ok
+2026-12-08 23:43:48  mesh: opening Meshing
+2026-12-08 23:44:38  mesh: Meshing open, sending the mesh script
+2026-12-08 23:45:02  mesh: script returned, wb_mesh.log exists: True
+2026-12-08 23:45:30  mesh ok, mesh_info.json exists: True
+2026-12-08 23:46:39  fl_wp1_setup.py: SendCommand raised Generic Command
+ (continuing, marker files decide)
+2026-12-08 23:47:00  setup journal done, setup_ok: True

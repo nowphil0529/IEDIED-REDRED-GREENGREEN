@@ -1,0 +1,30 @@
+{
+    "job":  "D11_chamfer_T05",
+    "worker":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "main_commit":  "f49c15c",
+    "started":  "2026-12-08T14:42:17Z",
+    "ended":  "2026-12-08T17:03:23Z",
+    "minutes":  141.02,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "edge":  "chamfer",
+                   "T_C":  5,
+                   "rho":  886.234,
+                   "mu":  0.0552784,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP1 chamfer 입구, 5 °C (ν 62.37 mm²/s, Re_D 200), 유량 39.1 mL/s 고정"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D11_chamfer_T05"
+}
