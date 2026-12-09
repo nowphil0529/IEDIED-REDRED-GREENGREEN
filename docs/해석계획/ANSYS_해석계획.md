@@ -164,7 +164,7 @@ powershell -ExecutionPolicy Bypass -File scripts\WP1_edges\run_wp1_job.ps1 -JobF
 | D03 | 샤프 | 10 | `D03_sharp_T10` | D09 | [x] seongbina02-jpg 12-08 316de61 |
 | D04 | 샤프 | 15 | `D04_sharp_T15` | D09 | [x] sungpil2da 12-08 51f189a |
 | D05 | 샤프 | 20 | `D05_sharp_T20` | D09 | [x] nowphil0529 12-08 5310b38 |
-| D06 | 샤프 | 25 | `D06_sharp_T25` | D09 | [ ] |
+| D06 | 샤프 | 25 | `D06_sharp_T25` | D09 | [x] 진동 3회 평균 (Cd 0.826, F 112.6 N, 변동 0.6~1.3 %) 12-09 8676905 |
 | D07 | 샤프 | 30 | `D07_sharp_T30` | D09 | [x] nowphil0529-2 12-08 9de8935 |
 | D08 | 샤프 | 35 | `D08_sharp_T35` | D09 | [x] nowphil0529 12-08 a581ba7 |
 | D10 | 챔퍼 | 0 | `D10_chamfer_T00` | D09 | [x] sungpil2da 12-09 7f4a4d1 |
