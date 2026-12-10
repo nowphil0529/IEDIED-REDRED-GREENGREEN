@@ -1,0 +1,2 @@
+edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes
+chamfer,40,118257,829.95,86111.65,0.88168,0.85369,97.812,86100.45,104921.00,converged,400,14.57
