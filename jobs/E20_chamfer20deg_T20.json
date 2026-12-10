@@ -1,10 +1,10 @@
 {
     "id":  "E20_chamfer20deg_T20",
-    "worker":  "seongbina02-jpg",
-    "computer":  "LAPTOP-HOQ2L9QL",
+    "worker":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
-    "started":  "2026-12-10T18:12:45Z",
-    "updated":  "2026-12-10T18:17:06Z"
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-10T19:06:36Z",
+    "updated":  "2026-12-10T19:06:37Z"
 }
