@@ -3,8 +3,8 @@
     "worker":  "yuun28848-hub",
     "computer":  "DESKTOP-P0QCH88",
     "ansys":  "2025 R2",
-    "stage":  "mesh",
-    "detail":  "Meshing",
+    "stage":  "finished-Failed",
+    "detail":  "실패: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)",
     "started":  "2026-12-10T17:37:20Z",
-    "updated":  "2026-12-10T17:38:59Z"
+    "updated":  "2026-12-10T17:43:19Z"
 }
