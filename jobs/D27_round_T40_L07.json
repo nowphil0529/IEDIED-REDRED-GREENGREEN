@@ -3,8 +3,8 @@
     "worker":  "seongbina02-jpg",
     "computer":  "LAPTOP-HOQ2L9QL",
     "ansys":  "2026 R1",
-    "stage":  "post",
-    "detail":  "saving results",
+    "stage":  "finished-Done",
+    "detail":  "Cd 0.8930, F 95.3 N, converged",
     "started":  "2026-12-10T13:03:46Z",
-    "updated":  "2026-12-10T13:12:12Z"
+    "updated":  "2026-12-10T13:12:42Z"
 }
