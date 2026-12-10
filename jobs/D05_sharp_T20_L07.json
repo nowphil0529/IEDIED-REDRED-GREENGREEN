@@ -3,8 +3,8 @@
     "worker":  "seongbina02-jpg",
     "computer":  "LAPTOP-HOQ2L9QL",
     "ansys":  "2026 R1",
-    "stage":  "solve",
-    "detail":  "starting Fluent",
-    "started":  "2026-12-10T12:20:57Z",
-    "updated":  "2026-12-10T12:27:39Z"
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-10T13:13:23Z",
+    "updated":  "2026-12-10T13:13:25Z"
 }
