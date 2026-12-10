@@ -1,0 +1,10 @@
+{
+    "id":  "E10_chamfer10deg_T20",
+    "worker":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "stage":  "start",
+    "detail":  "RunWB2 2026 R1",
+    "started":  "2026-12-10T17:54:26Z",
+    "updated":  "2026-12-10T17:54:28Z"
+}
