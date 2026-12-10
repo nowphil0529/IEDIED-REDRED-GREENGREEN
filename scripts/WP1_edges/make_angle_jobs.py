@@ -28,7 +28,7 @@ def angle_job(deg, T, pin=None, level=1.0):
         j["needs"]["est_minutes"] = 60
         j["needs"]["timeout_minutes"] = 240
         j["priority"] = 3
-    j["group"] = grp
+    j["group"] = grp if level == 1.0 else j["id"]      # grid check jobs: own group, so their failures never pause the angle
     j["params"]["chamfer_deg"] = deg
     j["params"]["note"] = "챔퍼 한쪽 %g°(깊이 0.4 mm), %d °C (ν %.2f mm²/s), 유량 39.1 mL/s 고정" % (deg, T, nu)
     if pin:
