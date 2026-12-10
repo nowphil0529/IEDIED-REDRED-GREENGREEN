@@ -63,11 +63,14 @@
                      ],
     "max_retries":  2,
     "added":  "2026-12-10T16:36:23Z",
-    "claim":  {
-                  "worker":  "nowphil0529-2",
-                  "ansys":  "2026 R1",
-                  "token":  "9ae81986201f",
-                  "started":  "2026-12-10T16:38:30Z",
-                  "heartbeat":  "2026-12-10T16:43:35Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529-2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-10T16:38:30Z",
+                         "ended":  "2026-12-10T16:48:13Z",
+                         "result":  "passed",
+                         "error":  ""
+                     }
+                 ]
 }
