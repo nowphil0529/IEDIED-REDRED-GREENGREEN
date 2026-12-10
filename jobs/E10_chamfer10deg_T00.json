@@ -3,8 +3,8 @@
     "worker":  "yuun28848-hub",
     "computer":  "DESKTOP-P0QCH88",
     "ansys":  "2025 R2",
-    "stage":  "start",
-    "detail":  "RunWB2 2025 R2",
+    "stage":  "error",
+    "detail":  "see wb.log",
     "started":  "2026-12-10T17:43:53Z",
-    "updated":  "2026-12-10T17:43:54Z"
+    "updated":  "2026-12-10T17:45:17Z"
 }
