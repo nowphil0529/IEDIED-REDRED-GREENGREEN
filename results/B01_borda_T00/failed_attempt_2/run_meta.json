@@ -1,0 +1,30 @@
+{
+    "job":  "B01_borda_T00",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "01ab87d",
+    "started":  "2026-12-10T19:01:13Z",
+    "ended":  "2026-12-10T19:06:21Z",
+    "minutes":  5.07,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "edge":  "borda",
+                   "T_C":  0,
+                   "rho":  889.341,
+                   "mu":  0.0726866,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "WP2 돌출(Borda) 입구, 0 °C: 관 D2/D2.4가 1 mm 튀어나옴, 구멍 길이 2 mm(L/d 1) 유지, 탭·뒷면 위치는 WP1과 같음. 유량 39.1 mL/s 고정 (D01_sharp_T00와 같은 오일 값)"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\B01_borda_T00"
+}

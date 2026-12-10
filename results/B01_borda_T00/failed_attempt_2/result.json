@@ -1,0 +1,13 @@
+{
+    "status":  "Failed",
+    "route":  "workbench",
+    "edge":  "borda",
+    "chamfer_deg":  null,
+    "T_C":  0,
+    "cells":  112796,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\B01_borda_T00\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "실패: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)"
+              ]
+}

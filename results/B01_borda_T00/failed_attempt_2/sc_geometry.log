@@ -1,0 +1,14 @@
+edge borda, chamfer half angle 45.0
+sketched 101 sides (0 arcs), expected faces 40
+bodies 1 faces 40 (expected 40)
+axis: 11 edges
+face-back: 3 edges
+inlet: 5 edges
+outlet: 5 edges
+plane_p1: 5 edges
+plane_p2: 5 edges
+tap-dn: 1 edges
+tap-up: 1 edges
+wall: 10 edges
+wall-orifice: 6 edges
+saved C:\cfdwork\ied-worker\work\B01_borda_T00\case\wp1_geom.scdocx
