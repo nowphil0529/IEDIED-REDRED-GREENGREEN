@@ -1,0 +1,36 @@
+faces 33 edges 85
+sizing ANN   n=  64 o_ooo_ooooo_ooo_o  bias=   5.125 edges=7
+sizing B1    n=  77 o_o_ooo_ooooo      bias=  19.855 edges=1
+sizing B1    n=  77 ooooo_ooo_o_o      bias=  19.855 edges=2
+sizing B2    n= 367 NoBias             bias=   1.000 edges=3
+sizing B3    n= 110 o_o_ooo_ooooo      bias=  50.097 edges=2
+sizing B3    n= 110 ooooo_ooo_o_o      bias=  50.097 edges=1
+sizing CH1   n=  56 o_o_ooo_ooooo      bias=  24.744 edges=2
+sizing CH1   n=  56 ooooo_ooo_o_o      bias=  24.744 edges=1
+sizing CH2   n=  34 NoBias             bias=   1.000 edges=3
+sizing CORE  n=  65 o_o_ooo_ooooo      bias=   6.268 edges=1
+sizing CORE  n=  65 ooooo_ooo_o_o      bias=   5.640 edges=5
+sizing CORE  n=  65 ooooo_ooo_o_o      bias=   6.268 edges=6
+sizing D1    n= 135 o_o_ooo_ooooo      bias= 124.790 edges=1
+sizing D1    n= 135 ooooo_ooo_o_o      bias= 124.790 edges=5
+sizing D2    n= 112 NoBias             bias=   1.000 edges=6
+sizing D3    n=  97 o_o_ooo_ooooo      bias=   2.000 edges=1
+sizing D3    n=  97 ooooo_ooo_o_o      bias=   2.000 edges=5
+sizing DA    n=  66 o_ooo_ooooo_ooo_o  bias=   5.477 edges=4
+sizing DC1   n=  81 o_o_ooo_ooooo      bias=  62.250 edges=3
+sizing DC1   n=  81 ooooo_ooo_o_o      bias=  62.250 edges=1
+sizing DC2   n=  31 NoBias             bias=   1.000 edges=4
+sizing DT    n=   7 NoBias             bias=   1.000 edges=4
+sizing ENT   n=  40 o_ooo_ooooo_ooo_o  bias=   2.783 edges=1
+sizing ENT   n=  40 o_ooo_ooooo_ooo_o  bias=   2.856 edges=1
+sizing HOLE  n=  82 o_ooo_ooooo_ooo_o  bias=   8.070 edges=2
+sizing S     n=   7 NoBias             bias=   1.000 edges=3
+sizing U1    n=  14 NoBias             bias=   1.000 edges=5
+sizing U2    n= 167 o_o_ooo_ooooo      bias=  49.851 edges=4
+sizing U2    n= 167 ooooo_ooo_o_o      bias=  49.851 edges=1
+mesh {'cells': 205938, 'ElementQuality': {'min': '0.0079995007903970513', 'max': '0.99999999999978051', 'avg': '0.3257031722874818'}, 'AspectRatio': {'min': '1', 'max': '250.01000000000002', 'avg': '24.705513806582406'}, 'edge': 'chamfer', 'level': 1.4, 'Skewness': {'min': '1.3057293693790966E-10', 'max': '0.1115068460435127', 'avg': '0.0010725402904081128'}, 'nodes': 207551}
+image mesh_full
+image mesh_orifice
+image mesh_edge
+image mesh_tap_dn
+image mesh_step

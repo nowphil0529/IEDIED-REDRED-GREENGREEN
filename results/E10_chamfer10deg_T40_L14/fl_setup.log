@@ -1,0 +1,25 @@
+case C:\cfdwork\ied-worker\work\E10_chamfer10deg_T40_L14\case
+params {'edge': 'chamfer', 'T_C': 40, 'rho': 864.3, 'mu': 0.012961, 'Q': 3.91e-05, 'level': 1.4, 'processors': 2, 'max_iterations': 5000, 'keep_images': True, 'note': 'Ã¨ÆÛ ÇÑÂÊ 10¡Æ(±íÀÌ 0.4 mm), 40 ¡ÆC (¥í 15.00 mm©÷/s), À¯·® 39.1 mL/s °íÁ¤', 'chamfer_deg': 10.0}
+OK  zones (before type change): {'velocity_inlet': ['inlet'], 'pressure_outlet': ['outlet'], 'axis': ['axis'], 'wall': ['face-back', 'tap-dn', 'tap-up', 'wall', 'wall-orifice'], 'interior': ['plane_p2', 'fff_fluid', 'plane_p1']}
+OK  zone type inlet -> velocity-inlet
+OK  zone type outlet -> pressure-outlet
+OK  zone type axis -> axis
+OK  zones (after): {'velocity_inlet': ['inlet'], 'pressure_outlet': ['outlet'], 'axis': ['axis'], 'wall': ['face-back', 'tap-dn', 'tap-up', 'wall', 'wall-orifice'], 'interior': ['plane_p2', 'fff_fluid', 'plane_p1']}
+OK  interior planes: ['plane_p2', 'fff_fluid', 'plane_p1']
+OK  axisymmetric steady pressure-based
+OK  gravity off
+OK  laminar
+OK  energy off
+OK  material oil: rho 864.3 mu 0.012961
+OK  cell zone material: oil
+OK  named expressions: ['A_ann', 'A_ori', 'Cd', 'F_damp', 'Q_oil', 'Re_D', 'dp_tap', 'm_in', 'm_out', 'mu_oil', 'p_1', 'p_2', 'p_back', 'p_dn', 'p_up', 'rho_oil']
+OK  inlet velocity 0.0311148 m/s
+OK  outlet 0 Pa
+OK  coupled
+OK  2nd order
+OK  residual criterion none (stop on dp_tap)
+OK  report definitions (dp plot / file)
+    initial x-velocity = 0.0311148 m/s
+OK  standard initialization
+named expressions: {'rho_oil': '864.3 [kg/m^3]', 'mu_oil': '0.012961 [Pa*s]', 'Q_oil': '3.91e-05 [m^3/s]', 'A_ori': 'PI*(0.001 [m])^2', 'A_ann': 'PI/4*((0.040 [m])^2-(0.0124 [m])^2)', 'p_up': "AreaAve(StaticPressure,['tap-up'])", 'p_dn': "AreaAve(StaticPressure,['tap-dn'])", 'p_back': "AreaAve(StaticPressure,['face-back'])", 'p_1': "AreaAve(StaticPressure,['plane_p1'])", 'p_2': "AreaAve(StaticPressure,['plane_p2'])", 'm_in': "MassFlow(['inlet'])", 'm_out': "MassFlow(['outlet'])", 'dp_tap': 'p_up - p_dn', 'Cd': 'Q_oil/(A_ori*sqrt(2*dp_tap/rho_oil))', 'F_damp': 'dp_tap*A_ann', 'Re_D': 'rho_oil*Q_oil/(PI*(0.002 [m])^2)*0.004 [m]/mu_oil'}
+setup done
