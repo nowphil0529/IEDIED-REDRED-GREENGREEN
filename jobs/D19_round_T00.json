@@ -1,5 +1,6 @@
 {
     "id":  "D19_round_T00",
+<<<<<<< HEAD
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
@@ -7,4 +8,13 @@
     "detail":  "Cd 0.7588, F 135.9 N, converged",
     "started":  "2026-12-08T15:43:53Z",
     "updated":  "2026-12-08T15:52:26Z"
+=======
+    "worker":  "yuun28848-hub",
+    "computer":  "DESKTOP-P0QCH88",
+    "ansys":  "2025 R2",
+    "stage":  "mesh",
+    "detail":  "Meshing",
+    "started":  "2026-12-08T12:19:45Z",
+    "updated":  "2026-12-08T12:21:57Z"
+>>>>>>> 1a136cb (Progress D19_round_T00: mesh Meshing)
 }
