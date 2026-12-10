@@ -1,0 +1,54 @@
+{
+    "job":  "E30_chamfer30deg_T20",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "88d05ab",
+    "started":  "2026-12-10T19:25:12Z",
+    "ended":  "2026-12-10T20:09:16Z",
+    "minutes":  44.01,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "chamfer",
+                   "T_C":  20,
+                   "rho":  876.873,
+                   "mu":  0.0272145,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "챔퍼 한쪽 30°(깊이 0.4 mm), 20 °C (ν 31.04 mm²/s), 유량 39.1 mL/s 고정",
+                   "chamfer_deg":  30.0
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  0.004949463942821728,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  94818.20712221689,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.8463195363458029,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\E30_chamfer30deg_T20"
+}
