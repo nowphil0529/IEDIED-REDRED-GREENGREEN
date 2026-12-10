@@ -3,8 +3,8 @@
     "worker":  "seongbina02-jpg",
     "computer":  "LAPTOP-HOQ2L9QL",
     "ansys":  "2026 R1",
-    "stage":  "geometry",
-    "detail":  "SpaceClaim",
+    "stage":  "mesh",
+    "detail":  "Meshing",
     "started":  "2026-12-10T12:46:25Z",
-    "updated":  "2026-12-10T12:47:02Z"
+    "updated":  "2026-12-10T12:48:07Z"
 }
