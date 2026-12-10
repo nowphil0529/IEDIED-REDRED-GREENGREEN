@@ -1,0 +1,2 @@
+edge,T_C,cells,Re_D,dp_tap_Pa,Cd,C,F_N,dp_back_Pa,dp_ch_Pa,state,iterations,minutes
+chamfer,40,52945,829.95,83616.31,0.89474,0.86633,94.978,83604.48,102367.71,oscillating,5000,35.71

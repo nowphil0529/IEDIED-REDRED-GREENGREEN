@@ -1,0 +1,39 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "chamfer",
+    "chamfer_deg":  20.0,
+    "T_C":  40,
+    "cells":  52945,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\E20_chamfer20deg_T40_L07\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "수렴 기준 미달(oscillating), 마지막 500회 dp 변동 0.051 % → 평균값 사용",
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  829.9518304127944,
+    "dp_tap_Pa":  83616.30951419157,
+    "Cd":  0.8947436925834731,
+    "C":  0.86633185512498,
+    "F_N":  94.97761200698336,
+    "fluent_Cd":  0.8946393104172211,
+    "fluent_F_N":  94.99977635216275,
+    "p_back_Pa":  -6.481178617295124,
+    "dp_back_Pa":  83604.47724596104,
+    "dp_ch_Pa":  102367.71385294288,
+    "F_ch_N":  116.27684915604357,
+    "u_out_min":  -0.08217205818,
+    "mass_imbalance_pct":  0.05205049496646578,
+    "continuity":  3.11353E-05,
+    "Re_ori":  1659.9036608255888,
+    "state":  "oscillating",
+    "dp_spread_last500_pct":  0.050553021934601025,
+    "iterations":  5000,
+    "minutes":  35.707925711666668,
+    "minutes_fluent":  30.82106010913849,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
