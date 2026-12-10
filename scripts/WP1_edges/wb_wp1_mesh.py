@@ -286,7 +286,7 @@ elif __name__ == "__main__":
     for k in ("RC", "RB", "RO", "L_O", "E", "T", "X0", "XP1", "XB", "XB1", "XB2", "XD1", "XP2", "X3", "RU", "RD", "LP", "RT"):
         assert abs(getattr(geo, k) - globals()[k]) < 1e-12, k
     level = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-    for edge, ang in (("sharp", 45.0), ("chamfer", 45.0), ("chamfer", 10.0), ("chamfer", 7.5), ("chamfer", 5.0), ("round", 45.0), ("borda", 45.0)):
+    for edge, ang in (("sharp", 45.0), ("chamfer", 45.0), ("chamfer", 20.0), ("chamfer", 10.0), ("chamfer", 7.5), ("chamfer", 5.0), ("round", 45.0), ("borda", 45.0)):
         ANG = geo.ANG = ang
         G = plan(edge, level)
         cells = 0

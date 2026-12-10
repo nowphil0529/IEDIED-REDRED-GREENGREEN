@@ -1,6 +1,6 @@
-"""Write the chamfer-angle sweep job files: chamfer half angle 5, 7.5, 10 deg (depth 0.4 mm fixed) x oil temperatures.
+"""Write the chamfer-angle sweep job files: chamfer half angle 5, 7.5, 10, 20 deg (depth 0.4 mm fixed) x oil temperatures.
 
-Usage: python make_angle_jobs.py [--out DIR] [--temps 0,20,40] [--check-temp 40 [--check-levels 0.7,1.4]] [--only-check] [--pin 5=NAME,7.5=NAME,10=NAME]
+Usage: python make_angle_jobs.py [--out DIR] [--temps 0,20,40] [--check-temp 40 [--check-levels 0.7,1.4]] [--only-check] [--pin 5=NAME,7.5=NAME,10=NAME] [--angles 20]
   -> jobs_src/WP1_chamfer_angle/E<NN>_chamfer<deg>deg_T<TT>.json   (mesh level 1.0, same as WP1)
   -> only with --check-temp: E<NN>_chamfer<deg>deg_T<TT>_L07.json / _L14.json (mesh levels 0.7 coarser, 1.4 finer: grid check).
      Rule: use the coarsest level whose F differs from the next finer level by 1 % or less. --only-check writes just these.
@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_jobs as mj
 
-ANGLES = {5.0: ("E05", "5"), 7.5: ("E07", "7p5"), 10.0: ("E10", "10")}
+ANGLES = {5.0: ("E05", "5"), 7.5: ("E07", "7p5"), 10.0: ("E10", "10"), 20.0: ("E20", "20")}
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "jobs_src", "WP1_chamfer_angle")
 
 
@@ -49,7 +49,8 @@ if __name__ == "__main__":
             k, v = kv.split("=")
             pins[float(k)] = v
     os.makedirs(OUT, exist_ok=True)
-    for deg in ANGLES:
+    only = [float(x) for x in a[a.index("--angles") + 1].split(",")] if "--angles" in a else list(ANGLES)
+    for deg in [d for d in ANGLES if d in only]:
         for T in ([] if "--only-check" in a else temps):
             j = angle_job(deg, T, pins.get(deg))
             with open(os.path.join(OUT, j["id"] + ".json"), "w", encoding="utf-8") as fh:
