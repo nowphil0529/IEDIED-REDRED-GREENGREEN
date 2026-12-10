@@ -9,7 +9,7 @@
     "cores":  8,
     "ram_gb":  15,
     "registered":  "2026-12-07T12:40:12Z",
-    "last_seen":  "2026-12-10T23:36:42Z",
-    "state":  "idle",
-    "job":  ""
+    "last_seen":  "2026-12-10T23:50:52Z",
+    "state":  "running",
+    "job":  "V5_sharp_pipe_T20"
 }
