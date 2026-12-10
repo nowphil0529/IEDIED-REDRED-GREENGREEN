@@ -1,7 +1,9 @@
 # Python Script, API Version = V261
 # SpaceClaim (run from Workbench by wp1_wb.wbjn): WP1 2D axisymmetric fluid surface, one edge shape.
 #   chamber D40 x 40 - bore D4 x 120 - orifice D2 x 2 - chamber D40 x 200 (mm), x = axis (flow), y = radius.
-#   Orifice front face at x = 0. Edge: sharp | chamfer (45 deg, 0.4) | round (R 0.4).
+#   Orifice front face at x = 0. Edge: sharp | chamfer (45 deg, 0.4) | round (R 0.4) | borda (re-entrant tube:
+#   the orifice tube D2/D2.4 sticks LP = 1 mm upstream; its lip is at x = 0, the plate front face at x = LP,
+#   so the hole stays 2 mm long (L/d 1) and the back face, tap-up and tap-dn are where they are for the other edges).
 # The surface is split into 4-sided faces so that every face takes a mapped (quad) mesh (wb_wp1_mesh.py).
 # Named selections (edges): inlet, outlet, axis, wall, wall-orifice, face-back, tap-up, tap-dn, plane_p1, plane_p2.
 # Input : <case>\sc_params.txt = "<edge>" ; case folder from C:\cfdwork\tmp\wp1_case.txt (written by run_wp1_job.ps1)
@@ -13,6 +15,7 @@ import math
 RC, RB, RO = 20.0, 2.0, 1.0
 L_UP, L_B, L_O, L_DN = 40.0, 120.0, 2.0, 200.0
 E = 0.4                     # chamfer depth / round radius
+LP, RT = 1.0, 1.2            # borda: protrusion length, tube outer radius (wall 0.2 mm)
 T = 0.04                    # tap strip length (tap-up on the bore wall, tap-dn on the back face)
 X0, XB, X3 = -(L_UP + L_B), -L_B, L_O + L_DN
 XP1, XP2 = X0 + 10.0, 102.0  # section planes for p1, p2 (interior edges)
@@ -30,6 +33,8 @@ def edge_heights(edge):
         return RO, 0.0
     if edge == "chamfer":
         return HC, 0.0
+    if edge == "borda":
+        return RO, 0.0
     return HC - E * math.sin(math.pi / 4), E - E * math.cos(math.pi / 4)
 
 
@@ -43,7 +48,7 @@ def faces(edge):
         a, b, c, d = (x0, r0), (x1, r0), (x1, r1), (x0, r1)
         out.append([("L", a, b), ("L", b, c), ("L", c, d), ("L", d, a)])
 
-    rows_b = [0.0, H, HC, RB] if rnd else [0.0, H, RB]          # bore rows (round: extra row H..HC)
+    rows_b = [0.0, H, HC, RB] if rnd else [0.0, H, RT, RB] if edge == "borda" else [0.0, H, RB]  # bore rows
     for x0, x1 in ((X0, XP1), (XP1, XB)):                       # upstream chamber
         rr = rows_b + [RU, RC]
         for r0, r1 in zip(rr[:-1], rr[1:]):
@@ -57,6 +62,12 @@ def faces(edge):
         rect(-T, 0.0, 0.0, RO)
         rect(-T, 0.0, RO, RB)
         xe = 0.0
+    elif edge == "borda":
+        for r0, r1 in zip(rows_b[:-1], rows_b[1:]):             # strip in front of the lip
+            rect(-T, 0.0, r0, r1)
+        rect(0.0, LP, 0.0, RO)                                  # inside the protruding tube
+        rect(0.0, LP, RT, RB)                                   # dead-end pocket around the tube
+        xe = LP
     elif edge == "chamfer":
         rect(-T, 0.0, 0.0, HC)
         rect(-T, 0.0, HC, RB)

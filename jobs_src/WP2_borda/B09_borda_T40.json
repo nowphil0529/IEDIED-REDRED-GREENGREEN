@@ -1,0 +1,65 @@
+{
+    "id": "B09_borda_T40",
+    "group": "borda",
+    "priority": 2,
+    "script": "scripts/WP1_edges/run_wp1_job.ps1",
+    "params": {
+        "edge": "borda",
+        "T_C": 40,
+        "rho": 864.3,
+        "mu": 0.012961,
+        "Q": 3.91e-05,
+        "level": 1.0,
+        "processors": 2,
+        "max_iterations": 5000,
+        "keep_images": true,
+        "note": "WP2 돌출(Borda) 입구, 40 °C: 관 D2/D2.4가 1 mm 튀어나옴, 구멍 길이 2 mm(L/d 1) 유지, 탭·뒷면 위치는 WP1과 같음. 유량 39.1 mL/s 고정 (D09_sharp_T40와 같은 오일 값)"
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 6,
+        "est_minutes": 30,
+        "timeout_minutes": 150
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md",
+        "iterations.csv",
+        "residuals.csv",
+        "axis.csv",
+        "walls.csv"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "mass_imbalance_pct",
+            "min": -0.1,
+            "max": 0.1
+        },
+        {
+            "key": "dp_tap_Pa",
+            "min": 1000
+        },
+        {
+            "key": "Cd",
+            "min": 0.3,
+            "max": 1.2
+        }
+    ],
+    "summary_keys": [
+        "edge",
+        "T_C",
+        "Cd",
+        "F_N",
+        "Re_D",
+        "minutes"
+    ],
+    "max_retries": 2
+}

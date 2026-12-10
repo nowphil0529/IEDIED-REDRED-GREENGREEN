@@ -11,6 +11,7 @@ import math
 # geometry (mm): must match sc_wp1_geometry.py (checked by the __main__ test below)
 RC, RB, RO = 20.0, 2.0, 1.0
 L_O, E, T = 2.0, 0.4, 0.04
+LP, RT = 1.0, 1.2
 X0, XP1, XB, XB1, XB2 = -160.0, -150.0, -120.0, -113.0, -8.0
 XD1, XP2, X3 = 22.0, 102.0, 202.0
 RU, RD = 8.0, 9.0
@@ -23,6 +24,8 @@ def edge_heights(edge):
         return RO, 0.0
     if edge == "chamfer":
         return HC, 0.0
+    if edge == "borda":
+        return RO, 0.0
     return HC - E * math.sin(math.pi / 4), E - E * math.cos(math.pi / 4)
 
 
@@ -47,7 +50,7 @@ def plan(edge, level):
     f = 1.0 / level
     h0, q = 0.008 * f, 1.0 + 0.08 * f
     H, XM = edge_heights(edge)
-    xe = 0.0 if edge == "sharp" else E
+    xe = 0.0 if edge == "sharp" else LP if edge == "borda" else E
     g = {}
     g["U1"] = (max(1, int(round((XP1 - X0) / (1.0 * f)))), "uni", None, None)
     g["U2"] = (n_graded(XB - XP1, 0.02 * f, 1.0 * f), "one", 0.02 * f, "hi")
@@ -55,7 +58,9 @@ def plan(edge, level):
     g["B2"] = (int(round((XB2 - XB1) / (0.4 * f))), "uni", None, None)
     g["B3"] = (n_graded(-T - XB2, h0, 0.4 * f), "one", h0, "hi")
     g["S"] = (int(round(20 * level)) if edge == "round" else max(1, int(round(T / h0))), "uni", None, None)
-    if edge != "sharp":
+    if edge == "borda":
+        g["ENT"] = (n_two_sided(LP, h0, 0.05 * f, q), "two", h0, None)
+    elif edge != "sharp":
         g["ENT"] = (n_two_sided(E - XM, h0, 0.05 * f, q), "two", h0, None)
     g["HOLE"] = (n_two_sided(L_O - xe, h0, 0.05 * f, q), "two", h0, None)
     g["D1"] = (n_graded(XD1 - L_O, h0, 1.0 * f), "one", h0, "lo")
@@ -65,6 +70,9 @@ def plan(edge, level):
     if edge == "round":
         g["ANN1"] = (n_two_sided(HC - H, h0, 0.05 * f, q), "two", h0, None)
         g["ANN2"] = (n_two_sided(RB - HC, h0, 0.05 * f, q), "two", h0, None)
+    elif edge == "borda":
+        g["LIP"] = (n_two_sided(RT - RO, h0, 0.05 * f, q), "two", h0, None)
+        g["PK"] = (n_two_sided(RB - RT, h0, 0.05 * f, q), "two", h0, None)
     else:
         g["ANN"] = (n_two_sided(RB - H, h0, 0.05 * f, q), "two", h0, None)
     g["CH1"] = (n_graded(RU - RB, 0.02 * f, 0.5 * f), "one", 0.02 * f, "lo")
@@ -79,7 +87,7 @@ def plan(edge, level):
 def group_of(p, q, edge):
     """Group name of the edge with end points p, q (mm)."""
     H, XM = edge_heights(edge)
-    xe = 0.0 if edge == "sharp" else E
+    xe = 0.0 if edge == "sharp" else LP if edge == "borda" else E
     (x1, y1), (x2, y2) = p, q
     xa, xb, ya, yb = min(x1, x2), max(x1, x2), min(y1, y2), max(y1, y2)
 
@@ -89,7 +97,12 @@ def group_of(p, q, edge):
     if near(x1, x2):                                            # radial edge -> row
         rows = [("CORE", 0.0, H), ("CORE", 0.0, RO), ("CH1", RB, RU), ("CH2", RU, RC), ("DA", RO, RB),
                 ("DT", RB, RB + T), ("DC1", RB + T, RD), ("DC2", RD, RC)]
-        rows += [("ANN1", H, HC), ("ANN2", HC, RB)] if edge == "round" else [("ANN", H, RB)]
+        if edge == "round":
+            rows += [("ANN1", H, HC), ("ANN2", HC, RB)]
+        elif edge == "borda":
+            rows += [("LIP", RO, RT), ("PK", RT, RB)]
+        else:
+            rows += [("ANN", H, RB)]
         for name, a, b in rows:
             if near(ya, a) and near(yb, b):
                 return name
@@ -97,7 +110,9 @@ def group_of(p, q, edge):
     if near(y1, y2):                                            # axial edge -> column
         cols = [("U1", X0, XP1), ("U2", XP1, XB), ("B1", XB, XB1), ("B2", XB1, XB2), ("B3", XB2, -T),
                 ("HOLE", xe, L_O), ("D1", L_O, XD1), ("D2", XD1, XP2), ("D3", XP2, X3)]
-        if edge != "sharp":
+        if edge == "borda":
+            cols.append(("ENT", 0.0, LP))
+        elif edge != "sharp":
             cols.append(("ENT", 0.0 if edge == "chamfer" else XM, E))
         for name, a, b in cols:
             if near(xa, a) and near(xb, b):
@@ -260,10 +275,10 @@ elif __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("geo", os.path.join(here, "sc_wp1_geometry.py"))
     geo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(geo)
-    for k in ("RC", "RB", "RO", "L_O", "E", "T", "X0", "XP1", "XB", "XB1", "XB2", "XD1", "XP2", "X3", "RU", "RD"):
+    for k in ("RC", "RB", "RO", "L_O", "E", "T", "X0", "XP1", "XB", "XB1", "XB2", "XD1", "XP2", "X3", "RU", "RD", "LP", "RT"):
         assert abs(getattr(geo, k) - globals()[k]) < 1e-12, k
     level = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-    for edge in ("sharp", "chamfer", "round"):
+    for edge in ("sharp", "chamfer", "round", "borda"):
         G = plan(edge, level)
         cells = 0
         for fc in geo.faces(edge):
