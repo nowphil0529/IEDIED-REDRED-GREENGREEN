@@ -1,25 +1,24 @@
 # Queue status
 
-Updated 2026-12-11 04:01 by nowphil0529 (times are local).
+Updated 2026-12-11 04:06 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 14 | 2 | 41 | 3 | 0 |
+| 15 | 1 | 41 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| B01_borda_T00 | nowphil0529 | 2026 R1 | 12-11 04:01 | 12-11 04:01 |
-| E20_chamfer20deg_T40 | nowphil0529-2 | 2026 R1 | 12-11 03:17 | 12-11 03:58 |
+| E20_chamfer20deg_T40 | nowphil0529-2 | 2026 R1 | 12-11 03:17 | 12-11 04:03 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | running | E20_chamfer20deg_T40 | 12-11 03:58 |
-| nowphil0529 | 2026 R1 | running | B01_borda_T00 | 12-11 04:01 |
+| nowphil0529-2 | 2026 R1 | running | E20_chamfer20deg_T40 | 12-11 04:03 |
+| nowphil0529 | 2026 R1 | idle |  | 12-11 04:06 |
 | seongbina02-jpg | 2026 R1 | running | E20_chamfer20deg_T20 | 12-11 03:17 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
 | uirim9-star | 2025 R2 | idle (no signal) |  | 12-09 23:10 |
@@ -27,5 +26,6 @@ Updated 2026-12-11 04:01 by nowphil0529 (times are local).
 
 ## Paused groups (2 failures in a row)
 
+- borda
 - D05_sharp_T20_L07
 - wp1
