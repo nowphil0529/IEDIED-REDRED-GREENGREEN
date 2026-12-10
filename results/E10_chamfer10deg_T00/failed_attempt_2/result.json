@@ -1,0 +1,15 @@
+{
+    "status":  "Failed",
+    "route":  "workbench",
+    "edge":  "chamfer",
+    "chamfer_deg":  10.0,
+    "T_C":  0,
+    "cells":  {
+
+              },
+    "ansys":  "2025 R2",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\E10_chamfer10deg_T00\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "실패: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)"
+              ]
+}

@@ -1,0 +1,4 @@
+2026-12-11 02:20:19  Mechanical language: lang=en-us
+2026-12-11 02:20:19  RunWB2 (2025 R2): edge chamfer, T 0 C, limit 140 min
+2026-12-11 02:22:54  Workbench finished in 2.6 min
+2026-12-11 02:22:54  FAILED: no mesh (see wb.log, sc_geometry.log, wb_mesh.log)
