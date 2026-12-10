@@ -23,7 +23,7 @@ Updated 2026-12-11 02:24 by yuun28848-hub (times are local).
 | seongbina02-jpg | 2026 R1 | idle |  | 12-11 02:19 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
 | uirim9-star | 2025 R2 | idle (no signal) |  | 12-09 23:10 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-11 02:24 |
+| yuun28848-hub | 2025 R2 | stopped |  | 12-11 02:24 |
 
 ## Paused groups (2 failures in a row)
 
