@@ -3,8 +3,8 @@
     "worker":  "seongbina02-jpg",
     "computer":  "LAPTOP-HOQ2L9QL",
     "ansys":  "2026 R1",
-    "stage":  "setup",
-    "detail":  "Fluent setup",
+    "stage":  "solve",
+    "detail":  "starting Fluent",
     "started":  "2026-12-10T15:20:06Z",
-    "updated":  "2026-12-10T15:23:23Z"
+    "updated":  "2026-12-10T15:24:58Z"
 }
