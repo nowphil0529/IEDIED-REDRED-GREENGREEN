@@ -19,11 +19,14 @@
     "needs":  {
                   "ansys":  true,
                   "ansys_versions":  [
-                                         "2026 R1"
+                                         "2025 R2"
                                      ],
                   "ram_gb":  6,
                   "est_minutes":  30,
-                  "timeout_minutes":  150
+                  "timeout_minutes":  150,
+                  "workers":  [
+                                  "yuun28848-hub"
+                              ]
               },
     "outputs":  [
                     "result.json",
