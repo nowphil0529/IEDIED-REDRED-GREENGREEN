@@ -63,5 +63,12 @@
                          "minutes"
                      ],
     "max_retries":  2,
-    "added":  "2026-12-10T17:10:53Z"
+    "added":  "2026-12-10T17:10:53Z",
+    "claim":  {
+                  "worker":  "seongbina02-jpg",
+                  "ansys":  "2026 R1",
+                  "token":  "f102f5d240c7",
+                  "started":  "2026-12-10T17:54:18Z",
+                  "heartbeat":  "2026-12-10T17:54:18Z"
+              }
 }
