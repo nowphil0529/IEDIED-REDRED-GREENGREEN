@@ -67,11 +67,14 @@
                      ],
     "max_retries":  2,
     "added":  "2026-12-10T17:10:53Z",
-    "claim":  {
-                  "worker":  "yuun28848-hub",
-                  "ansys":  "2025 R2",
-                  "token":  "dfa39576d33d",
-                  "started":  "2026-12-10T17:15:27Z",
-                  "heartbeat":  "2026-12-10T17:15:27Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "yuun28848-hub",
+                         "ansys":  "2025 R2",
+                         "started":  "2026-12-10T17:15:27Z",
+                         "ended":  "2026-12-10T17:20:09Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
