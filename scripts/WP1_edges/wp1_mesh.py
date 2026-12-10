@@ -1,6 +1,6 @@
 r"""WP1 mesh: chamber - bore - orifice - chamber, 2D axisymmetric, multi-block structured quads (pure Python).
 
-Usage: python wp1_mesh.py <out.msh> [--edge sharp|chamfer|round] [--level 1.0] [--png mesh.png]
+Usage: python wp1_mesh.py <out.msh> [--edge sharp|chamfer|round] [--angle 45] [--level 1.0] [--png mesh.png]
   Damper scale (mm, written in metres). x = axis (flow direction), y = radius. Orifice front face at x = 0.
   Geometry and names: docs/WP1_형상/README.md.
 
@@ -20,6 +20,7 @@ import sys
 RC, RB, RO = 20.0, 2.0, 1.0              # chamber, bore, orifice radius
 L_UP, L_B, L_O, L_DN = 40.0, 120.0, 2.0, 200.0
 E = 0.4                                  # chamfer depth / round radius (0.2 d)
+ANG = 45.0                               # chamfer half angle (deg), set by --angle
 T = 0.04                                 # tap strip length (V0: 0.5 mm at 12.5x scale)
 X0, XB, X3 = -(L_UP + L_B), -L_B, L_O + L_DN
 XP1, XP2 = X0 + 10.0, 102.0              # section planes for p1, p2
@@ -69,10 +70,12 @@ def build(edge, level):
     f = 1.0 / level
     h0 = 0.008 * f            # first cell at the orifice faces, edges and tap walls (V0 medium 0.1 mm / 12.5)
     q = 1.0 + 0.08 * f        # growth ratio
-    HC = RO + E                                 # edge start height on the front face (chamfer / round)
+    HC = RO + E                                 # edge start height on the front face (round)
+    ang = math.radians(ANG)
     if edge == "sharp":
         H, XM = RO, 0.0
     elif edge == "chamfer":
+        HC = RO + E * math.tan(ang)
         H, XM = HC, 0.0
     else:   # round: core / annulus line meets the arc at its 45-degree point M = (XM, H); centre (E, HC)
         H, XM = HC - E * math.sin(math.pi / 4), E - E * math.cos(math.pi / 4)
@@ -126,7 +129,7 @@ def build(edge, level):
         if edge == "chamfer":
             xe_ = xa["ent"]
             u = [(x - xe_[0]) / (xe_[-1] - xe_[0]) for x in xe_]
-            blocks.append(([(x, 0.0) for x in xe_], [(E * t, H - E * t) for t in u],
+            blocks.append(([(x, 0.0) for x in xe_], [(E * t, H - E * math.tan(ang) * t) for t in u],
                            [(0.0, r) for r in ra["core"]], [(E, r) for r in ra["hole"]]))
     else:
         # Round: the arc leaves (0, HC) vertically (smooth with the front face), so no block corner may sit there.
@@ -316,12 +319,13 @@ if __name__ == "__main__":
     out = a[0]
     edge = a[a.index("--edge") + 1] if "--edge" in a else "sharp"
     level = float(a[a.index("--level") + 1]) if "--level" in a else 1.0
+    ANG = float(a[a.index("--angle") + 1]) if "--angle" in a else 45.0
     if edge not in ("sharp", "chamfer", "round"):
         raise SystemExit("edge must be sharp, chamfer or round")
     blocks = build(edge, level)
     nodes, cells = assemble(blocks)
     fz = write_msh(out, nodes, cells, edge)
-    info = dict(edge=edge, level=level, cells=len(cells), nodes=len(nodes), faces=fz)
+    info = dict(edge=edge, angle=ANG, level=level, cells=len(cells), nodes=len(nodes), faces=fz)
     info.update(quality(nodes, cells))
     if "--png" in a:
         plot(a[a.index("--png") + 1], nodes, cells, edge)

@@ -147,6 +147,8 @@ function Select-Job {
         if (@($deps | Where-Object { $finished -notcontains $_ }).Count) { continue }
         $needs = Get-Prop $j 'needs' ([pscustomobject]@{})
         if ((Get-Prop $needs 'ram_gb' 0) -gt $cfg.ram_gb) { continue }
+        $only = @(Get-Prop $needs 'workers' @())                                    # optional: only these worker names may claim the job
+        if ($only.Count -and $only -notcontains $Me) { continue }
         if (Get-Prop $needs 'ansys' $false) {
             if (-not $cfg.ansys_code -or $foreignAnsys) { continue }
             $vers = @(Get-Prop $needs 'ansys_versions' @())

@@ -60,7 +60,8 @@ try:
     sc = open(os.path.join(SCR, "sc_wp1_geometry.py")).read().replace("API Version = V261", "API Version = V" + CODE)
     sc_path = os.path.join(CASE, "sc_wp1_geometry.py")
     open(sc_path, "w").write(sc)
-    open(os.path.join(CASE, "sc_params.txt"), "w").write(EDGE)
+    ANG = float(P.get("chamfer_deg", 45.0))
+    open(os.path.join(CASE, "sc_params.txt"), "w").write("%s %r" % (EDGE, ANG))
     geo_sys = GetTemplate(TemplateName="Geometry").CreateSystem()
     Save(FilePath=PROJ, Overwrite=True)
     g0 = geo_sys.GetContainer(ComponentName="Geometry")
@@ -84,7 +85,7 @@ try:
 
     # ---- mesh
     meshpy = open(os.path.join(SCR, "wb_wp1_mesh.py")).read()
-    head = 'CASE = r"%s"\nEDGE = "%s"\nLEVEL = %r\nSHOTS = %s\n' % (CASE, EDGE, LEVEL, bool(P.get("keep_images", False)))
+    head = 'CASE = r"%s"\nEDGE = "%s"\nLEVEL = %r\nSHOTS = %s\nANG = %r\n' % (CASE, EDGE, LEVEL, bool(P.get("keep_images", False)), ANG)
     m = sys1.GetContainer(ComponentName="Mesh")
     w("mesh: opening Meshing")
     m.Edit(Interactive=False)

@@ -24,7 +24,13 @@ XB1, XB2 = XB + 7.0, -8.0    # bore: graded 0.02 -> 0.4 | uniform 0.4 | graded 0
 XD1 = L_O + 20.0             # downstream: graded h0 -> 1.0 | uniform 1.0 (to XP2) | graded 1.0 -> 2.0
 RU = 8.0                     # upstream chamber: graded 0.02 -> 0.5 (RB..RU) | uniform 0.5
 RD = 9.0                     # downstream chamber: graded h0 -> 0.5 (RB+T..RD) | uniform 0.5
-HC = RO + E                  # edge start height on the front face (chamfer / round)
+HC = RO + E                  # edge start height on the front face (round; chamfer: see hc())
+ANG = 45.0                   # chamfer half angle (deg) between the bore wall line and the chamfer face; depth E fixed
+
+
+def hc(edge):
+    """Edge start height on the front face: chamfer = RO + E tan(ANG), round = RO + E."""
+    return RO + E * math.tan(math.radians(ANG)) if edge == "chamfer" else HC
 
 
 def edge_heights(edge):
@@ -32,7 +38,7 @@ def edge_heights(edge):
     if edge == "sharp":
         return RO, 0.0
     if edge == "chamfer":
-        return HC, 0.0
+        return hc(edge), 0.0
     if edge == "borda":
         return RO, 0.0
     return HC - E * math.sin(math.pi / 4), E - E * math.cos(math.pi / 4)
@@ -41,6 +47,7 @@ def edge_heights(edge):
 def faces(edge):
     """List of faces; each face = 4 sides, side = ("L", p, q) line or ("A", centre, p, q) arc (counter-clockwise p->q)."""
     H, XM = edge_heights(edge)
+    HC = hc(edge)
     rnd = edge == "round"
     out = []
 
@@ -156,7 +163,10 @@ if IN_SC:
     import traceback
     CASE = open(r"C:\cfdwork\tmp\wp1_case.txt").read().strip()
     LOG = os.path.join(CASE, "sc_geometry.log")
-    EDGE = open(os.path.join(CASE, "sc_params.txt")).read().strip()
+    _tok = open(os.path.join(CASE, "sc_params.txt")).read().split()
+    EDGE = _tok[0]
+    if len(_tok) > 1:
+        ANG = float(_tok[1])
     OUT = os.path.join(CASE, "wp1_geom.scdocx")
 
     def log(m):
@@ -168,7 +178,7 @@ if IN_SC:
         return Point.Create(MM(p[0]), MM(p[1]), MM(0))  # noqa: F821
 
     try:
-        log("edge %s" % EDGE)
+        log("edge %s, chamfer half angle %s" % (EDGE, ANG))
         ClearAll()                                                      # noqa: F821
         ViewHelper.SetSketchPlane(Plane.PlaneXY)                        # noqa: F821
         fl = faces(EDGE)
@@ -220,6 +230,8 @@ elif __name__ == "__main__":
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     edge = sys.argv[1] if len(sys.argv) > 1 else "round"
+    if len(sys.argv) > 3:
+        ANG = float(sys.argv[3])
     fl = faces(edge)
     sides = unique_sides(fl)
     print(edge, "faces", len(fl), "sides", len(sides))

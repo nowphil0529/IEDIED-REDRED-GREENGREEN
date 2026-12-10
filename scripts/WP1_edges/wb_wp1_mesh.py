@@ -17,13 +17,21 @@ XD1, XP2, X3 = 22.0, 102.0, 202.0
 RU, RD = 8.0, 9.0
 HC = RO + E
 TOL = 1e-4
+try:
+    ANG                                                         # set by wp1_wb.wbjn (job param chamfer_deg)
+except NameError:
+    ANG = 45.0
+
+
+def hc(edge):
+    return RO + E * math.tan(math.radians(ANG)) if edge == "chamfer" else HC
 
 
 def edge_heights(edge):
     if edge == "sharp":
         return RO, 0.0
     if edge == "chamfer":
-        return HC, 0.0
+        return hc(edge), 0.0
     if edge == "borda":
         return RO, 0.0
     return HC - E * math.sin(math.pi / 4), E - E * math.cos(math.pi / 4)
@@ -278,7 +286,8 @@ elif __name__ == "__main__":
     for k in ("RC", "RB", "RO", "L_O", "E", "T", "X0", "XP1", "XB", "XB1", "XB2", "XD1", "XP2", "X3", "RU", "RD", "LP", "RT"):
         assert abs(getattr(geo, k) - globals()[k]) < 1e-12, k
     level = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-    for edge in ("sharp", "chamfer", "round", "borda"):
+    for edge, ang in (("sharp", 45.0), ("chamfer", 45.0), ("chamfer", 10.0), ("chamfer", 7.5), ("chamfer", 5.0), ("round", 45.0), ("borda", 45.0)):
+        ANG = geo.ANG = ang
         G = plan(edge, level)
         cells = 0
         for fc in geo.faces(edge):
@@ -287,4 +296,4 @@ elif __name__ == "__main__":
             n = [G[x][0] for x in names]
             assert n[0] == n[2] and n[1] == n[3], (edge, names, n)
             cells += n[0] * n[1]
-        print("%-7s cells %6d  " % (edge, cells) + "  ".join("%s %d" % (k, v[0]) for k, v in G.items()))
+        print("%-7s %4.1f deg cells %6d  " % (edge, ang, cells) + "  ".join("%s %d" % (k, v[0]) for k, v in G.items()))
