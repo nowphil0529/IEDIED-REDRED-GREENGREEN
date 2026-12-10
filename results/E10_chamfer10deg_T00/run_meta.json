@@ -1,0 +1,54 @@
+{
+    "job":  "E10_chamfer10deg_T00",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "8b34bd7",
+    "started":  "2026-12-10T17:41:48Z",
+    "ended":  "2026-12-10T17:54:44Z",
+    "minutes":  12.89,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "chamfer",
+                   "T_C":  0,
+                   "rho":  889.341,
+                   "mu":  0.0726866,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "챔퍼 한쪽 10°(깊이 0.4 mm), 0 °C (ν 81.73 mm²/s), 유량 39.1 mL/s 고정",
+                   "chamfer_deg":  10.0
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -7.32622502062058E-05,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  121497.36934130006,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.752943878400585,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\E10_chamfer10deg_T00"
+}
