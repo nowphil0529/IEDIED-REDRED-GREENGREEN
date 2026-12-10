@@ -1,25 +1,24 @@
 # Queue status
 
-Updated 2026-12-11 05:37 by nowphil0529 (times are local).
+Updated 2026-12-11 05:45 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 6 | 2 | 49 | 3 | 0 |
+| 6 | 1 | 50 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| E05_chamfer5deg_T40_L07 | nowphil0529-2 | 2026 R1 | 12-11 05:37 | 12-11 05:37 |
-| E05_chamfer5deg_T40_L14 | nowphil0529 | 2026 R1 | 12-11 05:37 | 12-11 05:37 |
+| E05_chamfer5deg_T40_L14 | nowphil0529 | 2026 R1 | 12-11 05:37 | 12-11 05:42 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | running | E05_chamfer5deg_T40_L07 | 12-11 05:37 |
-| nowphil0529 | 2026 R1 | running | E05_chamfer5deg_T40_L14 | 12-11 05:37 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-11 05:45 |
+| nowphil0529 | 2026 R1 | running | E05_chamfer5deg_T40_L14 | 12-11 05:42 |
 | seongbina02-jpg | 2026 R1 | running (no signal) | E20_chamfer20deg_T20 | 12-11 03:17 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
 | uirim9-star | 2025 R2 | idle (no signal) |  | 12-09 23:10 |
