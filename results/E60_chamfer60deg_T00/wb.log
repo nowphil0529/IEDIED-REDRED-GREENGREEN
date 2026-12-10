@@ -1,0 +1,16 @@
+2026-12-11 05:10:13  start: case C:\cfdwork\ied-worker\work\E60_chamfer60deg_T00\case, edge chamfer, level 1.0, 2 processes, ANSYS code 261
+2026-12-11 05:10:43  spaceclaim script done, scdocx exists: True
+2026-12-11 05:10:45  geometry ok
+2026-12-11 05:10:45  mesh: opening Meshing
+2026-12-11 05:11:20  mesh: Meshing open, sending the mesh script
+2026-12-11 05:11:40  mesh: script returned, wb_mesh.log exists: True
+2026-12-11 05:12:02  mesh ok, mesh_info.json exists: True
+2026-12-11 05:12:51  fl_wp1_setup.py: SendCommand raised Generic Command
+ (continuing, marker files decide)
+2026-12-11 05:13:09  setup journal done, setup_ok: True
+2026-12-11 05:20:07  solve journal done, solve_done: True
+2026-12-11 05:20:23  parameter P1 dp_tap = 119414.76 [Pa]
+2026-12-11 05:20:23  parameter P2 Cd = 0.75948122
+2026-12-11 05:20:23  parameter P3 F_damp = 135.64015 [N]
+2026-12-11 05:20:23  parameter P4 Re_D = 152.27929
+2026-12-11 05:20:23  saved project C:/cfdwork/ied-worker/work/E60_chamfer60deg_T00/case/wb/wp1.wbpj
