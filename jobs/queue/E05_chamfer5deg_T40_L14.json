@@ -23,10 +23,7 @@
                                      ],
                   "ram_gb":  6,
                   "est_minutes":  60,
-                  "timeout_minutes":  240,
-                  "workers":  [
-                                  "nowphil0529-2"
-                              ]
+                  "timeout_minutes":  240
               },
     "outputs":  [
                     "result.json",
