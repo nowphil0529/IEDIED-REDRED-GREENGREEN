@@ -1,5 +1,7 @@
 # Ansys Meshing (Mechanical Python), sent from Workbench by wp1_wb.wbjn, which prepends
-#   CASE = r"<case folder>"   EDGE = "<sharp|chamfer|round>"   LEVEL = <1.0>   SHOTS = True/False
+#   CASE = r"<case folder>"   EDGE = "<sharp|chamfer|round>"   LEVEL = <1.0>   SHOTS = True/False   ANG   DOWN
+# DOWN = "pipe" (V5): downstream D4 pipe. Columns: DS tap strip (h0 cells), D1 graded h0 -> 0.2 mm, D2 uniform 0.2 mm,
+#   D3 graded 0.2 -> 2.0 mm; rows CORE (0..RO) and DA (RO..RB) only.
 # 2D axisymmetric WP1 surface (sc_wp1_geometry.py): every face is 4-sided -> mapped quads, edge sizings with
 # number of divisions + geometric bias. All edges of one axial column (or radial row) get the same division count,
 # so opposite sides of every face match. Sizes follow wp1_mesh.py / V0: first cell h0 = 0.008 mm (/ LEVEL) at the
@@ -21,6 +23,10 @@ try:
     ANG                                                         # set by wp1_wb.wbjn (job param chamfer_deg)
 except NameError:
     ANG = 45.0
+try:
+    DOWN                                                        # set by wp1_wb.wbjn (job param downstream)
+except NameError:
+    DOWN = "chamber"
 
 
 def hc(edge):
@@ -71,9 +77,15 @@ def plan(edge, level):
     elif edge != "sharp":
         g["ENT"] = (n_two_sided(E - XM, h0, 0.05 * f, q), "two", h0, None)
     g["HOLE"] = (n_two_sided(L_O - xe, h0, 0.05 * f, q), "two", h0, None)
-    g["D1"] = (n_graded(XD1 - L_O, h0, 1.0 * f), "one", h0, "lo")
-    g["D2"] = (int(round((XP2 - XD1) / (1.0 * f))), "uni", None, None)
-    g["D3"] = (n_graded(X3 - XP2, 1.0 * f, 2.0 * f), "one", 1.0 * f, "lo")
+    if DOWN == "pipe":
+        g["DS"] = (max(1, int(round(T / h0))), "uni", None, None)
+        g["D1"] = (n_graded(XD1 - L_O - T, h0, 0.2 * f), "one", h0, "lo")
+        g["D2"] = (int(round((XP2 - XD1) / (0.2 * f))), "uni", None, None)
+        g["D3"] = (n_graded(X3 - XP2, 0.2 * f, 2.0 * f), "one", 0.2 * f, "lo")
+    else:
+        g["D1"] = (n_graded(XD1 - L_O, h0, 1.0 * f), "one", h0, "lo")
+        g["D2"] = (int(round((XP2 - XD1) / (1.0 * f))), "uni", None, None)
+        g["D3"] = (n_graded(X3 - XP2, 1.0 * f, 2.0 * f), "one", 1.0 * f, "lo")
     g["CORE"] = (n_graded(H, h0, 0.05 * f), "one", h0, "hi")
     if edge == "round":
         g["ANN1"] = (n_two_sided(HC - H, h0, 0.05 * f, q), "two", h0, None)
@@ -117,7 +129,8 @@ def group_of(p, q, edge):
         return None
     if near(y1, y2):                                            # axial edge -> column
         cols = [("U1", X0, XP1), ("U2", XP1, XB), ("B1", XB, XB1), ("B2", XB1, XB2), ("B3", XB2, -T),
-                ("HOLE", xe, L_O), ("D1", L_O, XD1), ("D2", XD1, XP2), ("D3", XP2, X3)]
+                ("HOLE", xe, L_O), ("D2", XD1, XP2), ("D3", XP2, X3)]
+        cols += [("DS", L_O, L_O + T), ("D1", L_O + T, XD1)] if DOWN == "pipe" else [("D1", L_O, XD1)]
         if edge == "borda":
             cols.append(("ENT", 0.0, LP))
         elif edge != "sharp":
@@ -224,7 +237,7 @@ if IN_MECH:
             log("sizing %-5s n=%4d %-18s bias=%8.3f edges=%d" % (name, n, btype, bias, len(ids)))
 
         mesh.GenerateMesh()
-        info = {"edge": EDGE, "level": LEVEL, "nodes": mesh.Nodes, "cells": mesh.Elements}  # noqa: F821
+        info = {"edge": EDGE, "downstream": DOWN, "level": LEVEL, "nodes": mesh.Nodes, "cells": mesh.Elements}  # noqa: F821
         names = [n_ for n_ in dir(MeshMetricType) if not n_.startswith("_")]  # noqa: F821
         for metric in names:
             if metric.lower().replace("_", "") in ("orthogonalquality", "aspectratio", "skewness", "elementquality"):
@@ -286,8 +299,12 @@ elif __name__ == "__main__":
     for k in ("RC", "RB", "RO", "L_O", "E", "T", "X0", "XP1", "XB", "XB1", "XB2", "XD1", "XP2", "X3", "RU", "RD", "LP", "RT"):
         assert abs(getattr(geo, k) - globals()[k]) < 1e-12, k
     level = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-    for edge, ang in (("sharp", 45.0), ("chamfer", 45.0), ("chamfer", 60.0), ("chamfer", 30.0), ("chamfer", 20.0), ("chamfer", 10.0), ("chamfer", 7.5), ("chamfer", 5.0), ("round", 45.0), ("borda", 45.0)):
+    for edge, ang, down in (("sharp", 45.0, "chamber"), ("chamfer", 45.0, "chamber"), ("chamfer", 60.0, "chamber"),
+                            ("chamfer", 30.0, "chamber"), ("chamfer", 20.0, "chamber"), ("chamfer", 10.0, "chamber"),
+                            ("chamfer", 7.5, "chamber"), ("chamfer", 5.0, "chamber"), ("round", 45.0, "chamber"),
+                            ("borda", 45.0, "chamber"), ("sharp", 45.0, "pipe")):
         ANG = geo.ANG = ang
+        DOWN = geo.DOWN = down
         G = plan(edge, level)
         cells = 0
         for fc in geo.faces(edge):
@@ -296,4 +313,4 @@ elif __name__ == "__main__":
             n = [G[x][0] for x in names]
             assert n[0] == n[2] and n[1] == n[3], (edge, names, n)
             cells += n[0] * n[1]
-        print("%-7s %4.1f deg cells %6d  " % (edge, ang, cells) + "  ".join("%s %d" % (k, v[0]) for k, v in G.items()))
+        print("%-7s %4.1f deg %-7s cells %6d  " % (edge, ang, down, cells) + "  ".join("%s %d" % (k, v[0]) for k, v in G.items()))

@@ -4,6 +4,9 @@
 #   Orifice front face at x = 0. Edge: sharp | chamfer (45 deg, 0.4) | round (R 0.4) | borda (re-entrant tube:
 #   the orifice tube D2/D2.4 sticks LP = 1 mm upstream; its lip is at x = 0, the plate front face at x = LP,
 #   so the hole stays 2 mm long (L/d 1) and the back face, tap-up and tap-dn are where they are for the other edges).
+# Downstream option (job param "downstream"): chamber (default, D40 x 200) | pipe (V5: D4 x 200 = 50D, same as the
+#   bore, so the orifice sits between two D4 pipes like Golijanek / V0). Pipe: tap-dn is the corner tap on the pipe wall
+#   right behind the plate (x = L_O .. L_O + T at r = RB), the mirror of tap-up.
 # The surface is split into 4-sided faces so that every face takes a mapped (quad) mesh (wb_wp1_mesh.py).
 # Named selections (edges): inlet, outlet, axis, wall, wall-orifice, face-back, tap-up, tap-dn, plane_p1, plane_p2.
 # Input : <case>\sc_params.txt = "<edge>" ; case folder from C:\cfdwork\tmp\wp1_case.txt (written by run_wp1_job.ps1)
@@ -26,6 +29,7 @@ RU = 8.0                     # upstream chamber: graded 0.02 -> 0.5 (RB..RU) | u
 RD = 9.0                     # downstream chamber: graded h0 -> 0.5 (RB+T..RD) | uniform 0.5
 HC = RO + E                  # edge start height on the front face (round; chamfer: see hc())
 ANG = 45.0                   # chamfer half angle (deg) between the bore wall line and the chamfer face; depth E fixed
+DOWN = "chamber"             # downstream: chamber | pipe
 
 
 def hc(edge):
@@ -90,8 +94,13 @@ def faces(edge):
         out.append([("L", (XM, 0.0), (E, 0.0)), ("L", (E, 0.0), (E, RO)), ("A", C, M, (E, RO)), ("L", M, (XM, 0.0))])
         xe = E
     rect(xe, L_O, 0.0, RO)                                      # orifice bore
-    rows_d = [0.0, RO, RB, RB + T, RD, RC]
-    for x0, x1 in ((L_O, XD1), (XD1, XP2), (XP2, X3)):          # downstream chamber
+    if DOWN == "pipe":                                          # downstream pipe D4: tap strip, then the pipe
+        rows_d = [0.0, RO, RB]
+        cols_d = ((L_O, L_O + T), (L_O + T, XD1), (XD1, XP2), (XP2, X3))
+    else:                                                       # downstream chamber D40
+        rows_d = [0.0, RO, RB, RB + T, RD, RC]
+        cols_d = ((L_O, XD1), (XD1, XP2), (XP2, X3))
+    for x0, x1 in cols_d:
         for r0, r1 in zip(rows_d[:-1], rows_d[1:]):
             rect(x0, x1, r0, r1)
     return out
@@ -143,7 +152,9 @@ def classify(p, q, n_faces, edge):
         return "outlet"
     if abs(y1 - RB) < tol and abs(y2 - RB) < tol and -T - tol < xm < 0.0:
         return "tap-up"
-    if vertical and abs(xm - L_O) < tol and RB - tol < ym < RB + T + tol:
+    if DOWN == "pipe" and abs(y1 - RB) < tol and abs(y2 - RB) < tol and L_O < xm < L_O + T:
+        return "tap-dn"
+    if DOWN != "pipe" and vertical and abs(xm - L_O) < tol and RB - tol < ym < RB + T + tol:
         return "tap-dn"
     if vertical and abs(xm - L_O) < tol and ym > RO:
         return "face-back"
@@ -167,6 +178,8 @@ if IN_SC:
     EDGE = _tok[0]
     if len(_tok) > 1:
         ANG = float(_tok[1])
+    if len(_tok) > 2:
+        DOWN = _tok[2]
     OUT = os.path.join(CASE, "wp1_geom.scdocx")
 
     def log(m):
@@ -178,7 +191,7 @@ if IN_SC:
         return Point.Create(MM(p[0]), MM(p[1]), MM(0))  # noqa: F821
 
     try:
-        log("edge %s, chamfer half angle %s" % (EDGE, ANG))
+        log("edge %s, chamfer half angle %s, downstream %s" % (EDGE, ANG, DOWN))
         ClearAll()                                                      # noqa: F821
         ViewHelper.SetSketchPlane(Plane.PlaneXY)                        # noqa: F821
         fl = faces(EDGE)
@@ -232,11 +245,13 @@ elif __name__ == "__main__":
     edge = sys.argv[1] if len(sys.argv) > 1 else "round"
     if len(sys.argv) > 3:
         ANG = float(sys.argv[3])
+    if len(sys.argv) > 4:
+        DOWN = sys.argv[4]
     fl = faces(edge)
     sides = unique_sides(fl)
     print(edge, "faces", len(fl), "sides", len(sides))
     fig, axs = plt.subplots(1, 2, figsize=(14, 5))
-    for ax, lim in zip(axs, ((X0 - 5, X3 + 5, -1, RC + 1), (-0.3, 2.3, -0.05, 2.3))):
+    for ax, lim in zip(axs, ((X0 - 5, X3 + 5, -1, RC + 1), (-0.3, 2.3, -0.05, 2.3))):  # args: edge out.png [ang] [down]
         for s in sides:
             if s[0] == "L":
                 ax.plot([s[1][0], s[2][0]], [s[1][1], s[2][1]], "k-", lw=0.8)

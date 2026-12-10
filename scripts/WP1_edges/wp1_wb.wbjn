@@ -61,7 +61,8 @@ try:
     sc_path = os.path.join(CASE, "sc_wp1_geometry.py")
     open(sc_path, "w").write(sc)
     ANG = float(P.get("chamfer_deg", 45.0))
-    open(os.path.join(CASE, "sc_params.txt"), "w").write("%s %r" % (EDGE, ANG))
+    DOWN = str(P.get("downstream", "chamber"))
+    open(os.path.join(CASE, "sc_params.txt"), "w").write("%s %r %s" % (EDGE, ANG, DOWN))
     geo_sys = GetTemplate(TemplateName="Geometry").CreateSystem()
     Save(FilePath=PROJ, Overwrite=True)
     g0 = geo_sys.GetContainer(ComponentName="Geometry")
@@ -75,7 +76,7 @@ try:
     geo_sys.Delete()
 
     sys1 = GetTemplate(TemplateName="Fluid Flow").CreateSystem()
-    sys1.DisplayText = "WP1 %s, %s C" % (EDGE, P.get("T_C"))
+    sys1.DisplayText = "WP1 %s, %s C, downstream %s" % (EDGE, P.get("T_C"), DOWN)
     geo = sys1.GetContainer(ComponentName="Geometry")
     geo.GetGeometryProperties().GeometryImportAnalysisType = "AnalysisType_2D"
     geo.SetFile(FilePath=scdoc.replace("\\", "/"))
@@ -85,7 +86,7 @@ try:
 
     # ---- mesh
     meshpy = open(os.path.join(SCR, "wb_wp1_mesh.py")).read()
-    head = 'CASE = r"%s"\nEDGE = "%s"\nLEVEL = %r\nSHOTS = %s\nANG = %r\n' % (CASE, EDGE, LEVEL, bool(P.get("keep_images", False)), ANG)
+    head = 'CASE = r"%s"\nEDGE = "%s"\nLEVEL = %r\nSHOTS = %s\nANG = %r\nDOWN = "%s"\n' % (CASE, EDGE, LEVEL, bool(P.get("keep_images", False)), ANG, DOWN)
     m = sys1.GetContainer(ComponentName="Mesh")
     w("mesh: opening Meshing")
     m.Edit(Interactive=False)

@@ -129,7 +129,8 @@ try {
     if ($r.outlet_reverse_flow) { $notes += '출구에 역류 있음 (u_out_min < 0)' }
 } catch { $notes += "실패: $($_.Exception.Message)"; Write-Log "FAILED: $($_.Exception.Message)" }
 
-$res = [ordered]@{ status = $status; route = 'workbench'; edge = $pr.edge; chamfer_deg = $pr.chamfer_deg; T_C = $pr.T_C; cells = $(if ($mi) { $mi.cells }); ansys = $env:CAE_ANSYS_NAME
+$down = if ($pr.downstream) { $pr.downstream } else { 'chamber' }
+$res = [ordered]@{ status = $status; route = 'workbench'; edge = $pr.edge; chamfer_deg = $pr.chamfer_deg; downstream = $down; T_C = $pr.T_C; cells = $(if ($mi) { $mi.cells }); ansys = $env:CAE_ANSYS_NAME
                    wbpj = "$case\wb\wp1.wbpj"; notes = $notes }
 if ($r -and $r.ok) {
     foreach ($k in 'Re_D', 'dp_tap_Pa', 'Cd', 'C', 'F_N', 'fluent_Cd', 'fluent_F_N', 'p_back_Pa', 'dp_back_Pa', 'dp_ch_Pa', 'F_ch_N', 'u_out_min',
@@ -141,7 +142,7 @@ if ($r -and $r.ok) {
 }
 Write-JsonFile (Join-Path $OutDir 'result.json') ([pscustomobject]$res)
 $md = @("# WP1: $($pr.edge) 입구$(if ($pr.chamfer_deg) { " (한쪽 $($pr.chamfer_deg)°)" }), $($pr.T_C) °C (Workbench)", '',
-        "- 형상: 챔버 Ø40 - 통로 Ø4 - 오리피스 Ø2 × 2 - 챔버 Ø40 (docs/WP1_형상/README.md), 격자 수준 $level, 셀 $(if ($mi) { $mi.cells })",
+        "- 형상: 챔버 Ø40 - 통로 Ø4 - 오리피스 Ø2 × 2 - $(if ($down -eq 'pipe') { '관 Ø4 × 200 (V5, 하류 코너 탭)' } else { '챔버 Ø40' }) (docs/WP1_형상/README.md), 격자 수준 $level, 셀 $(if ($mi) { $mi.cells })",
         "- 경로: SpaceClaim → Meshing(매핑 사각형) → Fluent Setup → Solution, $($env:CAE_ANSYS_NAME)",
         "- 오일: 밀도 $($pr.rho) kg/m³, 점도 $($pr.mu) Pa·s. 유량 $($pr.Q) m³/s 고정",
         '- Cd = Q / (A_o √(2 Δp_tap / ρ)), F = Δp_tap × A_ann (A_ann = 1,135.9 mm²)',
