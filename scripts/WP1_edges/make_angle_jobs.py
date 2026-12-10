@@ -1,9 +1,9 @@
 """Write the chamfer-angle sweep job files: chamfer half angle 5, 7.5, 10 deg (depth 0.4 mm fixed) x oil temperatures.
 
-Usage: python make_angle_jobs.py [--out DIR] [--temps 0,20,40] [--check-temp 40] [--pin 5=NAME,7.5=NAME,10=NAME]
+Usage: python make_angle_jobs.py [--out DIR] [--temps 0,20,40] [--check-temp 40 [--check-levels 0.7,1.4]] [--only-check] [--pin 5=NAME,7.5=NAME,10=NAME]
   -> jobs_src/WP1_chamfer_angle/E<NN>_chamfer<deg>deg_T<TT>.json   (mesh level 1.0, same as WP1)
-  -> only with --check-temp: E<NN>_chamfer<deg>deg_T<TT>_L14.json (mesh level 1.4, finer: grid check). Default: none,
-     same as the 27 WP1 jobs (mesh level 1.0 only).
+  -> only with --check-temp: E<NN>_chamfer<deg>deg_T<TT>_L07.json / _L14.json (mesh levels 0.7 coarser, 1.4 finer: grid check).
+     Rule: use the coarsest level whose F differs from the next finer level by 1 % or less. --only-check writes just these.
 Same oil, flow rate, mesh level and ANSYS version rule as make_jobs.py (one F(T) curve = one ANSYS version).
 --pin puts "workers": [NAME] into needs (the worker only claims jobs that list it; needs system/worker.ps1 support).
 """
@@ -40,6 +40,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     temps = [int(x) for x in a[a.index("--temps") + 1].split(",")] if "--temps" in a else [0, 20, 40]
     check_temp = int(a[a.index("--check-temp") + 1]) if "--check-temp" in a else None
+    check_levels = [float(x) for x in a[a.index("--check-levels") + 1].split(",")] if "--check-levels" in a else [0.7, 1.4]
     if "--out" in a:
         OUT = a[a.index("--out") + 1]
     pins = {}
@@ -49,14 +50,15 @@ if __name__ == "__main__":
             pins[float(k)] = v
     os.makedirs(OUT, exist_ok=True)
     for deg in ANGLES:
-        for T in temps:
+        for T in ([] if "--only-check" in a else temps):
             j = angle_job(deg, T, pins.get(deg))
             with open(os.path.join(OUT, j["id"] + ".json"), "w", encoding="utf-8") as fh:
                 json.dump(j, fh, ensure_ascii=False, indent=4)
             print(j["id"], j["params"]["rho"], j["params"]["mu"], j["params"]["chamfer_deg"], j["needs"].get("workers", "-"))
         if check_temp is None:
             continue
-        j = angle_job(deg, check_temp, pins.get(deg), 1.4)
-        with open(os.path.join(OUT, j["id"] + ".json"), "w", encoding="utf-8") as fh:
-            json.dump(j, fh, ensure_ascii=False, indent=4)
-        print(j["id"], "level", j["params"]["level"], j["needs"].get("workers", "-"))
+        for lv in check_levels:
+            j = angle_job(deg, check_temp, pins.get(deg), lv)
+            with open(os.path.join(OUT, j["id"] + ".json"), "w", encoding="utf-8") as fh:
+                json.dump(j, fh, ensure_ascii=False, indent=4)
+            print(j["id"], "level", j["params"]["level"], j["needs"].get("workers", "-"))
