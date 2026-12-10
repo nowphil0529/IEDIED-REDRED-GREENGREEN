@@ -66,5 +66,12 @@
                          "minutes"
                      ],
     "max_retries":  2,
-    "added":  "2026-12-10T17:10:53Z"
+    "added":  "2026-12-10T17:10:53Z",
+    "claim":  {
+                  "worker":  "nowphil0529-2",
+                  "ansys":  "2026 R1",
+                  "token":  "069938e3a190",
+                  "started":  "2026-12-10T17:11:11Z",
+                  "heartbeat":  "2026-12-10T17:11:11Z"
+              }
 }
