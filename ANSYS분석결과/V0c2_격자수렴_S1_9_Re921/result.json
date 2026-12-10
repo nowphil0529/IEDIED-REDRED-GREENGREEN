@@ -1,0 +1,43 @@
+{
+  "case": "S1_9",
+  "levels": [
+    {
+      "level": "coarse",
+      "first_cell_mm": 0.2,
+      "cells": 16740,
+      "dp_Pa": 589.6658432154289,
+      "C": 0.8075158611142498,
+      "state": "oscillating",
+      "dp_std_Pa": 6.867075878643901,
+      "iterations": 7000,
+      "C_err_vs_exp_pct": -0.05991817892948559,
+      "mass_imbalance_pct": 0.31876514495549535
+    },
+    {
+      "level": "medium",
+      "first_cell_mm": 0.1,
+      "cells": 66800,
+      "dp_Pa": 580.0372710296836,
+      "C": 0.8141906242614523,
+      "state": "oscillating",
+      "dp_std_Pa": 3.7692850407114498,
+      "iterations": 7000,
+      "C_err_vs_exp_pct": 0.7661663689916054,
+      "mass_imbalance_pct": 0.0312585203446167
+    },
+    {
+      "level": "fine",
+      "first_cell_mm": 0.05,
+      "cells": 267200,
+      "dp_Pa": 575.454804095552,
+      "C": 0.8174259811726199,
+      "state": "oscillating",
+      "dp_std_Pa": 0.14610153092253342,
+      "iterations": 7000,
+      "C_err_vs_exp_pct": 1.166581828294544,
+      "mass_imbalance_pct": 0.0022612604805952795
+    }
+  ],
+  "halfrange_pct": 1.2250108596167808,
+  "fine_vs_medium_pct": -0.7900297382609001
+}

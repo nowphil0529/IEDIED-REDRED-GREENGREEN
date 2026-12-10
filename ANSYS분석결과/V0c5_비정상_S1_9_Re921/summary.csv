@@ -1,0 +1,2 @@
+case,dt_s,steps,t_end_s,iters_per_step,dp_mean_2nd_half_Pa,dp_std_Pa,dp_steady_mean_Pa,diff_pct
+S1_9_transient,0.002,1001,2.0020000000000002,15,579.9658117701324,0.0004264425086766781,580.0372710296836,-0.012319770318258705

@@ -1,0 +1,23 @@
+{
+  "case": "S3_1",
+  "verdict": "outside_2pct",
+  "T_C": 35.1,
+  "rho_kg_m3": 855.6,
+  "mu_Pa_s": 0.0179676,
+  "U_m_s": 0.0873442,
+  "Q_L_s": 0.1715,
+  "Re_D": 208.0,
+  "dp_exp_Pa": 93.2,
+  "dp_cfd_Pa": 89.43,
+  "C_exp": 0.7251,
+  "C_cfd": 0.7399,
+  "C_err_pct": 2.04,
+  "state": "converged",
+  "dp_std_pct": 0.0,
+  "iterations": 3094,
+  "minutes": 6.77,
+  "mesh": "medium",
+  "inlet": "parabolic",
+  "mass_imbalance_pct": 3.286315484350233e-09,
+  "recirc_len_D": 6.621799587999999
+}

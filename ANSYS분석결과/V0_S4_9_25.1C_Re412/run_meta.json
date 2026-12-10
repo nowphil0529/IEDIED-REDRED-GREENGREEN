@@ -1,0 +1,22 @@
+{
+  "job": "S4_9",
+  "worker": "nowphil0529",
+  "computer": "JAEPHIL",
+  "ansys": "Fluent 2026 R1 (Student)",
+  "date": "2026-11-06",
+  "minutes": 7.44,
+  "iterations": 3499,
+  "mesh": "medium (66,800 cells)",
+  "params": {
+    "rho": 862.5,
+    "mu": 0.02575531,
+    "U_in": 0.2462955,
+    "inlet_profile": "parabolic"
+  },
+  "local_raw": {
+    "case": "C:\\cfdwork\\ied_v2\\05_solve\\S4_9.cas.h5",
+    "data": "C:\\cfdwork\\ied_v2\\05_solve\\S4_9.dat.h5"
+  },
+  "source_folder": "C:\\cfdwork\\ied_v2",
+  "github_bundle": "results/V0_golijanek_v2/"
+}

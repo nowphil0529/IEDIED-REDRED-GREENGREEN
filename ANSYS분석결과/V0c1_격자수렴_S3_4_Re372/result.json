@@ -1,0 +1,43 @@
+{
+  "case": "S3_4",
+  "levels": [
+    {
+      "level": "coarse",
+      "first_cell_mm": 0.2,
+      "cells": 16740,
+      "dp_Pa": 255.44204383707688,
+      "C": 0.7821295605932401,
+      "state": "oscillating",
+      "dp_std_Pa": 0.0004972644818533201,
+      "iterations": 7000,
+      "C_err_vs_exp_pct": 1.1025802214633007,
+      "mass_imbalance_pct": 1.2384013227475205e-05
+    },
+    {
+      "level": "medium",
+      "first_cell_mm": 0.1,
+      "cells": 66800,
+      "dp_Pa": 254.87931589004677,
+      "C": 0.7829924856569084,
+      "state": "converged",
+      "dp_std_Pa": 0.0,
+      "iterations": 2991,
+      "C_err_vs_exp_pct": 1.214126894636558,
+      "mass_imbalance_pct": 6.099164767723823e-10
+    },
+    {
+      "level": "fine",
+      "first_cell_mm": 0.05,
+      "cells": 267200,
+      "dp_Pa": 255.0882382070576,
+      "C": 0.7826717768035008,
+      "state": "slow",
+      "dp_std_Pa": 0.0,
+      "iterations": 7000,
+      "C_err_vs_exp_pct": 1.1726702176190207,
+      "mass_imbalance_pct": 3.8602499492686297e-08
+    }
+  ],
+  "halfrange_pct": 0.11039105803172922,
+  "fine_vs_medium_pct": 0.0819691140025558
+}

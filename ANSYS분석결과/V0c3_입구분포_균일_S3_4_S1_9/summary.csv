@@ -1,0 +1,3 @@
+case,T_C,rho_kg_m3,mu_Pa_s,U_m_s,Q_L_s,Re_D,dp_exp_Pa,dp_cfd_Pa,C_exp,C_cfd,C_err_pct,state,dp_std_pct,iterations,minutes,mesh,inlet,mass_imbalance_pct,recirc_len_D,dp_parabolic_Pa,dp_change_pct,uc_over_2U_upstream
+S3_4_uniform,35.1,855.6,0.0179676,0.1560482,0.3064,371.5,261.3,254.86,0.7736,0.783,1.22,converged,0.0,2992,6.45,medium,uniform,6.716245966425001e-10,,254.87931589004677,-0.00594709330956622,
+S1_9_uniform,48.9,846.2,0.01131369,0.2461427,0.4833,920.5,589.6,584.38,0.808,0.8112,0.39,oscillating,0.195,7000,15.56,medium,uniform,0.018372838290165665,,580.0372710296836,0.7485161250153194,0.9532339358879435

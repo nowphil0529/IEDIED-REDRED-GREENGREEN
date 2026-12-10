@@ -1,0 +1,23 @@
+{
+  "case": "S2_9",
+  "verdict": "within_2pct",
+  "T_C": 44.4,
+  "rho_kg_m3": 849.3,
+  "mu_Pa_s": 0.01296881,
+  "U_m_s": 0.2460917,
+  "Q_L_s": 0.4832,
+  "Re_D": 805.8,
+  "dp_exp_Pa": 591.6,
+  "dp_cfd_Pa": 579.98,
+  "C_exp": 0.808,
+  "C_cfd": 0.8156,
+  "C_err_pct": 0.94,
+  "state": "oscillating",
+  "dp_std_pct": 0.204,
+  "iterations": 7000,
+  "minutes": 15.53,
+  "mesh": "medium",
+  "inlet": "parabolic",
+  "mass_imbalance_pct": 0.0018379279846148203,
+  "recirc_len_D": 19.90908098
+}

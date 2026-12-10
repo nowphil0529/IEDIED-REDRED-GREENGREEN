@@ -1,0 +1,2 @@
+case,T_C,rho_kg_m3,mu_Pa_s,U_m_s,Q_L_s,Re_D,dp_exp_Pa,dp_cfd_Pa,C_exp,C_cfd,C_err_pct,state,dp_std_pct,iterations,minutes,mesh,inlet,mass_imbalance_pct,recirc_len_D
+S2_1,44.4,849.3,0.01296881,0.0864784,0.1698,283.2,84.9,81.6,0.7496,0.7641,1.93,converged,0.0,3068,5.73,medium,parabolic,2.5188047827603533e-10,8.709407568
