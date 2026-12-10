@@ -1,4 +1,4 @@
-"""Write the chamfer-angle sweep job files: chamfer half angle 5, 7.5, 10, 20 deg (depth 0.4 mm fixed) x oil temperatures.
+"""Write the chamfer-angle sweep job files: chamfer half angle 5, 7.5, 10, 20, 30, 60 deg (depth 0.4 mm fixed) x oil temperatures.
 
 Usage: python make_angle_jobs.py [--out DIR] [--temps 0,20,40] [--check-temp 40 [--check-levels 0.7,1.4]] [--only-check] [--pin 5=NAME,7.5=NAME,10=NAME] [--angles 20]
   -> jobs_src/WP1_chamfer_angle/E<NN>_chamfer<deg>deg_T<TT>.json   (mesh level 1.0, same as WP1)
@@ -14,7 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_jobs as mj
 
-ANGLES = {5.0: ("E05", "5"), 7.5: ("E07", "7p5"), 10.0: ("E10", "10"), 20.0: ("E20", "20")}
+ANGLES = {5.0: ("E05", "5"), 7.5: ("E07", "7p5"), 10.0: ("E10", "10"), 20.0: ("E20", "20"),
+          30.0: ("E30", "30"), 60.0: ("E60", "60")}   # 70, 80 deg: HC = RO + E*tan > RB (2 mm), the geometry does not fit
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "jobs_src", "WP1_chamfer_angle")
 
 
