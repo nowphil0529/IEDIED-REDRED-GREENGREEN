@@ -1,0 +1,37 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "borda",
+    "T_C":  20,
+    "cells":  112796,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\B05_borda_T20\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "출구에 역류 있음 (u_out_min \u003c 0)"
+              ],
+    "Re_D":  401.01740552869575,
+    "dp_tap_Pa":  102782.80379773198,
+    "Cd":  0.812867959540633,
+    "C":  0.787056017491619,
+    "F_N":  116.74833913154276,
+    "fluent_Cd":  0.8128679595406331,
+    "fluent_F_N":  116.7483391315427,
+    "p_back_Pa":  -24.16381061370438,
+    "dp_back_Pa":  102755.84949199262,
+    "dp_ch_Pa":  132443.8431234902,
+    "F_ch_N":  150.43954962831324,
+    "u_out_min":  -0.1389213733,
+    "mass_imbalance_pct":  -0.00015380696084101074,
+    "continuity":  5.5842E-05,
+    "Re_ori":  802.0348110573915,
+    "state":  "converged",
+    "dp_spread_last500_pct":  0.0006319114769505447,
+    "iterations":  350,
+    "minutes":  8.9599698766666673,
+    "minutes_fluent":  3.9275011301040648,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
