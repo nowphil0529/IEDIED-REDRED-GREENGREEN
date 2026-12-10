@@ -9,7 +9,7 @@
     "cores":  10,
     "ram_gb":  16,
     "registered":  "2026-12-07T12:23:23Z",
-    "last_seen":  "2026-12-10T20:13:53Z",
+    "last_seen":  "2026-12-10T20:18:58Z",
     "state":  "running",
     "job":  "E30_chamfer30deg_T40"
 }
