@@ -4,7 +4,7 @@ Updated 2026-12-10 22:12 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 2 | 2 | 29 | 3 | 0 |
+| 1 | 3 | 29 | 3 | 0 |
 
 ## Running
 
@@ -12,6 +12,7 @@ Updated 2026-12-10 22:12 by nowphil0529 (times are local).
 |---|---|---|---|---|
 | D23_round_T20_L14 | nowphil0529-2 | 2026 R1 | 12-10 21:56 | 12-10 22:12 |
 | D27_round_T40_L07 | seongbina02-jpg | 2026 R1 | 12-10 22:03 | 12-10 22:08 |
+| D27_round_T40_L14 | nowphil0529 | 2026 R1 | 12-10 22:12 | 12-10 22:12 |
 
 ## Workers
 
@@ -19,7 +20,7 @@ Updated 2026-12-10 22:12 by nowphil0529 (times are local).
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
 | nowphil0529-2 | 2026 R1 | running | D23_round_T20_L14 | 12-10 22:12 |
-| nowphil0529 | 2026 R1 | idle |  | 12-10 22:12 |
+| nowphil0529 | 2026 R1 | running | D27_round_T40_L14 | 12-10 22:12 |
 | seongbina02-jpg | 2026 R1 | running | D27_round_T40_L07 | 12-10 22:08 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
 | uirim9-star | 2025 R2 | idle (no signal) |  | 12-09 23:10 |
