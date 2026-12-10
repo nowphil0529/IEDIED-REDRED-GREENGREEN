@@ -3,8 +3,8 @@
     "worker":  "yuun28848-hub",
     "computer":  "DESKTOP-P0QCH88",
     "ansys":  "2025 R2",
-    "stage":  "mesh",
-    "detail":  "Meshing",
+    "stage":  "setup",
+    "detail":  "Fluent setup",
     "started":  "2026-12-10T18:04:54Z",
-    "updated":  "2026-12-10T18:06:35Z"
+    "updated":  "2026-12-10T18:09:09Z"
 }
