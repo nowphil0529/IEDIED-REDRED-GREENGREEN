@@ -1,0 +1,12 @@
+{
+    "status":  "Failed",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "T_C":  20,
+    "cells":  50177,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\D05_sharp_T20_L07\\case\\wb\\wp1.wbpj",
+    "notes":  [
+                  "실패: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)"
+              ]
+}

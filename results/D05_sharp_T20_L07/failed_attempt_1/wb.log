@@ -1,0 +1,13 @@
+2026-12-10 22:13:55  start: case C:\cfdwork\ied-worker\work\D05_sharp_T20_L07\case, edge sharp, level 0.7, 2 processes, ANSYS code 261
+2026-12-10 22:14:42  spaceclaim script done, scdocx exists: True
+2026-12-10 22:14:44  geometry ok
+2026-12-10 22:14:44  mesh: opening Meshing
+2026-12-10 22:15:38  mesh: Meshing open, sending the mesh script
+2026-12-10 22:15:58  mesh: script returned, wb_mesh.log exists: True
+2026-12-10 22:16:23  mesh ok, mesh_info.json exists: True
+2026-12-10 22:17:16  ERROR The FLUENT Application is currently busy. Please try this operation again after some time.
+Traceback (most recent call last):
+  File "C:\cfdwork\ied-worker\repo\scripts\WP1_edges\wp1_wb.wbjn", line 110, in <module>
+    setup1.Edit()
+Exception: The FLUENT Application is currently busy. Please try this operation again after some time.
+

@@ -1,0 +1,4 @@
+2026-12-10 22:13:23  Mechanical language: lang=en-us
+2026-12-10 22:13:23  RunWB2 (2026 R1): edge sharp, T 20 C, limit 140 min
+2026-12-10 22:17:32  Workbench finished in 4.1 min
+2026-12-10 22:17:32  FAILED: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)
