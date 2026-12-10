@@ -19,14 +19,11 @@
     "needs":  {
                   "ansys":  true,
                   "ansys_versions":  [
-                                         "2025 R2"
+                                         "2026 R1"
                                      ],
                   "ram_gb":  6,
                   "est_minutes":  30,
-                  "timeout_minutes":  150,
-                  "workers":  [
-                                  "yuun28848-hub"
-                              ]
+                  "timeout_minutes":  150
               },
     "outputs":  [
                     "result.json",
@@ -66,23 +63,5 @@
                          "minutes"
                      ],
     "max_retries":  2,
-    "added":  "2026-12-10T17:10:53Z",
-    "attempts":  [
-                     {
-                         "worker":  "yuun28848-hub",
-                         "ansys":  "2025 R2",
-                         "started":  "2026-12-10T17:15:27Z",
-                         "ended":  "2026-12-10T17:20:09Z",
-                         "result":  "failed",
-                         "error":  "script exit code 1"
-                     },
-                     {
-                         "worker":  "yuun28848-hub",
-                         "ansys":  "2025 R2",
-                         "started":  "2026-12-10T17:20:13Z",
-                         "ended":  "2026-12-10T17:23:10Z",
-                         "result":  "failed",
-                         "error":  "script exit code 1"
-                     }
-                 ]
+    "added":  "2026-12-10T17:10:53Z"
 }
