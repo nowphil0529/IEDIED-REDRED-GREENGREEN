@@ -1,0 +1,53 @@
+{
+    "job":  "D19_round_T00_L14",
+    "worker":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "main_commit":  "df922eb",
+    "started":  "2026-12-10T12:46:18Z",
+    "ended":  "2026-12-10T13:03:25Z",
+    "minutes":  17.04,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "round",
+                   "T_C":  0,
+                   "rho":  889.341,
+                   "mu":  0.0726866,
+                   "Q":  3.91E-05,
+                   "level":  1.4,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "M01 격자 확인(GCI): D19_round_T00 조건 그대로, 격자 수준 1.4 (수준 1.0은 D19_round_T00 결과 사용)"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -4.6194556058187829E-06,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  119699.51061184259,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.7585773246912085,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\D19_round_T00_L14"
+}

@@ -1,0 +1,15 @@
+edge round
+sketched 98 sides (2 arcs), expected faces 39
+bodies 1 faces 39 (expected 39)
+round: arc length 0.6283 mm (expected 0.6283)
+axis: 11 edges
+face-back: 3 edges
+inlet: 5 edges
+outlet: 5 edges
+plane_p1: 5 edges
+plane_p2: 5 edges
+tap-dn: 1 edges
+tap-up: 1 edges
+wall: 10 edges
+wall-orifice: 4 edges
+saved C:\cfdwork\ied-worker\work\D19_round_T00_L14\case\wp1_geom.scdocx
