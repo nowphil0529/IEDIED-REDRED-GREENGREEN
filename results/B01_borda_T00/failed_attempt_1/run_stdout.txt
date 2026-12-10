@@ -1,0 +1,12 @@
+2026-12-11 01:40:21  Mechanical language: lang=en-us
+2026-12-11 01:40:21  RunWB2 (2026 R1): edge borda, T 0 C, limit 140 min
+2026-12-11 04:00:48  timeout
+2026-12-11 04:00:48    stopping leftover AnsysFW (29320)
+2026-12-11 04:00:48    stopping leftover cx2610 (19880)
+2026-12-11 04:00:49    stopping leftover fl2610 (26908)
+2026-12-11 04:00:50    stopping leftover fluent (7928)
+2026-12-11 04:00:50    stopping leftover fluent (18456)
+2026-12-11 04:00:50    stopping leftover fluent (24704)
+2026-12-11 04:00:51    stopping leftover RunWB2 (23644)
+2026-12-11 04:00:51  Workbench finished in 140.5 min
+2026-12-11 04:00:51  FAILED: no Fluent result (see wb.log, fl_setup.log, fl_solve.log)
