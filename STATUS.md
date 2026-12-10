@@ -4,20 +4,21 @@ Updated 2026-12-11 02:41 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 8 | 1 | 37 | 3 | 0 |
+| 7 | 2 | 37 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
 | B01_borda_T00 | nowphil0529 | 2026 R1 | 12-11 01:40 | 12-11 02:41 |
+| E10_chamfer10deg_T00 | nowphil0529-2 | 2026 R1 | 12-11 02:41 | 12-11 02:41 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | idle |  | 12-11 02:41 |
+| nowphil0529-2 | 2026 R1 | running | E10_chamfer10deg_T00 | 12-11 02:41 |
 | nowphil0529 | 2026 R1 | running | B01_borda_T00 | 12-11 02:41 |
 | seongbina02-jpg | 2026 R1 | idle |  | 12-11 02:35 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
