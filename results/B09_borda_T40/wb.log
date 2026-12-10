@@ -1,0 +1,16 @@
+2026-12-11 01:49:04  start: case C:\cfdwork\ied-worker\work\B09_borda_T40\case, edge borda, level 1.0, 2 processes, ANSYS code 261
+2026-12-11 01:49:34  spaceclaim script done, scdocx exists: True
+2026-12-11 01:49:36  geometry ok
+2026-12-11 01:49:36  mesh: opening Meshing
+2026-12-11 01:50:11  mesh: Meshing open, sending the mesh script
+2026-12-11 01:50:34  mesh: script returned, wb_mesh.log exists: True
+2026-12-11 01:50:58  mesh ok, mesh_info.json exists: True
+2026-12-11 01:51:44  fl_wp1_setup.py: SendCommand raised Generic Command
+ (continuing, marker files decide)
+2026-12-11 01:52:02  setup journal done, setup_ok: True
+2026-12-11 01:55:48  solve journal done, solve_done: True
+2026-12-11 01:56:05  parameter P1 dp_tap = 95214.908 [Pa]
+2026-12-11 01:56:05  parameter P2 Cd = 0.83847799
+2026-12-11 01:56:05  parameter P3 F_damp = 108.15216 [N]
+2026-12-11 01:56:05  parameter P4 Re_D = 829.95183
+2026-12-11 01:56:05  saved project C:/cfdwork/ied-worker/work/B09_borda_T40/case/wb/wp1.wbpj
