@@ -3,8 +3,8 @@
     "worker":  "nowphil0529",
     "computer":  "LAPTOP-IOQEC19P",
     "ansys":  "2026 R1",
-    "stage":  "post",
-    "detail":  "saving results",
+    "stage":  "finished-Done",
+    "detail":  "Cd 0.8340, F 110.1 N, converged",
     "started":  "2026-12-11T00:47:42Z",
-    "updated":  "2026-12-11T01:00:39Z"
+    "updated":  "2026-12-11T01:00:55Z"
 }
