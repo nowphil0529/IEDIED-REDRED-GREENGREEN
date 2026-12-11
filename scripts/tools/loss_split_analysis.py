@@ -4,8 +4,8 @@
 #          walls = cellnumber,x,y,x,y,pressure,axial-wall-shear,radial-wall-shear,wall-shear
 import numpy as np, math, sys, json
 Q=3.91e-5; A=math.pi*1e-6; V=Q/A; B4=0.0625
-CASES={'D01':('sharp',0),'D10':('chamfer',0),'D14':('chamfer',20),'D18':('chamfer',40),'D27':('round',40)}
-CD={'D01':0.7366,'D10':0.7626,'D14':0.8442,'D18':0.8915,'D27':0.8928}
+CASES={'D09':('sharp',40),'D01':('sharp',0),'D10':('chamfer',0),'D14':('chamfer',20),'D18':('chamfer',40),'D27':('round',40)}
+CD={'D09':0.8407,'D01':0.7366,'D10':0.7626,'D14':0.8442,'D18':0.8915,'D27':0.8928}
 def load(f):
     raw=np.genfromtxt(f,delimiter=',',skip_header=1)
     return raw
@@ -77,7 +77,7 @@ for cid,(edge,T) in CASES.items():
     Kdis=Pdis_cv/(Q*dyn)
     K_alpha=(ex['alpha']-1)-B4*(up['alpha']-1)
     out[cid]=dict(edge=edge,T=T,Ktot=round(Ktot,3),K2_wallshear=round(K2,3),alpha_exit=round(ex['alpha'],3),K3=round(ex['alpha']-1,3),
-        K1_m3=round(Ktot-K2-(ex['alpha']-1),3),Cc=round(Cc,3),Cc_x=smin['x'],K1_m2=round((1/math.sqrt(Cc)-1)**2,3) if Cc<1 else 0.0,
+        K1_m3=round(Ktot-K2-(ex['alpha']-1),3),Cc=round(Cc,3),Cc_x=smin['x'],K1_m2=round((1/Cc-1)**2,3) if Cc<1 else 0.0,
         Kdis_cv=round(Kdis,3),K_alpha=round(K_alpha,3),closure=round((Kdis+K_alpha)/Ktot,3),dP0_check=round(dP0*Q/Pdis_cv,3),
         Kdis_rev=round(Pdis_rev/(Q*dyn),4),neg_wall_x=(round(float(neg.min()),3),round(float(neg.max()),3)) if len(neg) else None,
         flux_err=round(max(abs(s['q']-1) for s in secs),4), nrev_cells=int(np.sum(rev)), vol_bore=round(np.sum(vol[(x>0)&(x<2e-3)&(r<1e-3)])*1e9,3))
