@@ -1,0 +1,61 @@
+{
+    "id": "X_D23_round_T20",
+    "priority": 1,
+    "script": "scripts/tools/export_fields_job.ps1",
+    "params": {
+        "case_id": "D23_round_T20",
+        "tag": "D23",
+        "rho": 876.873,
+        "Q": 3.91e-05,
+        "Cd_expected": 0.8429876470653194,
+        "processors": 2,
+        "note": "박리·점성 손실 분해용 유동장 내보내기(새 계산 없음): 셀 중심 값 + 벽 면 값. 1번 노트북(JAEPHIL)의 D23 케이스"
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "workers": [
+            "nowphil0529-2"
+        ],
+        "ram_gb": 4,
+        "est_minutes": 10,
+        "timeout_minutes": 40
+    },
+    "outputs": [
+        "result.json",
+        "notes.md",
+        "D23_walls.csv",
+        "D23_cells.csv.gz"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "Cd",
+            "target": 0.8429876470653194,
+            "rel_tol": 0.005
+        },
+        {
+            "key": "cell_rows",
+            "min": 1000
+        },
+        {
+            "key": "wall_rows",
+            "min": 100
+        }
+    ],
+    "summary_keys": [
+        "case_id",
+        "Cd",
+        "Cd_dev_pct",
+        "cell_rows",
+        "wall_rows",
+        "minutes"
+    ],
+    "max_retries": 1,
+    "added": "2026-12-11T18:54:48Z"
+}
