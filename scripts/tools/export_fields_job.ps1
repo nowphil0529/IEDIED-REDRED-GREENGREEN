@@ -46,20 +46,28 @@ Write-Log "Fluent: $fluent"
 $tmp = Join-Path $WorkDir 'fl'
 New-Item -ItemType Directory -Force $tmp | Out-Null
 function FwdPath([string]$p) { return ($p -replace '\\', '/') }
-$cellQ = @('cell-volume', 'x-velocity', 'y-velocity', 'axial-velocity', 'radial-velocity', 'strain-rate-mag',
-           'pressure', 'total-pressure', 'density', 'molecular-viscosity')
-$wallQ = @('pressure', 'x-wall-shear', 'y-wall-shear', 'axial-wall-shear', 'radial-wall-shear', 'wall-shear')
+# x-/y-velocity and x-/y-wall-shear are not valid names in the axisymmetric WP1 cases ("invalid command"),
+# and an invalid name halts the whole journal, so they are written after everything else (kept for planar cases).
+$cellQ = @('cell-volume', 'axial-velocity', 'radial-velocity', 'strain-rate-mag',
+           'pressure', 'total-pressure', 'density', 'viscosity-lam', 'x-velocity', 'y-velocity')
+$wallQ = @('pressure', 'wall-shear', 'axial-wall-shear', 'radial-wall-shear', 'x-wall-shear', 'y-wall-shear')
 $walls = 'wall-orifice wall face-back tap-up tap-dn'
 $jou = @("/file/read-case-data `"$(FwdPath $cas)`"")
 foreach ($s in 'tap-up', 'tap-dn') {
     $jou += "/report/surface-integrals/area-weighted-avg $s () pressure yes `"$(FwdPath (Join-Path $tmp "p_$s.txt"))`""
 }
-foreach ($q in $cellQ) {   # last answer "no": not node values -> cell centres
-    $jou += "/file/export/ascii `"$(FwdPath (Join-Path $tmp "c_$q.csv"))`" fluid () yes $q q no"
-}
-foreach ($q in $wallQ) {   # "no" on surfaces -> face centres
-    $jou += "/file/export/ascii `"$(FwdPath (Join-Path $tmp "w_$q.csv"))`" $walls () yes $q q no"
-}
+# The cell zone 'fluid' is not a surface in the WP1 cases: make a zone surface of it first.
+$jou += '/surface/zone-surface x-cells fluid'
+# Prompts (2026 R1): surfaces () / comma delimiter? yes / quantities q / cell-centered? yes.
+# Tested on D09: answering "no" last gives node values (103,286 rows), "yes" gives cell centres (102,156 rows).
+$planarOnly = @('x-velocity', 'y-velocity', 'x-wall-shear', 'y-wall-shear')
+$cellLine = { param($q) "/file/export/ascii `"$(FwdPath (Join-Path $tmp "c_$q.csv"))`" x-cells () yes $q q yes" }
+$wallLine = { param($q) "/file/export/ascii `"$(FwdPath (Join-Path $tmp "w_$q.csv"))`" $walls () yes $q q yes" }   # face centres
+foreach ($q in $cellQ) { if ($planarOnly -notcontains $q) { $jou += & $cellLine $q } }
+foreach ($q in $wallQ) { if ($planarOnly -notcontains $q) { $jou += & $wallLine $q } }
+# planar-only names at the very end: on an axisymmetric case the journal stops at the first of them
+foreach ($q in $cellQ) { if ($planarOnly -contains $q) { $jou += & $cellLine $q } }
+foreach ($q in $wallQ) { if ($planarOnly -contains $q) { $jou += & $wallLine $q } }
 $jou += '/exit yes'
 $jouFile = Join-Path $tmp 'export.jou'
 Set-Content -Path $jouFile -Value $jou -Encoding ascii
@@ -152,7 +160,7 @@ if ($res.wall_rows -gt 0) { Write-Merged $mw (Join-Path $OutDir "$($tag)_walls.c
 foreach ($f in Get-ChildItem $tmp -Filter 'w_*.csv') { Copy-Item $f.FullName (Join-Path $OutDir "raw_$($f.Name)") }
 foreach ($f in Get-ChildItem $tmp -Filter 'p_*.txt') { Copy-Item $f.FullName (Join-Path $OutDir $f.Name) }
 
-$need = @('cell-volume', 'strain-rate-mag', 'pressure', 'total-pressure', 'density', 'molecular-viscosity')
+$need = @('cell-volume', 'strain-rate-mag', 'pressure', 'total-pressure', 'density', 'viscosity-lam')
 $missing = @($need | Where-Object { $mc.Cols -notcontains $_ })
 if (-not ($mc.Cols -contains 'x-velocity' -or $mc.Cols -contains 'axial-velocity')) { $missing += 'x/axial-velocity' }
 if (-not ($mc.Cols -contains 'y-velocity' -or $mc.Cols -contains 'radial-velocity')) { $missing += 'y/radial-velocity' }
