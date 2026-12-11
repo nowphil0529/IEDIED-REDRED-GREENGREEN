@@ -1,0 +1,54 @@
+{
+    "job":  "V5_sharp_pipe_T05",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "0a0e5bf",
+    "started":  "2026-12-11T00:13:41Z",
+    "ended":  "2026-12-11T00:33:16Z",
+    "minutes":  19.52,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "edge":  "sharp",
+                   "T_C":  5,
+                   "rho":  886.234,
+                   "mu":  0.0552784,
+                   "Q":  3.91E-05,
+                   "level":  1.0,
+                   "processors":  2,
+                   "max_iterations":  5000,
+                   "keep_images":  false,
+                   "note":  "V5 샤프, 하류 Ø4 관(관-판-관), 5 °C (ν 62.37 mm²/s), 유량 39.1 mL/s 고정. 짝: D02",
+                   "downstream":  "pipe"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "mass_imbalance_pct",
+                       "value":  -0.0006914857923436929,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "dp_tap_Pa",
+                       "value":  118633.22740183117,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "Cd",
+                       "value":  0.7606465816689796,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\V5_sharp_pipe_T05"
+}

@@ -1,0 +1,39 @@
+{
+    "status":  "Done",
+    "route":  "workbench",
+    "edge":  "sharp",
+    "chamfer_deg":  null,
+    "downstream":  "pipe",
+    "T_C":  5,
+    "cells":  138178,
+    "ansys":  "2026 R1",
+    "wbpj":  "C:\\cfdwork\\ied-worker\\work\\V5_sharp_pipe_T05\\case\\wb\\wp1.wbpj",
+    "notes":  [
+
+              ],
+    "Re_D":  199.5353412469109,
+    "dp_tap_Pa":  118633.22740183117,
+    "Cd":  0.7606465816689796,
+    "C":  0.7364928857883895,
+    "F_N":  134.75242699386294,
+    "fluent_Cd":  0.7606465816689797,
+    "fluent_F_N":  134.7524269938629,
+    "p_back_Pa":  19067.88666722869,
+    "dp_back_Pa":  118921.45407298912,
+    "dp_ch_Pa":  154358.2287253355,
+    "F_ch_N":  175.33153571519298,
+    "u_out_min":  0.02487841183,
+    "mass_imbalance_pct":  -0.0006914857923436929,
+    "continuity":  2.2164E-05,
+    "Re_ori":  399.0706824938218,
+    "state":  "converged",
+    "dp_spread_last500_pct":  126.05969152807278,
+    "iterations":  350,
+    "minutes":  19.216370321666666,
+    "minutes_fluent":  14.491767815748851,
+    "exports":  {
+                    "axis.csv":  true,
+                    "walls.csv":  true,
+                    "outlet.csv":  true
+                }
+}
