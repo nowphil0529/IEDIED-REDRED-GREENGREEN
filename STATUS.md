@@ -4,13 +4,14 @@ Updated 2026-12-11 09:47 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 4 | 1 | 61 | 3 | 0 |
+| 3 | 2 | 61 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
 | V5_sharp_pipe_T25 | nowphil0529-2 | 2026 R1 | 12-11 09:40 | 12-11 09:45 |
+| V5_sharp_pipe_T30 | nowphil0529 | 2026 R1 | 12-11 09:47 | 12-11 09:47 |
 
 ## Workers
 
@@ -18,7 +19,7 @@ Updated 2026-12-11 09:47 by nowphil0529 (times are local).
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
 | nowphil0529-2 | 2026 R1 | running | V5_sharp_pipe_T25 | 12-11 09:45 |
-| nowphil0529 | 2026 R1 | idle |  | 12-11 09:47 |
+| nowphil0529 | 2026 R1 | running | V5_sharp_pipe_T30 | 12-11 09:47 |
 | seongbina02-jpg | 2026 R1 | running (no signal) | E20_chamfer20deg_T20 | 12-11 03:17 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
 | uirim9-star | 2025 R2 | idle (no signal) |  | 12-09 23:10 |
