@@ -1,0 +1,16 @@
+2026-12-11 09:33:53  start: case C:\cfdwork\ied-worker\work\V5_sharp_pipe_T15\case, edge sharp, level 1.0, 2 processes, ANSYS code 261
+2026-12-11 09:34:16  spaceclaim script done, scdocx exists: True
+2026-12-11 09:34:17  geometry ok
+2026-12-11 09:34:17  mesh: opening Meshing
+2026-12-11 09:34:51  mesh: Meshing open, sending the mesh script
+2026-12-11 09:35:08  mesh: script returned, wb_mesh.log exists: True
+2026-12-11 09:35:30  mesh ok, mesh_info.json exists: True
+2026-12-11 09:36:26  fl_wp1_setup.py: SendCommand raised Generic Command
+ (continuing, marker files decide)
+2026-12-11 09:36:46  setup journal done, setup_ok: True
+2026-12-11 09:46:41  solve journal done, solve_done: True
+2026-12-11 09:46:58  parameter P1 dp_tap = 106757.22 [Pa]
+2026-12-11 09:46:58  parameter P2 Cd = 0.79901439
+2026-12-11 09:46:58  parameter P3 F_damp = 121.26277 [N]
+2026-12-11 09:46:58  parameter P4 Re_D = 323.2095
+2026-12-11 09:46:58  saved project C:/cfdwork/ied-worker/work/V5_sharp_pipe_T15/case/wb/wp1.wbpj

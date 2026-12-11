@@ -1,0 +1,14 @@
+edge sharp, chamfer half angle 45.0, downstream pipe
+sketched 66 sides (0 arcs), expected faces 25
+bodies 1 faces 25 (expected 25)
+axis: 11 edges
+face-back: 1 edges
+inlet: 4 edges
+outlet: 2 edges
+plane_p1: 4 edges
+plane_p2: 2 edges
+tap-dn: 1 edges
+tap-up: 1 edges
+wall: 10 edges
+wall-orifice: 2 edges
+saved C:\cfdwork\ied-worker\work\V5_sharp_pipe_T15\case\wp1_geom.scdocx
