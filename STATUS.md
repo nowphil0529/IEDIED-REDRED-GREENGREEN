@@ -1,23 +1,22 @@
 # Queue status
 
-Updated 2026-12-11 10:01 by nowphil0529 (times are local).
+Updated 2026-12-11 10:04 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 2 | 1 | 63 | 3 | 0 |
+| 2 | 0 | 64 | 3 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| V5_sharp_pipe_T35 | nowphil0529-2 | 2026 R1 | 12-11 09:52 | 12-11 09:57 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | KBG0503 | 2025 R2 | idle (no signal) |  | 12-08 12:50 |
-| nowphil0529-2 | 2026 R1 | running | V5_sharp_pipe_T35 | 12-11 09:57 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-11 10:04 |
 | nowphil0529 | 2026 R1 | idle |  | 12-11 10:01 |
 | seongbina02-jpg | 2026 R1 | running (no signal) | E20_chamfer20deg_T20 | 12-11 03:17 |
 | sungpil2da | 2026 R1 | idle (no signal) |  | 12-10 03:50 |
