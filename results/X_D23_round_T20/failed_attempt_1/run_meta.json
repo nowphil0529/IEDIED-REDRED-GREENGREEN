@@ -1,0 +1,27 @@
+{
+    "job":  "X_D23_round_T20",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "14c8346",
+    "started":  "2026-12-11T18:56:33Z",
+    "ended":  "2026-12-11T18:56:54Z",
+    "minutes":  0.25,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "case_id":  "D23_round_T20",
+                   "tag":  "D23",
+                   "rho":  876.873,
+                   "Q":  3.91E-05,
+                   "Cd_expected":  0.8429876470653194,
+                   "processors":  2,
+                   "note":  "박리·점성 손실 분해용 유동장 내보내기(새 계산 없음): 셀 중심 값 + 벽 면 값. 1번 노트북(JAEPHIL)의 D23 케이스"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\ied-worker\\work\\X_D23_round_T20"
+}
