@@ -1,0 +1,8 @@
+{
+    "status":  "Failed",
+    "case_id":  "D23_round_T20",
+    "tag":  "D23",
+    "computer":  "LAPTOP-IOQEC19P",
+    "case_dir":  "C:\\cfdwork\\ied-worker\\work\\D23_round_T20\\case",
+    "error":  "C:\\cfdwork\\ied-worker\\work\\D23_round_T20\\case\\wp1.cas.h5 not found"
+}
