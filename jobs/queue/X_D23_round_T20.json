@@ -58,11 +58,14 @@
                      ],
     "max_retries":  1,
     "added":  "2026-12-11T18:54:48Z",
-    "claim":  {
-                  "worker":  "nowphil0529",
-                  "ansys":  "2026 R1",
-                  "token":  "986150670344",
-                  "started":  "2026-12-11T18:56:33Z",
-                  "heartbeat":  "2026-12-11T18:56:33Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-11T18:56:33Z",
+                         "ended":  "2026-12-11T18:57:00Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
