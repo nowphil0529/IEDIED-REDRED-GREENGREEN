@@ -1,0 +1,13 @@
+{
+    "edge":  "sharp",
+    "T_C":  30,
+    "rho":  870.599,
+    "mu":  0.0183262,
+    "Q":  3.91E-05,
+    "level":  1.0,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  false,
+    "note":  "V5 샤프, 하류 Ø4 관(관-판-관), 30 °C (ν 21.05 mm²/s), 유량 39.1 mL/s 고정. 짝: D07",
+    "downstream":  "pipe"
+}

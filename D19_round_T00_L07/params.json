@@ -1,0 +1,12 @@
+{
+    "edge":  "round",
+    "T_C":  0,
+    "rho":  889.341,
+    "mu":  0.0726866,
+    "Q":  3.91E-05,
+    "level":  0.7,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  false,
+    "note":  "M01 격자 확인(GCI): D19_round_T00 조건 그대로, 격자 수준 0.7 (수준 1.0은 D19_round_T00 결과 사용)"
+}

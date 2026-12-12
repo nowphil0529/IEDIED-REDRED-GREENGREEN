@@ -1,0 +1,13 @@
+{
+    "edge":  "chamfer",
+    "T_C":  40,
+    "rho":  864.3,
+    "mu":  0.012961,
+    "Q":  3.91E-05,
+    "level":  1.4,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  true,
+    "note":  "챔퍼 한쪽 5°(깊이 0.4 mm), 40 °C (ν 15.00 mm²/s), 유량 39.1 mL/s 고정",
+    "chamfer_deg":  5.0
+}
