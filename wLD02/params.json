@@ -1,0 +1,13 @@
+{
+    "edge":  "sharp",
+    "T_C":  40,
+    "rho":  864.3,
+    "mu":  0.012961,
+    "Q":  3.91E-05,
+    "level":  1.0,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  true,
+    "note":  "L/d test: sharp, orifice length 0.2 mm (L/d 0.1), 40 °C, Q 39.1 mL/s (local test, not in queue)",
+    "L_O":  0.2
+}

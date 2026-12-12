@@ -1,0 +1,12 @@
+{
+    "edge":  "round",
+    "T_C":  40,
+    "rho":  864.3,
+    "mu":  0.012961,
+    "Q":  3.91E-05,
+    "level":  1.0,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  true,
+    "note":  "WP1 round 입구, 40 °C (ν 15.00 mm²/s, Re_D 830), 유량 39.1 mL/s 고정"
+}

@@ -1,0 +1,12 @@
+{
+    "edge":  "sharp",
+    "T_C":  0,
+    "rho":  889.341,
+    "mu":  0.0726866,
+    "Q":  3.91E-05,
+    "level":  1.0,
+    "processors":  2,
+    "max_iterations":  5000,
+    "keep_images":  false,
+    "note":  "WP1 sharp 입구, 0 °C (ν 81.73 mm²/s, Re_D 152), 유량 39.1 mL/s 고정"
+}
